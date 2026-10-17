@@ -221,12 +221,12 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
       <section className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#E7E2D8] pt-12">
         <div className="md:col-span-4 font-mono text-xs uppercase tracking-wider text-[#8C827A]">
           <span className="text-[#D9381E] font-bold mr-1">[04]</span>
-          <span>Data & Model Design</span>
+          <span>Data Handling & Design</span>
         </div>
         <div className="md:col-span-8 space-y-6">
           <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2">
             <h4 className="font-mono text-xs uppercase tracking-wider text-[#141413] font-semibold">
-              Dataset & Preprocessing Workflow
+              Data & Storage Model
             </h4>
             <p className="text-sm text-[#57534E] leading-relaxed">
               {project.dataHandling}
@@ -235,7 +235,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
 
           <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2">
             <h4 className="font-mono text-xs uppercase tracking-wider text-[#141413] font-semibold">
-              Model Topology & Design Decisions
+              Core Topology & Architectural Decisions
             </h4>
             <p className="text-sm text-[#57534E] leading-relaxed">
               {project.modelDesign}
@@ -243,6 +243,118 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           </div>
         </div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────
+          Security Engineering Deep Dive (When Available)
+          ───────────────────────────────────────────────────────── */}
+      {(project.trustBoundaries || project.cryptographicMechanisms || project.threatModelAndAssumptions) && (
+        <section className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#E7E2D8] pt-12">
+          <div className="md:col-span-4 font-mono text-xs uppercase tracking-wider text-[#8C827A]">
+            <span className="text-[#D9381E] font-bold mr-1">[05]</span>
+            <span>Zero-Knowledge & Threat Model</span>
+          </div>
+          <div className="md:col-span-8 space-y-6">
+            {project.trustBoundaries && (
+              <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#D9381E] font-semibold">
+                  Zero-Knowledge Design & Trust Boundaries
+                </h4>
+                <p className="text-sm text-[#57534E] leading-relaxed">
+                  {project.trustBoundaries}
+                </p>
+              </div>
+            )}
+
+            {project.cryptographicMechanisms && (
+              <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#141413] font-semibold">
+                  Cryptographic Mechanisms & Key Management
+                </h4>
+                <p className="text-sm text-[#57534E] leading-relaxed">
+                  {project.cryptographicMechanisms}
+                </p>
+              </div>
+            )}
+
+            {project.authAndAuthorization && (
+              <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#141413] font-semibold">
+                  Authentication, Sessions & Authorization
+                </h4>
+                <p className="text-sm text-[#57534E] leading-relaxed">
+                  {project.authAndAuthorization}
+                </p>
+              </div>
+            )}
+
+            {project.dataStorageVisibility && (
+              <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#141413] font-semibold">
+                  Data Storage & Zero Server-Side Visibility
+                </h4>
+                <p className="text-sm text-[#57534E] leading-relaxed">
+                  {project.dataStorageVisibility}
+                </p>
+              </div>
+            )}
+
+            {project.threatModelAndAssumptions && (
+              <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-6">
+                <div>
+                  <h4 className="font-serif text-xl font-normal text-[#141413]">
+                    Realistic Threat Model & Boundary Commitments
+                  </h4>
+                  <p className="text-xs text-[#8C827A] font-mono mt-1">
+                    Transparent security guarantees backed by code implementation.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
+                  <div className="p-4 bg-[#FAF8F5] border border-[#EFEBE3] space-y-2">
+                    <span className="font-mono text-xs font-semibold text-[#141413] block">
+                      In-Scope Defenses
+                    </span>
+                    <ul className="space-y-1.5 text-[#57534E]">
+                      {project.threatModelAndAssumptions.inScope.map((item, i) => (
+                        <li key={i} className="flex items-start gap-1.5">
+                          <span className="text-[#D9381E] font-bold">✓</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="p-4 bg-[#FAF8F5] border border-[#EFEBE3] space-y-2">
+                    <span className="font-mono text-xs font-semibold text-[#8C827A] block">
+                      Out-of-Scope / Non-Defended
+                    </span>
+                    <ul className="space-y-1.5 text-[#57534E]">
+                      {project.threatModelAndAssumptions.outOfScope.map((item, i) => (
+                        <li key={i} className="flex items-start gap-1.5">
+                          <span className="text-[#8C827A] font-bold">✕</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {project.threatModelAndAssumptions.guarantees && (
+                  <div className="p-4 bg-[#FDF2EE] border border-[#F6C1B6] text-xs font-mono text-[#D9381E] space-y-1">
+                    <span className="font-bold uppercase tracking-wider block">Cryptographic Commitments:</span>
+                    <ul className="list-disc list-inside space-y-0.5 text-[#57534E]">
+                      {project.threatModelAndAssumptions.guarantees.map((g, i) => (
+                        <li key={i}>{g}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
 
       {/* ─────────────────────────────────────────────────────────
           Verified Benchmarks & Empirical Results Table
@@ -315,11 +427,31 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
+          Testing, Validation & Code Audits
+          ───────────────────────────────────────────────────────── */}
+      {project.testingAndValidation && project.testingAndValidation.length > 0 && (
+        <section className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#E7E2D8] pt-12">
+          <div className="md:col-span-4 font-mono text-xs uppercase tracking-wider text-[#8C827A]">
+            <span className="text-[#D9381E] font-bold mr-1">[08]</span>
+            <span>Testing & Code Audits</span>
+          </div>
+          <div className="md:col-span-8 space-y-2">
+            {project.testingAndValidation.map((test, idx) => (
+              <div key={idx} className="p-4 bg-[#FFFFFF] border border-[#E7E2D8] flex items-start gap-3">
+                <CheckCircle2 className="w-4 h-4 text-[#D9381E] shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-[#57534E] leading-relaxed">{test}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────
           Limitations & Future Work
           ───────────────────────────────────────────────────────── */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#E7E2D8] pt-12">
         <div className="md:col-span-4 font-mono text-xs uppercase tracking-wider text-[#8C827A]">
-          <span className="text-[#D9381E] font-bold mr-1">[08]</span>
+          <span className="text-[#D9381E] font-bold mr-1">[09]</span>
           <span>Limitations & Roadmap</span>
         </div>
         <div className="md:col-span-8 space-y-2">
@@ -330,6 +462,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           ))}
         </div>
       </section>
+
 
       {/* ─────────────────────────────────────────────────────────
           Audit Evidence & Verification Footer

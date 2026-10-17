@@ -29,11 +29,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
           <span
             className={`inline-flex items-center px-2 py-0.5 text-[11px] font-mono tracking-tight ${
-              project.status.includes("Workstation") || project.status.includes("Completed")
-                ? "bg-[#FDF2EE] text-[#D9381E] border border-[#F6C1B6]"
+              project.status.includes("Deployed") || project.status.includes("Workstation") || project.status.includes("Completed")
+                ? "bg-[#FDF2EE] text-[#D9381E] border border-[#F6C1B6] font-medium"
                 : "bg-[#F3EFE6] text-[#57534E] border border-[#E7E2D8]"
             }`}
           >
+            {project.status.includes("Deployed") && (
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D9381E] inline-block mr-1.5 animate-pulse" />
+            )}
             {project.status}
           </span>
         </div>
@@ -95,13 +98,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-mono text-[#D9381E] hover:underline"
-              title="Open Live Workstation"
+              className="inline-flex items-center gap-1 text-xs font-mono text-[#D9381E] hover:underline font-medium"
+              title="View Live Project"
             >
               <ExternalIcon className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Live Demo</span>
+              <span>View Live Project</span>
             </a>
           )}
+
           {project.githubUrl && (
             <a
               href={project.githubUrl}

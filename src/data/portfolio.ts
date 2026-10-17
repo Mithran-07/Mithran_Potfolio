@@ -2,13 +2,13 @@ export interface Project {
   slug: string;
   title: string;
   subtitle: string;
-  category: "Machine Learning / Deep Learning" | "RAG / AI Agents" | "Applied AI / GenAI" | "Computer Vision" | "FinTech / RegTech" | "Full-stack / Systems";
+  category: "Machine Learning / Deep Learning" | "RAG / AI Agents" | "Applied AI / GenAI" | "Computer Vision" | "FinTech / RegTech" | "Full-stack / Systems" | "Security Engineering / Zero-Knowledge Systems";
   featured: boolean;
-  status: "Completed & Verified" | "Research Benchmark & Workstation" | "Prototype & Architecture" | "Hackathon Finalist";
+  status: "Completed & Verified" | "Research Benchmark & Workstation" | "Prototype & Architecture" | "Hackathon Finalist" | "Deployed (Live Vercel)";
   period: string;
   role: string;
   shortDescription: string;
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
   metrics: { label: string; value: string; note?: string }[];
   stack: string[];
@@ -24,7 +24,14 @@ export interface Project {
   challengesAndDebugging: string[];
   limitationsAndFuture: string[];
   verificationNotes: string;
+  trustBoundaries?: string;
+  cryptographicMechanisms?: string;
+  authAndAuthorization?: string;
+  dataStorageVisibility?: string;
+  threatModelAndAssumptions?: { inScope: string[]; outOfScope: string[]; guarantees: string[] };
+  testingAndValidation?: string[];
 }
+
 
 export interface SkillCategory {
   name: string;
@@ -97,7 +104,97 @@ export const PERSONAL_INFO = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "sentinel-vault",
+    title: "Sentinel Vault — Zero-Knowledge Credential Security Platform",
+    subtitle: "A high-assurance credential security vault built around client-side AES-256-GCM encryption, browser-based Argon2id key derivation, and tamper-evident SHA-256 chained audit logs.",
+    category: "Security Engineering / Zero-Knowledge Systems",
+    featured: true,
+    status: "Deployed (Live Vercel)",
+    period: "2025 — 2026",
+    role: "Full-Stack Security & Cryptography Architect",
+    shortDescription: "Zero-Knowledge credential platform where all encryption executes client-side via AES-256-GCM and Argon2id; the server acts as a blind relay storing ciphertext, hash-chained audit logs, and ephemeral share fragments.",
+    githubUrl: "https://github.com/Mithran-07",
+    liveUrl: "https://sentinalvault.vercel.app",
+    metrics: [
+      { label: "Encryption", value: "AES-256-GCM", note: "Web Crypto API • 96-bit random IV" },
+      { label: "KDF Derivation", value: "Argon2id", note: "64MB RAM • 3 iter • 4 lanes" },
+      { label: "Server Knowledge", value: "0 Plaintext", note: "Blind relay storage model" },
+      { label: "Audit Integrity", value: "SHA-256 Chained", note: "Tamper-evident client-verifiable" }
+    ],
+    stack: ["Next.js 14", "TypeScript", "Web Crypto API", "hash-wasm (Argon2id)", "Node.js", "Express.js", "PostgreSQL", "Prisma ORM", "Tailwind CSS"],
+    overview: "Sentinel Vault is a zero-knowledge credential management platform designed to eliminate single-point-of-failure vulnerabilities in centralized password managers. Built with a high-density, dark-themed Next.js 14 interface and an Express/Prisma backend, all cryptographic key derivation and AES-256-GCM encryption execute strictly inside the user's browser memory. Plaintext keys and secrets never reach hosting infrastructure or backend databases.",
+    problemStatement: "Centralized credential managers represent high-value targets for catastrophic breaches. When organizations rely on server-side encryption or weak hashing models, unauthorized insiders, compromised cloud environments, or database leaks immediately expose plaintext customer credentials. Furthermore, traditional systems maintain mutable audit trails that can be easily tampered with or truncated post-breach.",
+    objectives: [
+      "Enforce absolute zero-knowledge boundaries: plaintext credentials and Master Encryption Keys must never leave browser volatile memory.",
+      "Decouple identity authentication from vault decryption using domain-separated cryptographic keys.",
+      "Execute memory-hard Argon2id key derivation client-side to resist GPU-accelerated dictionary attacks.",
+      "Construct a tamper-evident audit ledger using sequential SHA-256 hash chaining to guarantee verifiable record integrity.",
+      "Implement ephemeral credential sharing where decryption secrets live strictly in client URL hash fragments (#) that are never transmitted over the wire to servers."
+    ],
+    responsibilities: [
+      "Architected the client-side Web Crypto API pipeline executing AES-256-GCM authenticated encryption with CSPRNG-generated IVs.",
+      "Implemented client-side Argon2id key derivation via hash-wasm (64MB memory, 3 iterations, 4 parallelism lanes).",
+      "Engineered the domain-separated key hierarchy isolating the Master Key from the one-way Authentication Hash.",
+      "Developed the tamper-evident SHA-256 audit hash chain with PostgreSQL transaction advisory locks to serialize event ordering.",
+      "Designed the responsive, low-latency Next.js 14 frontend workstation deployed live on Vercel at sentinalvault.vercel.app."
+    ],
+    architectureSummary: "Client derives 256-bit Master Key via Argon2id in RAM; domain-separated SHA-256 produces Auth Hash for server login while random Vault Key wraps all items under AES-256-GCM.",
+    architectureSteps: [
+      { step: "01", title: "Client-Side Argon2id KDF", description: "Master password never leaves the browser. Client executes Argon2id locally to derive a 256-bit Master Key (MK) using 64MB memory and CSPRNG salt." },
+      { step: "02", title: "Domain-Separated Key Hierarchy", description: "MK produces an Auth Hash via domain-separated SHA-256 for server identity verification, and wraps a CSPRNG-generated 256-bit Vault Key (VK)." },
+      { step: "03", title: "AES-256-GCM Item Encryption", description: "Every credential payload is encrypted with a distinct random 96-bit IV and 128-bit authentication tag under the Vault Key before exiting browser memory." },
+      { step: "04", title: "Zero-Knowledge Blind Relay", description: "Server verifies Auth Hash (re-hashed with server Argon2) and stores opaque ciphertext blobs in PostgreSQL with zero key visibility." },
+      { step: "05", title: "Tamper-Evident SHA-256 Audit Chain", description: "Every action appends a cryptographically linked event: H_n = SHA256(H_{n-1} || event). Historical alterations cause immediate chain invalidation." }
+    ],
+    dataHandling: "All credentials stored as base64-encoded ciphertext blobs with associated IVs and GCM authentication tags. PostgreSQL schema contains zero plaintext secret columns. KDF salt, iterations, and memory size stored per-user to allow future parameter rotation.",
+    modelDesign: "Strict zero-knowledge cryptographic model. Operates on the premise that the backend server, network connection, and database are untrusted. Decryption capability exists exclusively in browser RAM while the user session remains active.",
+    benchmarks: [
+      { model: "Client Argon2id KDF", metric: "Derivation Latency", score: "~280ms", note: "64MB memory cost balanced for browser UI" },
+      { model: "AES-256-GCM Encryption", metric: "Item Encryption Time", score: "< 2ms", note: "Hardware-accelerated native WebCrypto" },
+      { model: "Audit Chain Integrity", metric: "Tamper Detection", score: "Mathematical", note: "Sequential SHA-256 linked blocks" },
+      { model: "Live Deployment", metric: "Vercel Production", score: "HTTP 200", note: "Verified live at sentinalvault.vercel.app" }
+    ],
+    challengesAndDebugging: [
+      "Preventing secret leakage in client volatile memory: Ensured Vault Key lives strictly in React memory state and is instantly purged upon logout or tab discard.",
+      "Ephemeral sharing security: Placed decryption secrets strictly after the URL hash fragment (#), guaranteeing that browsers never transmit the decryption key to web servers in HTTP request headers.",
+      "Race conditions in audit hash chaining: Implemented PostgreSQL advisory locks (`pg_advisory_xact_lock`) ensuring sequential consistency under concurrent API actions."
+    ],
+    limitationsAndFuture: [
+      "Enterprise features (SSO/SAML, SCIM provisioning, organization collections) are currently presented in an in-app architectural roadmap preview, with backend route stubs but without end-user management UI.",
+      "Loss of master password is non-recoverable by design in zero-knowledge systems; requires offline storage of emergency Argon2id-hashed recovery codes.",
+      "Currently relies on in-memory rate limiting in Express development backend; production deployment requires Redis-backed distributed throttle stores."
+    ],
+    verificationNotes: "Verified via live production deployment at sentinalvault.vercel.app, local source repository (client and server passing TypeScript compilation), and comprehensive architecture audit report.",
+    trustBoundaries: "Trust is anchored strictly inside the client's browser runtime. The network transport (TLS 1.3), backend application server, database, and hosting infrastructure operate completely outside the trust boundary. Even with full database access or server compromise, attackers cannot decrypt vault secrets.",
+    cryptographicMechanisms: "Argon2id (hash-wasm, memory=65536KB, t=3, p=4) derives 32-byte Master Key. Domain separation via SHA-256 creates 'vault-auth-v1' authentication token. Symmetric encryption uses AES-256-GCM via Web Crypto API with 12-byte CSPRNG IVs. Audit logs use sequential SHA-256 chaining.",
+    authAndAuthorization: "Dual-phase authentication: client authenticates using a derived Auth Hash (never master password). Server verifies and re-hashes with argon2, issuing short-lived (15-min) JWT access tokens and rotating refresh tokens with replay-family invalidation. Emergency recovery codes are Argon2id-hashed and atomically burned in Prisma transactions.",
+    dataStorageVisibility: "The PostgreSQL database holds zero plaintext credentials, zero master keys, and zero vault keys. Columns store only base64 ciphertext strings, IVs, KDF salt metadata, and SHA-256 chained audit hashes. Server administrators have zero capability to inspect stored items.",
+    threatModelAndAssumptions: {
+      inScope: [
+        "Database compromise: An attacker who dumps the PostgreSQL database obtains only opaque AES-256-GCM ciphertexts and Argon2-hashed auth values.",
+        "Malicious server operator / cloud compromise: The server receives only derived authentication hashes and blind ciphertexts, making unauthorized decryption mathematically impossible.",
+        "Network interception: Defended via TLS 1.3 and application-level zero-knowledge payload encryption."
+      ],
+      outOfScope: [
+        "Compromised client endpoint: If the user's host machine is infected with kernel-level keyloggers or malware reading browser RAM, zero-knowledge encryption cannot prevent compromise.",
+        "Forgotten master password without recovery codes: Because the server holds no keys, forgotten credentials cannot be reset or retrieved by administrators."
+      ],
+      guarantees: [
+        "Plaintext passwords never touch network wire or backend servers.",
+        "Each vault item uses a distinct, cryptographically random 96-bit initialization vector.",
+        "Audit log history is tamper-evident and client-verifiable."
+      ]
+    },
+    testingAndValidation: [
+      "Clean TypeScript compilation (`tsc --noEmit`) across both client and server codebases.",
+      "Prisma schema validation ensuring strict relational constraints and indexing.",
+      "Jest test suite verifying wallet isolation, admin safety guards, and zero-knowledge share expiration.",
+      "Live deployment verified on Vercel at sentinalvault.vercel.app."
+    ]
+  },
+  {
     slug: "skin-lesion-dermal-ai",
+
     title: "DermAI V2 — Dual-Branch CNN & Computational Dermatology Platform",
     subtitle: "Evidence-based dermatology research workstation evaluating custom dual-branch CNNs and compound-scaled backbones on 10,015 HAM10000 dermoscopy images.",
     category: "Machine Learning / Deep Learning",
@@ -452,63 +549,7 @@ export const PROJECTS: Project[] = [
     ],
     verificationNotes: "Documented in academic resume, verified symposium presentations, and embedded hardware design specifications."
   },
-  {
-    slug: "sentinel-vault-zero-knowledge",
-    title: "SentinelVault — Zero-Knowledge Credential Security Platform",
-    subtitle: "A Zero-Knowledge credential management system encrypting vault secrets client-side via AES-256-GCM, featuring Argon2id key derivation, WebAuthn Passkeys, and cryptographically chained audit logs.",
-    category: "Full-stack / Systems",
-    featured: false,
-    status: "Completed & Verified",
-    period: "2025",
-    role: "Full-Stack Security Engineer",
-    shortDescription: "Zero-Knowledge password and credential vault encrypting secrets client-side with AES-256-GCM; server only stores ciphertext with Argon2id, Passkeys, and immutable audit chains.",
-    githubUrl: "https://github.com/Mithran-07",
-    metrics: [
-      { label: "Encryption", value: "AES-256-GCM", note: "Client-side Web Crypto API" },
-      { label: "Key Derivation", value: "Argon2id", note: "Memory-hard hashing" },
-      { label: "Authentication", value: "Passkeys / MFA", note: "FIDO2 / WebAuthn" },
-      { label: "Audit Integrity", value: "Chained Hashes", note: "Tamper-evident logging" }
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Prisma", "Web Crypto API", "Argon2id", "WebAuthn"],
-    overview: "SentinelVault is a production-grade Zero-Knowledge security architecture designed to store and share sensitive credentials. By executing all cryptographic operations client-side within the user's browser using the native Web Crypto API, the backend database and hosting infrastructure store solely encrypted ciphertext and public key metadata. Even in the event of a total server breach, attackers cannot access user credentials.",
-    problemStatement: "Centralized credential storage platforms represent high-value targets for catastrophic breaches. When companies store credentials with reversible server-side encryption or weak hashing, unauthorized internal actors or compromised servers immediately leak raw customer credentials.",
-    objectives: [
-      "Guarantee Zero-Knowledge architecture: ensure plaintext credentials and master keys never leave the client's browser.",
-      "Implement memory-hard Argon2id key derivation to withstand modern GPU-accelerated brute-force attacks.",
-      "Support passwordless authentication with WebAuthn Passkeys alongside standard Multi-Factor Authentication (MFA).",
-      "Construct a cryptographically chained audit ledger where each event references previous entry hashes to prevent log tampering."
-    ],
-    responsibilities: [
-      "Architected the client-side Web Crypto API pipeline performing AES-256-GCM encryption with fresh IVs per secret.",
-      "Configured Argon2id key derivation parameters with high memory and iteration cost.",
-      "Built the Node.js/Express backend, Prisma ORM schema, and PostgreSQL database storing strictly ciphertext.",
-      "Implemented cryptographically linked audit logging mimicking blockchain hash chains for compliance verification.",
-      "Designed the responsive Next.js frontend with vault categorization, password strength analysis, and secure sharing."
-    ],
-    architectureSummary: "Client derives key via Argon2id → encrypts payload with AES-256-GCM → sends ciphertext to server → server stores in PostgreSQL and appends to hash-chained audit log.",
-    architectureSteps: [
-      { step: "01", title: "Master Key Derivation", description: "User enters master passphrase; client derives 256-bit key locally using Argon2id with salt." },
-      { step: "02", title: "Client-Side Encryption", description: "Credential encrypted via AES-256-GCM using Web Crypto API with cryptographically random 96-bit IV." },
-      { step: "03", title: "Ciphertext Ingestion", description: "Ciphertext, authentication tag, and IV transmitted over HTTPS to backend; master key destroyed from memory." },
-      { step: "04", title: "PostgreSQL Persistence", description: "Prisma stores ciphertext record alongside user metadata with foreign key isolation." },
-      { step: "05", title: "Cryptographic Chained Audit", description: "Audit record generated hashing current event payload concatenated with previous event's SHA-256 hash." }
-    ],
-    dataHandling: "All credentials stored as base64-encoded ciphertexts with accompanying authentication tags. Server schema strictly isolates encrypted vaults by tenant ID.",
-    modelDesign: "Pure cryptographic architecture. Web Crypto API guarantees native browser C++ speed for AES-256-GCM encryption and decryption.",
-    benchmarks: [
-      { model: "Argon2id Derivation", metric: "Derivation Latency", score: "~250ms", note: "Balanced resistance against brute-force" },
-      { model: "Client Encryption", metric: "Throughput", score: "< 2ms", note: "Native hardware-accelerated Web Crypto API" },
-      { model: "Audit Trail", metric: "Tamper Detection", score: "Cryptographic", note: "Linked SHA-256 Merkle chain" }
-    ],
-    challengesAndDebugging: [
-      "Cross-browser Web Crypto API compatibility: Resolved subtle differences in ArrayBuffer handling between Safari and Chromium engines.",
-      "Preventing secret leakage in client memory: Implemented rigorous memory zeroing techniques on sensitive variables post-encryption."
-    ],
-    limitationsAndFuture: [
-      "Adding Shamir's Secret Sharing for enterprise multi-party key recovery without relying on centralized master recovery keys."
-    ],
-    verificationNotes: "Documented in academic resume and verified architecture specification."
-  },
+
   {
     slug: "clearflow-tn",
     title: "ClearFlow TN — Municipal Water Analytics Platform",
