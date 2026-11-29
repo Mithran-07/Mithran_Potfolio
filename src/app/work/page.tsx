@@ -4,7 +4,7 @@ import React, { useState, useMemo } from "react";
 import { PROJECTS } from "@/data/portfolio";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Filter, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 export default function WorkPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -36,10 +36,11 @@ export default function WorkPage() {
   return (
     <div className="space-y-12">
       <SectionHeading
+        as="h1"
         index="01"
-        category="Project Index & Repository Audit"
+        category="Project Index & Case Studies"
         title="Engineering Archive"
-        subtitle="A complete, auditable catalog of implemented systems, research benchmarks, and hardware prototypes across AI/ML, computer vision, and systems engineering."
+        subtitle="A documented catalog of implemented AI systems, research benchmarks, active in-progress builds, and software prototypes across agentic AI, multimodal systems, security, and full-stack engineering."
       />
 
       {/* Filter and Search Controls */}
@@ -56,6 +57,8 @@ export default function WorkPage() {
             return (
               <button
                 key={category}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedCategory(category)}
                 className={`px-3 py-1.5 text-xs font-mono tracking-tight transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9381E] ${
                   isSelected
@@ -77,25 +80,27 @@ export default function WorkPage() {
         </div>
 
         {/* Search Input */}
-        <div className="relative w-full md:w-72">
+        <div className="relative w-full md:w-72 shrink-0">
           <input
             type="text"
+            aria-label="Search projects by stack, title, or topic"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search stack, title, or topic..."
-            className="w-full pl-9 pr-4 py-1.5 bg-[#FFFFFF] border border-[#E7E2D8] text-xs font-mono text-[#141413] placeholder-[#8C827A] focus:outline-none focus:border-[#141413] transition-colors"
+            className="w-full pl-9 pr-4 py-1.5 bg-[#FFFFFF] border border-[#E7E2D8] text-xs font-mono text-[#141413] placeholder-[#8C827A] focus:outline-none focus:border-[#141413] focus-visible:ring-2 focus-visible:ring-[#D9381E] transition-colors"
           />
-          <Search className="w-3.5 h-3.5 text-[#8C827A] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-[#8C827A] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
         </div>
       </div>
 
       {/* Filter Result Status */}
       <div className="flex items-center justify-between font-mono text-xs text-[#8C827A]">
         <span>
-          Showing {filteredProjects.length} of {PROJECTS.length} verified projects
+          Showing {filteredProjects.length} of {PROJECTS.length} documented projects
         </span>
         {selectedCategory !== "All" && (
           <button
+            type="button"
             onClick={() => {
               setSelectedCategory("All");
               setSearchQuery("");
@@ -123,6 +128,7 @@ export default function WorkPage() {
             Try adjusting your query or resetting the category filter.
           </p>
           <button
+            type="button"
             onClick={() => {
               setSelectedCategory("All");
               setSearchQuery("");

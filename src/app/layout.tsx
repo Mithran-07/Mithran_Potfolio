@@ -3,6 +3,7 @@ import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { PERSONAL_INFO } from "@/data/portfolio";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -24,34 +25,41 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mithran A. — Applied AI & GenAI Engineer",
-  description: "Personal engineering portfolio of Mithran A., undergraduate in Artificial Intelligence & Machine Learning at Chennai Institute of Technology. Specializing in computer vision, agentic pipelines, deep learning research, and deterministic software architectures.",
+  metadataBase: new URL("https://mithran-sandy.vercel.app"),
+  title: `${PERSONAL_INFO.name} — ${PERSONAL_INFO.role}`,
+  description: `Personal engineering portfolio of ${PERSONAL_INFO.name}, undergraduate Artificial Intelligence and Machine Learning student at ${PERSONAL_INFO.institution}. Focused on agentic AI, generative AI applications, AI security, and multimodal software systems.`,
   keywords: [
-    "Mithran A",
-    "AI Engineer",
-    "Machine Learning Engineer",
-    "Computer Vision",
-    "DermAI",
-    "AegisSwarm",
-    "Pathway Streaming RAG",
+    PERSONAL_INFO.name,
+    "Applied AI Engineer",
+    "Agentic AI",
+    "Generative AI",
+    "AI Security",
+    "Multimodal AI",
+    "VerityOps AI",
+    "Clipsona",
+    "AutoHeal AI",
+    "DermAI V2",
+    "Sentinel Vault",
     "RegShield",
     "Chennai Institute of Technology",
     "PyTorch",
-    "LangGraph"
+    "LangGraph",
+    "FastAPI",
   ],
-  authors: [{ name: "Mithran A.", url: "https://github.com/Mithran-07" }],
-  creator: "Mithran A.",
+  authors: [{ name: PERSONAL_INFO.name, url: PERSONAL_INFO.github }],
+  creator: PERSONAL_INFO.name,
   openGraph: {
-    title: "Mithran A. — Applied AI & GenAI Engineer",
-    description: "Personal engineering portfolio and research case studies across computer vision, agentic pipelines, and high-throughput systems.",
+    title: `${PERSONAL_INFO.name} — ${PERSONAL_INFO.role}`,
+    description: `Personal engineering portfolio and technical case studies of ${PERSONAL_INFO.name} across agentic AI, AI security, multimodal systems, and applied machine learning.`,
+    url: "https://mithran-sandy.vercel.app",
     type: "website",
     locale: "en_US",
-    siteName: "Mithran A. Portfolio",
+    siteName: `${PERSONAL_INFO.name} Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mithran A. — Applied AI & GenAI Engineer",
-    description: "Personal engineering portfolio and research case studies across computer vision, agentic pipelines, and high-throughput systems.",
+    title: `${PERSONAL_INFO.name} — ${PERSONAL_INFO.role}`,
+    description: `Personal engineering portfolio and technical case studies of ${PERSONAL_INFO.name} across agentic AI, AI security, multimodal systems, and applied machine learning.`,
   },
   robots: {
     index: true,

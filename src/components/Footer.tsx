@@ -16,12 +16,12 @@ export const Footer: React.FC = () => {
                 {PERSONAL_INFO.wordmark}
               </span>
               <p className="mt-2 text-sm text-[#57534E] leading-relaxed max-w-sm">
-                Applied AI & Machine Learning engineer entering 7th semester at Chennai Institute of Technology. Dedicated to deterministic system engineering and explainable deep learning.
+                Undergraduate Artificial Intelligence &amp; Machine Learning student at Chennai Institute of Technology building applied AI, agentic systems, AI security controls, and multimodal software.
               </p>
             </div>
             <div className="font-mono text-xs text-[#8C827A] space-y-1">
               <p>Chennai Institute of Technology (CIT), Chennai, TN</p>
-              <p>B.E. AI & ML • 2024 — 2028 • CGPA: 7.5 / 10</p>
+              <p>B.E. Artificial Intelligence &amp; Machine Learning • {PERSONAL_INFO.timeline}</p>
             </div>
           </div>
 
@@ -43,12 +43,12 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/credentials" className="text-[#57534E] hover:text-[#D9381E] transition-colors">
-                  [03] Internships & Certifications
+                  [03] Experience &amp; Credentials
                 </Link>
               </li>
               <li>
                 <Link href="/writing" className="text-[#57534E] hover:text-[#D9381E] transition-colors">
-                  [04] Publications & Essays
+                  [04] Technical Writing &amp; Notes
                 </Link>
               </li>
               <li>
@@ -83,7 +83,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[#57534E] hover:text-[#D9381E] transition-colors"
                 >
-                  <span>LinkedIn (Mithran A.)</span>
+                  <span>LinkedIn ({PERSONAL_INFO.name})</span>
                   <ArrowUpRight className="w-3 h-3 opacity-60" />
                 </a>
               </li>
@@ -96,17 +96,6 @@ export const Footer: React.FC = () => {
                 >
                   <span>Medium (@mithrantheking2007)</span>
                   <ArrowUpRight className="w-3 h-3 opacity-60" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={PERSONAL_INFO.resumePdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#141413] font-medium hover:text-[#D9381E] transition-colors"
-                >
-                  <span>Verified Resume (PDF)</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-80" />
                 </a>
               </li>
               <li>
@@ -124,15 +113,13 @@ export const Footer: React.FC = () => {
         {/* Colophon & Metadata */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-[#8C827A]">
           <div>
-            <span>© 2026 Mithran A. All verified rights reserved.</span>
+            <span>© 2026 {PERSONAL_INFO.name} — All rights reserved.</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
 
-            <span>Typeset in Newsreader & Plus Jakarta Sans</span>
+            <span>Typeset in Newsreader &amp; Plus Jakarta Sans</span>
             <span>•</span>
             <span>Next.js App Router</span>
-            <span>•</span>
-            <span className="text-[#141413]">Production Ready</span>
           </div>
         </div>
       </div>

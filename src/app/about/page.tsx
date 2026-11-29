@@ -1,14 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, FileText, CheckCircle2, GraduationCap, MapPin, Award } from "lucide-react";
+import { ArrowRight, ArrowUpRight, GraduationCap, MapPin, Award } from "lucide-react";
 import { PERSONAL_INFO, SKILL_CATEGORIES } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
-import { TechnologyTag } from "@/components/TechnologyTag";
 
 export const metadata: Metadata = {
-  title: "About Mithran A. — Academic Journey & Technical Approach",
-  description: "Academic journey, engineering principles, and technical competencies of Mithran A., undergraduate in AI & ML at Chennai Institute of Technology.",
+  title: `About ${PERSONAL_INFO.name} — Academic Journey & Technical Approach`,
+  description: `Academic journey, engineering principles, and technical competencies of ${PERSONAL_INFO.name}, undergraduate Artificial Intelligence & Machine Learning student at ${PERSONAL_INFO.institution}.`,
 };
 
 export default function AboutPage() {
@@ -19,10 +18,11 @@ export default function AboutPage() {
           ───────────────────────────────────────────────────────── */}
       <section>
         <SectionHeading
+          as="h1"
           index="02"
-          category="Curriculum & Philosophy"
+          category="Academic Background & Capabilities"
           title="Academic Journey & Approach"
-          subtitle="Grounded in empirical machine learning research, software systems engineering, and disciplined academic coursework at Chennai Institute of Technology."
+          subtitle="Undergraduate Artificial Intelligence and Machine Learning student at Chennai Institute of Technology focused on applied AI, agentic systems, software reliability, and multimodal applications."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -31,28 +31,6 @@ export default function AboutPage() {
             {PERSONAL_INFO.bio.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
-
-            <div className="pt-4 flex flex-wrap items-center gap-4">
-              <a
-                href={PERSONAL_INFO.resumePdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#141413] text-[#FAF8F5] text-xs font-mono uppercase tracking-wider hover:bg-[#D9381E] transition-colors"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Download Official Resume (PDF)</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
-              </a>
-              <a
-                href={PERSONAL_INFO.resumeDriveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-3 border border-[#E7E2D8] text-xs font-mono text-[#57534E] hover:text-[#141413] hover:border-[#141413] transition-colors"
-              >
-                <span>Google Drive Mirror</span>
-                <ArrowUpRight className="w-3 h-3 opacity-60" />
-              </a>
-            </div>
           </div>
 
           {/* Academic Snapshot Card */}
@@ -77,13 +55,13 @@ export default function AboutPage() {
               </div>
               <div className="flex items-start gap-2">
                 <Award className="w-4 h-4 text-[#D9381E] shrink-0 mt-0.5" />
-                <span>CGPA: {PERSONAL_INFO.cgpa} • {PERSONAL_INFO.semester}</span>
+                <span>{PERSONAL_INFO.semester}</span>
               </div>
             </div>
 
             <div className="pt-3 border-t border-[#F0EBE0] space-y-1 text-[#8C827A]">
-              <p>Duration: {PERSONAL_INFO.timeline}</p>
-              <p>Email: {PERSONAL_INFO.academicEmail}</p>
+              <p>Timeline: {PERSONAL_INFO.timeline}</p>
+              <p>Email: {PERSONAL_INFO.email}</p>
             </div>
           </div>
         </div>
@@ -106,7 +84,7 @@ export default function AboutPage() {
             >
               <div>
                 <span className="font-mono text-xs font-bold text-[#D9381E] block mb-3">
-                  0{idx + 1} // RULE
+                  0{idx + 1} {"//"} RULE
                 </span>
                 <h4 className="font-serif text-xl font-medium text-[#141413] mb-3">
                   {p.title}
@@ -130,10 +108,10 @@ export default function AboutPage() {
             <span>Skill Architecture</span>
           </div>
           <h3 className="font-serif text-3xl font-normal text-[#141413]">
-            Verified Competencies & Demonstrated Stack
+            Technical Skills &amp; Ongoing Learning
           </h3>
           <p className="text-sm text-[#57534E] mt-1 max-w-2xl">
-            Organized into verified operational domains based on repository commits, laboratory experiments, and coursework.
+            Derived directly from verified repositories and engineering projects, distinguishing individually demonstrated skills from collaborative project-level exposure and ongoing cloud learning.
           </p>
         </div>
 
@@ -151,7 +129,7 @@ export default function AboutPage() {
                   <p className="text-xs text-[#8C827A] font-sans">{cat.description}</p>
                 </div>
                 <span className="font-mono text-[11px] text-[#8C827A]">
-                  {cat.skills.length} verified technologies
+                  {cat.skills.length} items
                 </span>
               </div>
 
@@ -166,10 +144,12 @@ export default function AboutPage() {
                         {skill.name}
                       </span>
                       <span
-                        className={`text-[10px] font-mono px-1.5 py-0.5 border ${
-                          skill.level === "Core / Demonstrated"
+                        className={`text-[10px] font-mono px-1.5 py-0.5 border shrink-0 ${
+                          skill.level === "Individually Demonstrated"
                             ? "bg-[#FDF2EE] text-[#D9381E] border-[#F6C1B6]"
-                            : "bg-[#F3EFE6] text-[#57534E] border-[#E7E2D8]"
+                            : skill.level === "Project-Level Exposure"
+                              ? "bg-[#F3EFE6] text-[#141413] border-[#D5CFBF]"
+                              : "bg-[#FFFFFF] text-[#57534E] border-[#E7E2D8]"
                         }`}
                       >
                         {skill.level}
@@ -201,7 +181,7 @@ export default function AboutPage() {
           href="/credentials"
           className="inline-flex items-center gap-1.5 text-[#141413] hover:text-[#D9381E] font-semibold"
         >
-          <span>View Verified Credentials</span>
+          <span>View Experience &amp; Credentials</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
       </div>

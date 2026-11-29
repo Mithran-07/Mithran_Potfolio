@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, FileText, Phone, MapPin, Copy, Check, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Copy, Check, ArrowUpRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import { PERSONAL_INFO } from "@/data/portfolio";
 
@@ -9,26 +9,21 @@ import { SectionHeading } from "@/components/SectionHeading";
 
 export default function ContactPage() {
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
 
-  const copyToClipboard = (text: string, type: "email" | "phone") => {
-    navigator.clipboard.writeText(text);
-    if (type === "email") {
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } else {
-      setCopiedPhone(true);
-      setTimeout(() => setCopiedPhone(false), 2000);
-    }
+  const copyEmail = () => {
+    navigator.clipboard.writeText(PERSONAL_INFO.email);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   return (
     <div className="space-y-16 max-w-5xl mx-auto">
       <SectionHeading
+        as="h1"
         index="05"
         category="Direct Correspondence"
         title="Professional Contact"
-        subtitle="Open to applied AI engineering roles, deep learning research internships, and technical collaboration."
+        subtitle="Open to Applied AI, Agentic AI, Generative AI, and AI product engineering internships and startup opportunities."
       />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -39,10 +34,10 @@ export default function ContactPage() {
               Direct Primary Channel
             </span>
             <h3 className="font-serif text-3xl sm:text-4xl font-normal leading-tight text-[#FAF8F5]">
-              Let's talk about building real-world AI systems.
+              Let&apos;s talk about building reliable AI software systems.
             </h3>
             <p className="text-sm sm:text-base text-[#D5CFBF] leading-relaxed font-sans">
-              Whether you are recruiting for an AI/ML engineering internship, discussing dual-branch computer vision research, or exploring agentic systems, feel free to reach out directly via email.
+              Whether you are recruiting for an Applied AI or Generative AI engineering internship, building agentic or multimodal AI products, or collaborating on AI security and reliability workflows, feel free to reach out directly via email.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-3">
@@ -55,7 +50,7 @@ export default function ContactPage() {
               </a>
               <button
                 type="button"
-                onClick={() => copyToClipboard(PERSONAL_INFO.email, "email")}
+                onClick={copyEmail}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#FAF8F5]/30 bg-transparent text-[#FAF8F5] text-xs font-mono uppercase tracking-wider hover:bg-[#FAF8F5]/10 transition-colors"
               >
                 {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -64,26 +59,17 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Academic Inquiries Card */}
-          <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-3 font-mono text-xs">
+          {/* Academic Affiliation Note (No unapproved institutional email or student ID exposed) */}
+          <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2 font-mono text-xs">
             <span className="text-[#8C827A] uppercase tracking-wider block font-semibold">
-              Academic & Institutional Correspondence
+              Academic Affiliation
             </span>
             <p className="font-serif text-base text-[#141413]">
-              Chennai Institute of Technology (CIT)
+              {PERSONAL_INFO.institution}
             </p>
             <p className="text-[#57534E]">
-              Department of Computer Science & Engineering (AI & ML)
+              {PERSONAL_INFO.degree} • {PERSONAL_INFO.semester}
             </p>
-            <div className="pt-2">
-              <a
-                href={`mailto:${PERSONAL_INFO.academicEmail}`}
-                className="inline-flex items-center gap-1.5 text-[#D9381E] hover:underline"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                <span>{PERSONAL_INFO.academicEmail}</span>
-              </a>
-            </div>
           </div>
         </div>
 
@@ -105,22 +91,13 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-center justify-between pt-3">
-                <span className="text-[#8C827A]">Phone:</span>
-                <div className="flex items-center gap-2">
-                  <a
-                    href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, "")}`}
-                    className="text-[#141413] hover:text-[#D9381E] font-medium"
-                  >
-                    {PERSONAL_INFO.phone}
-                  </a>
-                  <button
-                    onClick={() => copyToClipboard(PERSONAL_INFO.phone, "phone")}
-                    className="p-1 text-[#8C827A] hover:text-[#141413]"
-                    title="Copy Phone Number"
-                  >
-                    {copiedPhone ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                  </button>
-                </div>
+                <span className="text-[#8C827A]">Primary Email:</span>
+                <a
+                  href={`mailto:${PERSONAL_INFO.email}`}
+                  className="text-[#141413] hover:text-[#D9381E] font-medium truncate max-w-[210px]"
+                >
+                  {PERSONAL_INFO.email}
+                </a>
               </div>
 
               <div className="flex items-center justify-between pt-3">
@@ -135,7 +112,7 @@ export default function ContactPage() {
           {/* External Verified Profiles */}
           <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-3 font-mono text-xs">
             <span className="text-[#8C827A] uppercase tracking-wider block mb-2 font-semibold">
-              Verified Profiles & Records
+              Profiles &amp; Writing
             </span>
 
             <div className="space-y-2">
@@ -165,7 +142,6 @@ export default function ContactPage() {
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#8C827A]" />
               </a>
 
-
               <a
                 href={PERSONAL_INFO.medium}
                 target="_blank"
@@ -174,22 +150,9 @@ export default function ContactPage() {
               >
                 <div className="flex items-center gap-2">
                   <span className="font-serif font-bold text-sm">M</span>
-                  <span className="text-[#141413] font-medium">Medium Essays</span>
+                  <span className="text-[#141413] font-medium">Medium Technical Writing</span>
                 </div>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#8C827A]" />
-              </a>
-
-              <a
-                href={PERSONAL_INFO.resumePdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-2.5 border border-[#141413] bg-[#141413] text-[#FAF8F5] hover:bg-[#D9381E] hover:border-[#D9381E] transition-colors"
-              >
-                <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4" />
-                  <span className="font-medium">Download Official Resume</span>
-                </div>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
               </a>
             </div>
           </div>

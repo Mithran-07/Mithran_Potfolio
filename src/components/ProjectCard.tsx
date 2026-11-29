@@ -11,10 +11,14 @@ interface ProjectCardProps {
   featured?: boolean;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({
-  project,
-  featured = false,
-}) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+  const isInProgress = project.status === "IN PROGRESS";
+  const isHighlighted =
+    project.status.includes("Deployed") ||
+    project.status.includes("Implemented") ||
+    project.status.includes("Research Benchmark") ||
+    project.status.includes("Completed");
+
   return (
     <article className="group relative flex flex-col justify-between border border-[#E7E2D8] bg-[#FFFFFF] p-6 sm:p-8 transition-all hover:border-[#141413] hover:shadow-[0_4px_24px_rgba(20,20,19,0.06)]">
       <div>
@@ -29,12 +33,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
           <span
             className={`inline-flex items-center px-2 py-0.5 text-[11px] font-mono tracking-tight ${
-              project.status.includes("Deployed") || project.status.includes("Workstation") || project.status.includes("Completed")
-                ? "bg-[#FDF2EE] text-[#D9381E] border border-[#F6C1B6] font-medium"
-                : "bg-[#F3EFE6] text-[#57534E] border border-[#E7E2D8]"
+              isInProgress
+                ? "bg-[#141413] text-[#FAF8F5] border border-[#141413] font-semibold uppercase tracking-wider"
+                : isHighlighted
+                  ? "bg-[#FDF2EE] text-[#D9381E] border border-[#F6C1B6] font-medium"
+                  : "bg-[#F3EFE6] text-[#57534E] border border-[#E7E2D8]"
             }`}
           >
-            {project.status.includes("Deployed") && (
+            {(project.status.includes("Deployed") || isInProgress) && (
               <span className="w-1.5 h-1.5 rounded-full bg-[#D9381E] inline-block mr-1.5 animate-pulse" />
             )}
             {project.status}
@@ -44,7 +50,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         {/* Project Title & Subtitle */}
         <div className="mb-4">
           <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#141413] tracking-tight group-hover:text-[#D9381E] transition-colors">
-            <Link href={`/work/${project.slug}`} className="focus:outline-none">
+            <Link
+              href={`/work/${project.slug}`}
+              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9381E]"
+            >
               {project.title}
             </Link>
           </h3>
@@ -111,8 +120,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#57534E] hover:text-[#141413] transition-colors"
+              className="text-[#57534E] hover:text-[#141413] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9381E]"
               title="Inspect GitHub Repository"
+              aria-label={`Inspect ${project.title} GitHub repository`}
             >
               <GithubIcon className="w-4 h-4" />
             </a>

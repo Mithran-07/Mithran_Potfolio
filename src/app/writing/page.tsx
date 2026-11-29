@@ -1,36 +1,37 @@
 import React from "react";
 import { Metadata } from "next";
-import { ArrowUpRight, BookOpen, Clock, Tag } from "lucide-react";
+import { ArrowUpRight, Clock } from "lucide-react";
 import { WRITING, PERSONAL_INFO } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { TechnologyTag } from "@/components/TechnologyTag";
 
 export const metadata: Metadata = {
-  title: "Writing & Publications — Mithran A.",
-  description: "Technical essays and engineering postmortems on computational dermatology, deterministic AML engines, and streaming RAG by Mithran A.",
+  title: `Technical Writing & Engineering Notes — ${PERSONAL_INFO.name}`,
+  description: `Technical articles and engineering notes published on Medium by ${PERSONAL_INFO.name} covering wearable biomedical concepts, multi-agent security pipelines, and civic flood-response engineering.`,
 };
 
 export default function WritingPage() {
   return (
     <div className="space-y-16 max-w-5xl mx-auto">
       <SectionHeading
+        as="h1"
         index="04"
-        category="Technical Publications"
-        title="Engineering Essays & Postmortems"
-        subtitle="In-depth postmortems and architectural analyses exploring the practical realities of deep learning benchmarks, deterministic finance systems, and streaming retrieval."
+        category="Medium Articles"
+        title="Technical Writing & Engineering Notes"
+        subtitle="Technical articles and architectural notes published on Medium covering wearable biomedical concepts, multi-agent security pipelines, and civic flood-response engineering."
       />
 
       {/* Medium Profile Direct Callout */}
       <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="font-mono text-xs uppercase tracking-wider text-[#D9381E] block mb-1 font-semibold">
-            Primary Publishing Channel
+            Medium Profile
           </span>
           <h3 className="font-serif text-2xl font-normal text-[#141413]">
-            Follow on Medium
+            Read on Medium
           </h3>
           <p className="text-sm text-[#57534E] mt-1 font-sans">
-            Read comprehensive technical articles, benchmarks, and deep-dive code breakdowns.
+            Published engineering write-ups, architecture breakdowns, and project implementation notes (independent technical writing, not peer-reviewed academic publications).
           </p>
         </div>
 
@@ -81,7 +82,7 @@ export default function WritingPage() {
             {article.articleContent && article.articleContent.length > 0 && (
               <div className="p-5 bg-[#FAF8F5] border-l-2 border-[#D9381E] border-y border-r border-[#EFEBE3] space-y-3 font-serif text-sm sm:text-base text-[#292524] italic leading-relaxed">
                 {article.articleContent.map((p, pIdx) => (
-                  <p key={pIdx}>"{p}"</p>
+                  <p key={pIdx}>&ldquo;{p}&rdquo;</p>
                 ))}
               </div>
             )}

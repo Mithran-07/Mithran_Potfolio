@@ -2,9 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight, ExternalLink as ExternalIcon, CheckCircle2, ShieldCheck, AlertCircle } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink as ExternalIcon, CheckCircle2, ShieldCheck } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
-import { PROJECTS, Project } from "@/data/portfolio";
+import { PERSONAL_INFO, PROJECTS } from "@/data/portfolio";
 import { TechnologyTag } from "@/components/TechnologyTag";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 
@@ -25,13 +25,21 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: CaseStudyProps): Promise<Metadata> {
   const { slug } = await params;
   const project = PROJECTS.find((p) => p.slug === slug);
-  if (!project) return { title: "Project Not Found" };
+  if (!project) {
+    return {
+      title: "Project Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
 
   return {
-    title: `${project.title} — Mithran A. Technical Case Study`,
+    title: `${project.title} — ${PERSONAL_INFO.name} Technical Case Study`,
     description: project.subtitle,
     openGraph: {
-      title: `${project.title} — Mithran A.`,
+      title: `${project.title} — ${PERSONAL_INFO.name}`,
       description: project.shortDescription,
     },
   };
@@ -44,6 +52,25 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
   if (!project) {
     notFound();
   }
+
+  const isInProgress = project.status === "IN PROGRESS";
+  const hasSecurityDeepDive = Boolean(
+    project.trustBoundaries ||
+      project.cryptographicMechanisms ||
+      project.threatModelAndAssumptions
+  );
+  const hasBenchmarks = Boolean(project.benchmarks && project.benchmarks.length > 0);
+  const hasTesting = Boolean(
+    project.testingAndValidation && project.testingAndValidation.length > 0
+  );
+
+  let sectionCounter = 4;
+  const securityIdx = hasSecurityDeepDive ? String(++sectionCounter).padStart(2, "0") : null;
+  const benchmarksIdx = hasBenchmarks ? String(++sectionCounter).padStart(2, "0") : null;
+  const stackIdx = String(++sectionCounter).padStart(2, "0");
+  const debuggingIdx = String(++sectionCounter).padStart(2, "0");
+  const testingIdx = hasTesting ? String(++sectionCounter).padStart(2, "0") : null;
+  const limitationsIdx = String(++sectionCounter).padStart(2, "0");
 
   return (
     <article className="space-y-16 max-w-5xl mx-auto">
@@ -68,8 +95,18 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono bg-[#FDF2EE] text-[#D9381E] border border-[#F6C1B6] font-medium">
-              <ShieldCheck className="w-3.5 h-3.5" />
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono ${
+                isInProgress
+                  ? "bg-[#141413] text-[#FAF8F5] border border-[#141413] font-semibold uppercase tracking-wider"
+                  : "bg-[#FDF2EE] text-[#D9381E] border border-[#F6C1B6] font-medium"
+              }`}
+            >
+              {isInProgress ? (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D9381E] inline-block animate-pulse" />
+              ) : (
+                <ShieldCheck className="w-3.5 h-3.5" />
+              )}
               <span>{project.status}</span>
             </span>
           </div>
@@ -121,13 +158,13 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           Verified Metrics Highlight
           ───────────────────────────────────────────────────────── */}
       {project.metrics && project.metrics.length > 0 && (
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#FFFFFF] border border-[#E7E2D8] p-6">
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FFFFFF] border border-[#E7E2D8] p-6">
           {project.metrics.map((m, idx) => (
-            <div key={idx} className="flex flex-col border-l-2 border-[#D9381E] pl-4">
+            <div key={idx} className="flex flex-col min-w-0 border-l-2 border-[#D9381E] pl-4">
               <span className="font-mono text-[10px] uppercase tracking-widest text-[#8C827A]">
                 {m.label}
               </span>
-              <span className="font-serif text-2xl sm:text-3xl font-medium text-[#141413] mt-1">
+              <span className="font-serif text-2xl sm:text-3xl font-medium text-[#141413] mt-1 break-words">
                 {m.value}
               </span>
               {m.note && (
@@ -169,30 +206,30 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           <span className="text-[#D9381E] font-bold mr-1">[02]</span>
           <span>Objectives & Contributions</span>
         </div>
-        <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-3">
+        <div className="md:col-span-8 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="min-w-0 border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-3">
             <h4 className="font-serif text-lg font-medium text-[#141413]">
               Engineering Objectives
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-[#57534E]">
               {project.objectives.map((obj, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="text-[#D9381E] mt-0.5">•</span>
-                  <span>{obj}</span>
+                <li key={i} className="flex items-start gap-2 min-w-0">
+                  <span className="text-[#D9381E] mt-0.5 shrink-0">•</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{obj}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-3">
+          <div className="min-w-0 border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-3">
             <h4 className="font-serif text-lg font-medium text-[#141413]">
-              My Responsibilities
+              {project.responsibilitiesHeading || "My Responsibilities"}
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-[#57534E]">
               {project.responsibilities.map((resp, i) => (
-                <li key={i} className="flex items-start gap-2">
+                <li key={i} className="flex items-start gap-2 min-w-0">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#D9381E] shrink-0 mt-0.5" />
-                  <span>{resp}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{resp}</span>
                 </li>
               ))}
             </ul>
@@ -247,17 +284,17 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
       {/* ─────────────────────────────────────────────────────────
           Security Engineering Deep Dive (When Available)
           ───────────────────────────────────────────────────────── */}
-      {(project.trustBoundaries || project.cryptographicMechanisms || project.threatModelAndAssumptions) && (
+      {hasSecurityDeepDive && (
         <section className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#E7E2D8] pt-12">
           <div className="md:col-span-4 font-mono text-xs uppercase tracking-wider text-[#8C827A]">
-            <span className="text-[#D9381E] font-bold mr-1">[05]</span>
-            <span>Zero-Knowledge & Threat Model</span>
+            <span className="text-[#D9381E] font-bold mr-1">[{securityIdx}]</span>
+            <span>Security &amp; Threat Model</span>
           </div>
           <div className="md:col-span-8 space-y-6">
             {project.trustBoundaries && (
               <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2">
                 <h4 className="font-mono text-xs uppercase tracking-wider text-[#D9381E] font-semibold">
-                  Zero-Knowledge Design & Trust Boundaries
+                  Trust Boundaries &amp; Security Design
                 </h4>
                 <p className="text-sm text-[#57534E] leading-relaxed">
                   {project.trustBoundaries}
@@ -290,7 +327,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
             {project.dataStorageVisibility && (
               <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2">
                 <h4 className="font-mono text-xs uppercase tracking-wider text-[#141413] font-semibold">
-                  Data Storage & Zero Server-Side Visibility
+                  Data Storage &amp; Visibility Boundaries
                 </h4>
                 <p className="text-sm text-[#57534E] leading-relaxed">
                   {project.dataStorageVisibility}
@@ -341,7 +378,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
 
                 {project.threatModelAndAssumptions.guarantees && (
                   <div className="p-4 bg-[#FDF2EE] border border-[#F6C1B6] text-xs font-mono text-[#D9381E] space-y-1">
-                    <span className="font-bold uppercase tracking-wider block">Cryptographic Commitments:</span>
+                    <span className="font-bold uppercase tracking-wider block">Scoped Architectural Commitments:</span>
                     <ul className="list-disc list-inside space-y-0.5 text-[#57534E]">
                       {project.threatModelAndAssumptions.guarantees.map((g, i) => (
                         <li key={i}>{g}</li>
@@ -359,11 +396,11 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
       {/* ─────────────────────────────────────────────────────────
           Verified Benchmarks & Empirical Results Table
           ───────────────────────────────────────────────────────── */}
-      {project.benchmarks && project.benchmarks.length > 0 && (
+      {hasBenchmarks && (
         <section className="border-t border-[#E7E2D8] pt-12">
           <div className="font-mono text-xs uppercase tracking-wider text-[#8C827A] mb-4">
-            <span className="text-[#D9381E] font-bold mr-1">[05]</span>
-            <span>Empirical Benchmarks & Verification</span>
+            <span className="text-[#D9381E] font-bold mr-1">[{benchmarksIdx}]</span>
+            <span>Empirical Benchmarks &amp; Verification</span>
           </div>
 
           <div className="border border-[#E7E2D8] bg-[#FFFFFF] overflow-x-auto">
@@ -396,7 +433,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           ───────────────────────────────────────────────────────── */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#E7E2D8] pt-12">
         <div className="md:col-span-4 font-mono text-xs uppercase tracking-wider text-[#8C827A]">
-          <span className="text-[#D9381E] font-bold mr-1">[06]</span>
+          <span className="text-[#D9381E] font-bold mr-1">[{stackIdx}]</span>
           <span>Technology Stack</span>
         </div>
         <div className="md:col-span-8">
@@ -413,8 +450,8 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           ───────────────────────────────────────────────────────── */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#E7E2D8] pt-12">
         <div className="md:col-span-4 font-mono text-xs uppercase tracking-wider text-[#8C827A]">
-          <span className="text-[#D9381E] font-bold mr-1">[07]</span>
-          <span>Debugging & Trade-offs</span>
+          <span className="text-[#D9381E] font-bold mr-1">[{debuggingIdx}]</span>
+          <span>Debugging &amp; Trade-offs</span>
         </div>
         <div className="md:col-span-8 space-y-3">
           {project.challengesAndDebugging.map((ch, idx) => (
@@ -429,11 +466,11 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
       {/* ─────────────────────────────────────────────────────────
           Testing, Validation & Code Audits
           ───────────────────────────────────────────────────────── */}
-      {project.testingAndValidation && project.testingAndValidation.length > 0 && (
+      {hasTesting && project.testingAndValidation && (
         <section className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#E7E2D8] pt-12">
           <div className="md:col-span-4 font-mono text-xs uppercase tracking-wider text-[#8C827A]">
-            <span className="text-[#D9381E] font-bold mr-1">[08]</span>
-            <span>Testing & Code Audits</span>
+            <span className="text-[#D9381E] font-bold mr-1">[{testingIdx}]</span>
+            <span>Testing &amp; Code Audits</span>
           </div>
           <div className="md:col-span-8 space-y-2">
             {project.testingAndValidation.map((test, idx) => (
@@ -451,8 +488,8 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           ───────────────────────────────────────────────────────── */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#E7E2D8] pt-12">
         <div className="md:col-span-4 font-mono text-xs uppercase tracking-wider text-[#8C827A]">
-          <span className="text-[#D9381E] font-bold mr-1">[09]</span>
-          <span>Limitations & Roadmap</span>
+          <span className="text-[#D9381E] font-bold mr-1">[{limitationsIdx}]</span>
+          <span>Limitations &amp; Roadmap</span>
         </div>
         <div className="md:col-span-8 space-y-2">
           {project.limitationsAndFuture.map((lim, idx) => (
