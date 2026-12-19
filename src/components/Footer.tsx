@@ -16,12 +16,12 @@ export const Footer: React.FC = () => {
                 {PERSONAL_INFO.wordmark}
               </span>
               <p className="mt-2 text-sm text-[#57534E] leading-relaxed max-w-sm">
-                Undergraduate Artificial Intelligence &amp; Machine Learning student at Chennai Institute of Technology building applied AI, agentic systems, AI security controls, and multimodal software.
+                AI/ML undergraduate at Chennai Institute of Technology and AWS Certified AI Practitioner building reliable Generative AI, agentic AI, and machine learning systems.
               </p>
             </div>
             <div className="font-mono text-xs text-[#8C827A] space-y-1">
               <p>Chennai Institute of Technology (CIT), Chennai, TN</p>
-              <p>B.E. Artificial Intelligence &amp; Machine Learning • {PERSONAL_INFO.timeline}</p>
+              <p>{PERSONAL_INFO.degree} • {PERSONAL_INFO.timeline}</p>
             </div>
           </div>
 
@@ -95,6 +95,17 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 text-[#57534E] hover:text-[#D9381E] transition-colors"
                 >
                   <span>Medium (@mithrantheking2007)</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-60" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={PERSONAL_INFO.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#141413] hover:text-[#D9381E] font-medium transition-colors"
+                >
+                  <span>View Résumé</span>
                   <ArrowUpRight className="w-3 h-3 opacity-60" />
                 </a>
               </li>

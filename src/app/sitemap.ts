@@ -1,8 +1,8 @@
 import { MetadataRoute } from "next";
-import { PROJECTS } from "@/data/portfolio";
+import { PERSONAL_INFO, PROJECTS } from "@/data/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://mithran-sandy.vercel.app";
+  const baseUrl = PERSONAL_INFO.siteUrl;
 
   const staticRoutes = [
     "",

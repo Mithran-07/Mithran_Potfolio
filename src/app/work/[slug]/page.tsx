@@ -2,13 +2,31 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight, ExternalLink as ExternalIcon, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink as ExternalIcon, CheckCircle2, ShieldCheck, PlayCircle } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import { PERSONAL_INFO, PROJECTS } from "@/data/portfolio";
 import { TechnologyTag } from "@/components/TechnologyTag";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 
 
+
+function renderInlineCode(text: string): React.ReactNode {
+  const parts = text.split(/(`[^`]+`)/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) => {
+    if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
+      return (
+        <code
+          key={idx}
+          className="font-mono text-[0.9em] bg-[#F3EFE6] text-[#141413] px-1 py-0.5 border border-[#E7E2D8] break-words"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
 
 interface CaseStudyProps {
   params: Promise<{
@@ -117,7 +135,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           {project.title}
         </h1>
         <p className="mt-4 text-base sm:text-xl text-[#57534E] leading-relaxed font-sans max-w-3xl">
-          {project.subtitle}
+          {renderInlineCode(project.subtitle)}
         </p>
 
         {/* Role & Links Bar */}
@@ -127,7 +145,20 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
             <span className="text-[#141413] font-medium">{project.role}</span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            {project.videoDemos &&
+              project.videoDemos.map((demo, idx) => (
+                <a
+                  key={idx}
+                  href={demo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#D9381E] text-[#D9381E] uppercase tracking-wider hover:bg-[#D9381E] hover:text-[#FAF8F5] transition-colors"
+                >
+                  <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{demo.label}</span>
+                </a>
+              ))}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -186,15 +217,52 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           <span>Overview & Problem</span>
         </div>
         <div className="md:col-span-8 space-y-6 text-sm sm:text-base text-[#292524] leading-relaxed">
-          <p>{project.overview}</p>
+          <p>{renderInlineCode(project.overview)}</p>
           <div className="p-5 bg-[#FFFFFF] border-l-2 border-[#D9381E] border-y border-r border-[#E7E2D8]">
             <h4 className="font-mono text-xs uppercase tracking-wider text-[#D9381E] font-semibold mb-2">
               The Critical Engineering Problem
             </h4>
             <p className="text-sm text-[#57534E] leading-relaxed">
-              {project.problemStatement}
+              {renderInlineCode(project.problemStatement)}
             </p>
           </div>
+          {project.videoDemos && project.videoDemos.length > 0 && (
+            <div className="p-5 bg-[#FAF8F5] border border-[#E7E2D8] space-y-3">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#141413] font-semibold block">
+                Demonstration Video Showcase
+              </span>
+              {project.videoDemos.map((demo, dIdx) => (
+                <div
+                  key={dIdx}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#141413]">
+                      <span className="font-semibold">{demo.label}</span>
+                      {demo.duration && (
+                        <span className="text-[#8C827A]">({demo.duration})</span>
+                      )}
+                    </div>
+                    {demo.note && (
+                      <p className="text-xs text-[#57534E] leading-relaxed">
+                        {demo.note}
+                      </p>
+                    )}
+                  </div>
+                  <a
+                    href={demo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#141413] text-[#FAF8F5] font-mono text-xs uppercase tracking-wider hover:bg-[#D9381E] transition-colors shrink-0 self-start sm:self-center"
+                  >
+                    <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Watch Showcase</span>
+                    <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -215,7 +283,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
               {project.objectives.map((obj, i) => (
                 <li key={i} className="flex items-start gap-2 min-w-0">
                   <span className="text-[#D9381E] mt-0.5 shrink-0">•</span>
-                  <span className="min-w-0 [overflow-wrap:anywhere]">{obj}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{renderInlineCode(obj)}</span>
                 </li>
               ))}
             </ul>
@@ -229,7 +297,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
               {project.responsibilities.map((resp, i) => (
                 <li key={i} className="flex items-start gap-2 min-w-0">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#D9381E] shrink-0 mt-0.5" />
-                  <span className="min-w-0 [overflow-wrap:anywhere]">{resp}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{renderInlineCode(resp)}</span>
                 </li>
               ))}
             </ul>
@@ -266,7 +334,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
               Data & Storage Model
             </h4>
             <p className="text-sm text-[#57534E] leading-relaxed">
-              {project.dataHandling}
+              {renderInlineCode(project.dataHandling)}
             </p>
           </div>
 
@@ -275,7 +343,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
               Core Topology & Architectural Decisions
             </h4>
             <p className="text-sm text-[#57534E] leading-relaxed">
-              {project.modelDesign}
+              {renderInlineCode(project.modelDesign)}
             </p>
           </div>
         </div>
@@ -297,7 +365,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                   Trust Boundaries &amp; Security Design
                 </h4>
                 <p className="text-sm text-[#57534E] leading-relaxed">
-                  {project.trustBoundaries}
+                  {renderInlineCode(project.trustBoundaries)}
                 </p>
               </div>
             )}
@@ -308,7 +376,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                   Cryptographic Mechanisms & Key Management
                 </h4>
                 <p className="text-sm text-[#57534E] leading-relaxed">
-                  {project.cryptographicMechanisms}
+                  {renderInlineCode(project.cryptographicMechanisms)}
                 </p>
               </div>
             )}
@@ -319,7 +387,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                   Authentication, Sessions & Authorization
                 </h4>
                 <p className="text-sm text-[#57534E] leading-relaxed">
-                  {project.authAndAuthorization}
+                  {renderInlineCode(project.authAndAuthorization)}
                 </p>
               </div>
             )}
@@ -330,7 +398,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                   Data Storage &amp; Visibility Boundaries
                 </h4>
                 <p className="text-sm text-[#57534E] leading-relaxed">
-                  {project.dataStorageVisibility}
+                  {renderInlineCode(project.dataStorageVisibility)}
                 </p>
               </div>
             )}
@@ -355,7 +423,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                       {project.threatModelAndAssumptions.inScope.map((item, i) => (
                         <li key={i} className="flex items-start gap-1.5">
                           <span className="text-[#D9381E] font-bold">✓</span>
-                          <span>{item}</span>
+                          <span>{renderInlineCode(item)}</span>
                         </li>
                       ))}
                     </ul>
@@ -369,7 +437,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                       {project.threatModelAndAssumptions.outOfScope.map((item, i) => (
                         <li key={i} className="flex items-start gap-1.5">
                           <span className="text-[#8C827A] font-bold">✕</span>
-                          <span>{item}</span>
+                          <span>{renderInlineCode(item)}</span>
                         </li>
                       ))}
                     </ul>
@@ -381,7 +449,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                     <span className="font-bold uppercase tracking-wider block">Scoped Architectural Commitments:</span>
                     <ul className="list-disc list-inside space-y-0.5 text-[#57534E]">
                       {project.threatModelAndAssumptions.guarantees.map((g, i) => (
-                        <li key={i}>{g}</li>
+                        <li key={i}>{renderInlineCode(g)}</li>
                       ))}
                     </ul>
                   </div>
@@ -416,10 +484,10 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
               <tbody className="divide-y divide-[#F0EBE0] font-mono text-xs">
                 {project.benchmarks.map((b, idx) => (
                   <tr key={idx} className="hover:bg-[#FAF8F5] transition-colors">
-                    <td className="py-3 px-4 font-semibold text-[#141413]">{b.model}</td>
-                    <td className="py-3 px-4 text-[#57534E]">{b.metric}</td>
-                    <td className="py-3 px-4 text-[#D9381E] font-bold">{b.score}</td>
-                    <td className="py-3 px-4 text-[#8C827A]">{b.note}</td>
+                    <td className="py-3 px-4 font-semibold text-[#141413]">{renderInlineCode(b.model)}</td>
+                    <td className="py-3 px-4 text-[#57534E]">{renderInlineCode(b.metric)}</td>
+                    <td className="py-3 px-4 text-[#D9381E] font-bold">{renderInlineCode(b.score)}</td>
+                    <td className="py-3 px-4 text-[#8C827A]">{renderInlineCode(b.note)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -457,7 +525,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           {project.challengesAndDebugging.map((ch, idx) => (
             <div key={idx} className="p-4 bg-[#FFFFFF] border border-[#E7E2D8] flex items-start gap-3">
               <span className="font-mono text-xs text-[#D9381E] font-semibold mt-0.5">#{idx + 1}</span>
-              <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">{ch}</p>
+              <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">{renderInlineCode(ch)}</p>
             </div>
           ))}
         </div>
@@ -476,7 +544,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
             {project.testingAndValidation.map((test, idx) => (
               <div key={idx} className="p-4 bg-[#FFFFFF] border border-[#E7E2D8] flex items-start gap-3">
                 <CheckCircle2 className="w-4 h-4 text-[#D9381E] shrink-0 mt-0.5" />
-                <span className="text-xs sm:text-sm text-[#57534E] leading-relaxed">{test}</span>
+                <span className="text-xs sm:text-sm text-[#57534E] leading-relaxed">{renderInlineCode(test)}</span>
               </div>
             ))}
           </div>
@@ -494,7 +562,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
         <div className="md:col-span-8 space-y-2">
           {project.limitationsAndFuture.map((lim, idx) => (
             <div key={idx} className="p-4 bg-[#FAF8F5] border border-[#E7E2D8] text-xs sm:text-sm text-[#57534E]">
-              {lim}
+              {renderInlineCode(lim)}
             </div>
           ))}
         </div>
@@ -509,7 +577,7 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
           <span className="text-[#141413] font-semibold block mb-0.5">
             Audit Integrity & Evidence Basis
           </span>
-          <p className="text-[#8C827A]">{project.verificationNotes}</p>
+          <p className="text-[#8C827A]">{renderInlineCode(project.verificationNotes)}</p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">

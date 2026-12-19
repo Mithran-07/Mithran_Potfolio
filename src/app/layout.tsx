@@ -25,22 +25,27 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mithran-sandy.vercel.app"),
+  metadataBase: new URL(PERSONAL_INFO.siteUrl),
   title: `${PERSONAL_INFO.name} — ${PERSONAL_INFO.role}`,
-  description: `Personal engineering portfolio of ${PERSONAL_INFO.name}, undergraduate Artificial Intelligence and Machine Learning student at ${PERSONAL_INFO.institution}. Focused on agentic AI, generative AI applications, AI security, and multimodal software systems.`,
+  description: `Personal AI/ML engineering portfolio of ${PERSONAL_INFO.name}, ${PERSONAL_INFO.degree} undergraduate at ${PERSONAL_INFO.institution} and AWS Certified AI Practitioner (AIF-C01).`,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     PERSONAL_INFO.name,
-    "Applied AI Engineer",
-    "Agentic AI",
-    "Generative AI",
-    "AI Security",
-    "Multimodal AI",
+    "AI/ML Engineer",
+    "Generative AI Engineer",
+    "Agentic AI Engineer",
+    "AWS Certified AI Practitioner",
+    "AIF-C01",
     "VerityOps AI",
     "Clipsona",
     "AutoHeal AI",
+    "MergeFlow AI",
     "DermAI V2",
+    "Skin Lesion Classification",
+    "ClearFlow TN",
     "Sentinel Vault",
-    "RegShield",
     "Chennai Institute of Technology",
     "PyTorch",
     "LangGraph",
@@ -50,8 +55,8 @@ export const metadata: Metadata = {
   creator: PERSONAL_INFO.name,
   openGraph: {
     title: `${PERSONAL_INFO.name} — ${PERSONAL_INFO.role}`,
-    description: `Personal engineering portfolio and technical case studies of ${PERSONAL_INFO.name} across agentic AI, AI security, multimodal systems, and applied machine learning.`,
-    url: "https://mithran-sandy.vercel.app",
+    description: `Portfolio and technical case studies of ${PERSONAL_INFO.name} across agentic AI systems, generative AI workflows, AI security, multimodal applications, and applied machine learning.`,
+    url: PERSONAL_INFO.siteUrl,
     type: "website",
     locale: "en_US",
     siteName: `${PERSONAL_INFO.name} Portfolio`,
@@ -59,12 +64,38 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${PERSONAL_INFO.name} — ${PERSONAL_INFO.role}`,
-    description: `Personal engineering portfolio and technical case studies of ${PERSONAL_INFO.name} across agentic AI, AI security, multimodal systems, and applied machine learning.`,
+    description: `Portfolio and technical case studies of ${PERSONAL_INFO.name} across agentic AI, generative AI, AI security, and applied machine learning.`,
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PERSONAL_INFO.name,
+  url: PERSONAL_INFO.siteUrl,
+  jobTitle: PERSONAL_INFO.role,
+  email: `mailto:${PERSONAL_INFO.email}`,
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: PERSONAL_INFO.institution,
+  },
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: "AWS Certified AI Practitioner (AIF-C01)",
+    recognizedBy: {
+      "@type": "Organization",
+      name: "Amazon Web Services",
+    },
+  },
+  sameAs: [
+    PERSONAL_INFO.github,
+    PERSONAL_INFO.linkedin,
+    PERSONAL_INFO.medium,
+  ],
 };
 
 export default function RootLayout({
@@ -78,8 +109,21 @@ export default function RootLayout({
       className={`${newsreader.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#141413] font-sans antialiased selection:bg-[#D9381E]/15 selection:text-[#D9381E]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#141413] focus:text-[#FAF8F5] focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider"
+        >
+          Skip to main content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
         <Navbar />
-        <main className="flex-1 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8 md:py-12">
+        <main
+          id="main-content"
+          className="flex-1 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8 md:py-12"
+        >
           {children}
         </main>
         <Footer />

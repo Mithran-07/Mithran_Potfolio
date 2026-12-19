@@ -12,6 +12,24 @@ interface ArchitectureDiagramProps {
   title?: string;
 }
 
+function renderInlineCode(text: string): React.ReactNode {
+  const parts = text.split(/(`[^`]+`)/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) => {
+    if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
+      return (
+        <code
+          key={idx}
+          className="font-mono text-[0.9em] bg-[#EAE4D9]/60 text-[#141413] px-1 py-0.5 border border-[#E7E2D8] break-words"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
 export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
   steps,
   summary,
@@ -30,7 +48,7 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
         </div>
         {summary && (
           <p className="mt-2 sm:mt-0 max-w-md text-xs sm:text-sm text-[#57534E] font-sans">
-            {summary}
+            {renderInlineCode(summary)}
           </p>
         )}
       </div>
@@ -52,10 +70,10 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
                 </span>
               </div>
               <h5 className="font-serif text-lg font-medium text-[#141413] mb-2">
-                {s.title}
+                {renderInlineCode(s.title)}
               </h5>
               <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">
-                {s.description}
+                {renderInlineCode(s.description)}
               </p>
             </div>
           </div>

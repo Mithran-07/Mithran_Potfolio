@@ -1,19 +1,46 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, MapPin, Copy, Check, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Copy, Check, ArrowUpRight, FileText } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 import { PERSONAL_INFO } from "@/data/portfolio";
 
 import { SectionHeading } from "@/components/SectionHeading";
 
 export default function ContactPage() {
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(PERSONAL_INFO.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const copyEmail = async () => {
+    let copied = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(PERSONAL_INFO.email);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = PERSONAL_INFO.email;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        textarea.style.pointerEvents = "none";
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+
+    setCopyStatus(copied ? "copied" : "error");
+    setTimeout(() => setCopyStatus("idle"), 2500);
   };
 
   return (
@@ -23,7 +50,7 @@ export default function ContactPage() {
         index="05"
         category="Direct Correspondence"
         title="Professional Contact"
-        subtitle="Open to Applied AI, Agentic AI, Generative AI, and AI product engineering internships and startup opportunities."
+        subtitle="Open to AI/ML, Generative AI, and Agentic AI engineering internship opportunities and practical AI system collaborations."
       />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -37,10 +64,10 @@ export default function ContactPage() {
               Let&apos;s talk about building reliable AI software systems.
             </h3>
             <p className="text-sm sm:text-base text-[#D5CFBF] leading-relaxed font-sans">
-              Whether you are recruiting for an Applied AI or Generative AI engineering internship, building agentic or multimodal AI products, or collaborating on AI security and reliability workflows, feel free to reach out directly via email.
+              Whether you are recruiting for an AI/ML, Generative AI, or Agentic AI engineering internship, building multimodal AI products, or exploring AI security and reliability workflows, feel free to reach out directly via email or inspect my résumé.
             </p>
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-3">
+            <div className="pt-2 flex flex-wrap gap-3">
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#D9381E] text-[#FAF8F5] text-xs font-mono uppercase tracking-wider hover:bg-[#B82810] transition-colors"
@@ -51,24 +78,61 @@ export default function ContactPage() {
               <button
                 type="button"
                 onClick={copyEmail}
+                aria-label={
+                  copyStatus === "copied"
+                    ? "Email address copied to clipboard"
+                    : copyStatus === "error"
+                      ? `Could not copy automatically. Email address is ${PERSONAL_INFO.email}`
+                      : "Copy email address to clipboard"
+                }
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#FAF8F5]/30 bg-transparent text-[#FAF8F5] text-xs font-mono uppercase tracking-wider hover:bg-[#FAF8F5]/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9381E]"
+              >
+                {copyStatus === "copied" ? (
+                  <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                ) : (
+                  <Copy className="w-4 h-4" aria-hidden="true" />
+                )}
+                <span>
+                  {copyStatus === "copied"
+                    ? "Email Copied!"
+                    : copyStatus === "error"
+                      ? "Copy Failed — Use Mail Link"
+                      : "Copy Email"}
+                </span>
+              </button>
+              <span className="sr-only" aria-live="polite">
+                {copyStatus === "copied"
+                  ? "Email address copied to clipboard."
+                  : copyStatus === "error"
+                    ? `Unable to copy automatically. Please email ${PERSONAL_INFO.email}.`
+                    : ""}
+              </span>
+              <a
+                href={PERSONAL_INFO.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#FAF8F5]/30 bg-transparent text-[#FAF8F5] text-xs font-mono uppercase tracking-wider hover:bg-[#FAF8F5]/10 transition-colors"
               >
-                {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                <span>{copiedEmail ? "Email Copied!" : "Copy Email"}</span>
-              </button>
+                <FileText className="w-4 h-4" />
+                <span>View Résumé</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
+              </a>
             </div>
           </div>
 
-          {/* Academic Affiliation Note (No unapproved institutional email or student ID exposed) */}
+          {/* Academic Affiliation Note (No institutional email, phone, or student ID exposed) */}
           <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-2 font-mono text-xs">
             <span className="text-[#8C827A] uppercase tracking-wider block font-semibold">
-              Academic Affiliation
+              Academic Affiliation &amp; Certification
             </span>
             <p className="font-serif text-base text-[#141413]">
               {PERSONAL_INFO.institution}
             </p>
             <p className="text-[#57534E]">
-              {PERSONAL_INFO.degree} • {PERSONAL_INFO.semester}
+              {PERSONAL_INFO.degree} • {PERSONAL_INFO.timeline}
+            </p>
+            <p className="text-[#D9381E] font-medium pt-1">
+              AWS Certified AI Practitioner (AIF-C01)
             </p>
           </div>
         </div>
@@ -103,7 +167,7 @@ export default function ContactPage() {
               <div className="flex items-center justify-between pt-3">
                 <span className="text-[#8C827A]">Current Status:</span>
                 <span className="text-[#D9381E] font-semibold bg-[#FDF2EE] px-2 py-0.5 border border-[#F6C1B6]">
-                  Open to Opportunities
+                  Open to Internships
                 </span>
               </div>
             </div>
@@ -112,10 +176,23 @@ export default function ContactPage() {
           {/* External Verified Profiles */}
           <div className="border border-[#E7E2D8] bg-[#FFFFFF] p-6 space-y-3 font-mono text-xs">
             <span className="text-[#8C827A] uppercase tracking-wider block mb-2 font-semibold">
-              Profiles &amp; Writing
+              Profiles, Writing &amp; Résumé
             </span>
 
             <div className="space-y-2">
+              <a
+                href={PERSONAL_INFO.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-2.5 border border-[#141413] bg-[#FAF8F5] hover:bg-[#141413] hover:text-[#FAF8F5] transition-colors group"
+              >
+                <div className="flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-[#D9381E]" />
+                  <span className="font-medium">View Résumé</span>
+                </div>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
+              </a>
+
               <a
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"

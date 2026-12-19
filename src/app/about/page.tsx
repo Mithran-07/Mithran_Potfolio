@@ -1,13 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, GraduationCap, MapPin, Award } from "lucide-react";
-import { PERSONAL_INFO, SKILL_CATEGORIES } from "@/data/portfolio";
+import { ArrowRight, ArrowUpRight, GraduationCap, MapPin, Award, ShieldCheck, BookOpen, FileText } from "lucide-react";
+import { PERSONAL_INFO, SKILL_CATEGORIES, CURRENTLY_EXPLORING } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
   title: `About ${PERSONAL_INFO.name} — Academic Journey & Technical Approach`,
-  description: `Academic journey, engineering principles, and technical competencies of ${PERSONAL_INFO.name}, undergraduate Artificial Intelligence & Machine Learning student at ${PERSONAL_INFO.institution}.`,
+  description: `Academic background, AWS AI certification, engineering principles, and technical competencies of ${PERSONAL_INFO.name}, ${PERSONAL_INFO.degree} undergraduate at ${PERSONAL_INFO.institution}.`,
 };
 
 export default function AboutPage() {
@@ -21,8 +21,8 @@ export default function AboutPage() {
           as="h1"
           index="02"
           category="Academic Background & Capabilities"
-          title="Academic Journey & Approach"
-          subtitle="Undergraduate Artificial Intelligence and Machine Learning student at Chennai Institute of Technology focused on applied AI, agentic systems, software reliability, and multimodal applications."
+          title="About Me & Engineering Approach"
+          subtitle="Artificial Intelligence and Machine Learning undergraduate at Chennai Institute of Technology and AWS Certified AI Practitioner focused on practical, reliable, and explainable AI software systems."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -39,12 +39,12 @@ export default function AboutPage() {
               <span className="text-[#8C827A] uppercase tracking-wider block mb-1">
                 Academic Standing
               </span>
-              <h3 className="font-serif text-xl text-[#141413] font-medium">
+              <h3 className="font-serif text-lg text-[#141413] font-medium leading-snug">
                 {PERSONAL_INFO.degree}
               </h3>
             </div>
 
-            <div className="space-y-2 text-[#57534E]">
+            <div className="space-y-2.5 text-[#57534E]">
               <div className="flex items-start gap-2">
                 <GraduationCap className="w-4 h-4 text-[#D9381E] shrink-0 mt-0.5" />
                 <span>{PERSONAL_INFO.institution}</span>
@@ -55,13 +55,26 @@ export default function AboutPage() {
               </div>
               <div className="flex items-start gap-2">
                 <Award className="w-4 h-4 text-[#D9381E] shrink-0 mt-0.5" />
-                <span>{PERSONAL_INFO.semester}</span>
+                <span>{PERSONAL_INFO.semester} ({PERSONAL_INFO.timeline})</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#D9381E] shrink-0 mt-0.5" />
+                <span>AWS Certified AI Practitioner (AIF-C01)</span>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#F0EBE0] space-y-1 text-[#8C827A]">
-              <p>Timeline: {PERSONAL_INFO.timeline}</p>
+            <div className="pt-3 border-t border-[#F0EBE0] space-y-3 text-[#8C827A]">
               <p>Email: {PERSONAL_INFO.email}</p>
+              <a
+                href={PERSONAL_INFO.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#141413] text-[#FAF8F5] uppercase tracking-wider hover:bg-[#D9381E] transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>View Résumé</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
+              </a>
             </div>
           </div>
         </div>
@@ -99,19 +112,67 @@ export default function AboutPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
+          Currently Exploring — Ongoing Self-Study
+          ───────────────────────────────────────────────────────── */}
+      <section id="exploring" className="border-t border-[#E7E2D8] pt-16 space-y-8 scroll-mt-24">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div className="font-mono text-xs uppercase tracking-wider text-[#8C827A] mb-2">
+              <span className="text-[#D9381E] font-bold mr-1">[02]</span>
+              <span>Ongoing Self-Study &amp; Research (Not Completed Certifications)</span>
+            </div>
+            <h3 className="font-serif text-3xl font-normal text-[#141413] flex items-center gap-2.5">
+              <BookOpen className="w-6 h-6 text-[#D9381E]" />
+              <span>Currently Exploring</span>
+            </h3>
+            <p className="text-sm text-[#57534E] mt-1 max-w-2xl">
+              Active books, lecture series, coursework, and technical fundamentals under active study alongside undergraduate engineering work.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {CURRENTLY_EXPLORING.map((item, idx) => (
+            <div
+              key={idx}
+              className="border border-[#E7E2D8] bg-[#FFFFFF] p-5 flex flex-col justify-between space-y-2"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 border-b border-[#F0EBE0] pb-2 mb-2.5 font-mono text-[11px]">
+                  <span className="text-[#D9381E] font-semibold uppercase tracking-wider">
+                    {item.category}
+                  </span>
+                  <span className="text-[#8C827A]">Ongoing Self-Study</span>
+                </div>
+                <h4 className="font-serif text-lg font-medium text-[#141413]">
+                  {item.title}
+                </h4>
+                <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-1">
+                  {item.description}
+                </p>
+              </div>
+              <span className="font-mono text-[10px] text-[#8C827A] pt-1">
+                {item.source}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────
           Technical Competencies & Demonstrated Skills
           ───────────────────────────────────────────────────────── */}
       <section className="border-t border-[#E7E2D8] pt-16 space-y-10">
         <div>
           <div className="font-mono text-xs uppercase tracking-wider text-[#8C827A] mb-2">
-            <span className="text-[#D9381E] font-bold mr-1">[02]</span>
+            <span className="text-[#D9381E] font-bold mr-1">[03]</span>
             <span>Skill Architecture</span>
           </div>
           <h3 className="font-serif text-3xl font-normal text-[#141413]">
             Technical Skills &amp; Ongoing Learning
           </h3>
           <p className="text-sm text-[#57534E] mt-1 max-w-2xl">
-            Derived directly from verified repositories and engineering projects, distinguishing individually demonstrated skills from collaborative project-level exposure and ongoing cloud learning.
+            Derived directly from verified repositories and engineering projects, distinguishing individually demonstrated skills from project-level exposure and ongoing study.
           </p>
         </div>
 

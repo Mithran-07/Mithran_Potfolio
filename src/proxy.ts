@@ -5,13 +5,14 @@ const PUBLIC_PROJECT_SLUGS = new Set([
   "verityops-ai",
   "clipsona",
   "autoheal-ai",
+  "mergeflow-ai",
   "skin-lesion-dermal-ai",
   "sentinel-vault",
-  "regshield-aml-compliance",
-  "aegis-swarm-autonomous-security",
-  "gesture-control-virtual-mouse",
   "clearflow-tn",
   "smart-wound-bio-patch",
+  "aegis-swarm-autonomous-security",
+  "regshield-aml-compliance",
+  "gesture-control-virtual-mouse",
 ]);
 
 export function proxy(request: NextRequest) {

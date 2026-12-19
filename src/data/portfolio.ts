@@ -17,6 +17,7 @@ export interface Project {
     | "Implemented Research MVP"
     | "Working Prototype"
     | "IN PROGRESS"
+    | "Research Prototype"
     | "Research Benchmark & Deployed Demo"
     | "Deployed Prototype (Live Vercel)"
     | "Hackathon Prototype"
@@ -30,6 +31,12 @@ export interface Project {
   shortDescription: string;
   githubUrl?: string;
   liveUrl?: string;
+  videoDemos?: {
+    label: string;
+    duration?: string;
+    url: string;
+    note?: string;
+  }[];
   metrics: { label: string; value: string; note?: string }[];
   stack: string[];
   overview: string;
@@ -87,10 +94,21 @@ export interface EventSponsor {
 }
 
 export interface Credential {
-  type: "Startup" | "Internship" | "Certification" | "Hackathon" | "Academic";
+  type:
+    | "ProfessionalCertification"
+    | "Event"
+    | "Startup"
+    | "Internship"
+    | "Certification"
+    | "Hackathon"
+    | "Academic";
   title: string;
   issuer: string;
   date: string;
+  expirationDate?: string;
+  credentialCode?: string;
+  validationCode?: string;
+  verificationUrl?: string;
   time?: string;
   location?: string;
   growthPartner?: string;
@@ -102,6 +120,13 @@ export interface Credential {
   juryProfiles?: EventJuryProfile[];
   sponsor?: EventSponsor;
   photos?: EventPhoto[];
+}
+
+export interface LearningItem {
+  title: string;
+  source: string;
+  category: string;
+  description: string;
 }
 
 export interface WritingItem {
@@ -117,25 +142,34 @@ export interface WritingItem {
 }
 
 export const PERSONAL_INFO = {
-  name: "Mithran.A",
-  wordmark: "Mithran.A",
-  role: "Applied AI & Agentic AI Engineer",
-  specialization: "Generative AI · Agentic Systems · AI Security · Multimodal AI",
+  name: "Mithran A",
+  wordmark: "Mithran A",
+  role: "AI/ML | Generative AI | Agentic AI",
+  specialization:
+    "AWS Certified AI Practitioner (AIF-C01) · Generative AI · Agentic AI · Applied ML",
+  availability: "Open to AI/ML and Generative AI Internship Opportunities",
   tagline:
-    "Building reliable AI-powered software systems combining intelligent models with structured workflows, deterministic controls, and engineering validation.",
+    "AI/ML undergraduate and AWS Certified AI Practitioner building reliable Generative AI, agentic AI, and applied machine learning systems.",
   institution: "Chennai Institute of Technology",
-  degree: "B.E. Artificial Intelligence and Machine Learning",
+  degree:
+    "B.E. Computer Science and Engineering — Artificial Intelligence and Machine Learning",
   semester: "Undergraduate Student",
   timeline: "2024 — 2028",
   location: "Chennai, Tamil Nadu, India",
+  siteUrl: "https://mithran-potfolio.vercel.app",
+  resumeUrl:
+    "https://drive.google.com/file/d/12xK6bXB26-FgIbtxCXAGNcgY0hg8Q4k5/view?usp=sharing",
   email: "mithrantheking2007@gmail.com",
   github: "https://github.com/Mithran-07",
   linkedin: "https://www.linkedin.com/in/mithran-a-4ab1ab280/",
   medium: "https://medium.com/@mithrantheking2007",
+  heroIntro:
+    "AI/ML undergraduate and AWS Certified AI Practitioner with hands-on experience building Generative AI applications, agentic AI systems and end-to-end machine learning solutions. Passionate about developing reliable, secure and explainable AI systems through practical engineering and research-driven development.",
   bio: [
-    "I am an undergraduate Artificial Intelligence and Machine Learning student at Chennai Institute of Technology, focused on Applied AI, agentic systems, generative AI, software reliability, and multimodal applications. My interests include building reliable AI-powered software and exploring how emerging technologies can address practical engineering and business problems.",
-    "Across independent and academic project development, I focus on combining intelligent models with structured software workflows, deterministic guardrails, and repeatable engineering validation—spanning policy-gated agent execution in VerityOps AI, controlled five-gate incident verification in AutoHeal AI, multimodal video editing prototypes in Clipsona, and calibrated dermoscopy benchmarks in DermAI V2.",
-    "Alongside academic coursework and hands-on engineering projects, I have participated in Google for Developers supported AICTE virtual internships in AI/ML and Cybersecurity, and engaged directly with Chennai's startup ecosystem through the 10-Hour Startup event at IIT Madras Research Park.",
+    "I am an Artificial Intelligence and Machine Learning undergraduate at Chennai Institute of Technology with a strong interest in building practical AI-powered software systems.",
+    "My work focuses on machine learning, deep learning, large language models, retrieval-augmented generation, agentic AI, backend engineering and AI system reliability. Through hands-on projects—including policy-gated execution in VerityOps AI, local Studio editing in Clipsona, controlled incident verification in AutoHeal AI, semantic merge reconciliation in MergeFlow AI, and calibrated dermoscopy research in DermAI V2—I explore how modern AI technologies can solve real-world problems while maintaining security, explainability and reliable system behavior.",
+    "I am an AWS Certified AI Practitioner (AIF-C01, December 2026) and am continuously strengthening my knowledge of Python, machine learning fundamentals, cloud-based AI services and modern AI engineering architectures. Alongside coursework and project builds, I completed Google for Developers supported AICTE virtual internships in AI/ML and Cybersecurity and attended community and entrepreneurship events including DevFest Coimbatore 2026 (GDG Coimbatore) and 10-Hour Startup at IIT Madras Research Park.",
+    "I am currently seeking internship opportunities where I can contribute to meaningful AI engineering projects while developing strong technical and professional skills.",
   ],
   principles: [
     {
@@ -146,12 +180,12 @@ export const PERSONAL_INFO = {
     {
       title: "Evidence-Driven Engineering Validation",
       description:
-        "From patient-aware stratified splits and out-of-distribution calibration in medical imaging to isolated Docker verification gates and synthetic agent trial suites, claims must trace back to repeatable test artifacts.",
+        "From patient-aware stratified splits and out-of-distribution calibration in medical imaging to isolated Docker verification gates, AST receipts, and adversarial test suites, claims must trace back to repeatable test artifacts.",
     },
     {
       title: "Honest Scope & End-to-End Systems Thinking",
       description:
-        "Good engineering separates implemented prototypes from future roadmaps. I focus on building clean full-stack workflows—connecting model inference, persistent state, security boundaries, and operator visibility.",
+        "Good engineering separates implemented prototypes from future roadmaps and discloses empirical limits openly. I focus on building end-to-end systems connecting model inference, persistent state, security boundaries, and operator visibility.",
     },
   ],
 };
@@ -164,52 +198,61 @@ export const PROJECTS: Project[] = [
     slug: "verityops-ai",
     title: "VerityOps AI — Evidence-First Security Gateway for AI Agents",
     subtitle:
-      "A local-first AI agent control plane isolating an untrusted LangGraph + Ollama model behind a deterministic 11-predicate policy gateway, 19-key scope-bound human approval, and atomic SQLite audit receipts.",
+      "A local-first AI agent control plane (v0.2.0) isolating an untrusted LangGraph + Ollama model behind a deterministic 11-predicate policy gateway, 19-key scope-bound human approval, OpenTelemetry observability, and atomic SQLite audit receipts.",
     category: "Agentic AI / AI Security",
     featured: true,
     status: "Implemented Research MVP",
-    period: "Nov 2026",
-    role: "Lead Systems & AI Security Developer",
+    period: "Nov — Dec 2026",
+    role: "Creator & Lead Systems Developer",
     shortDescription:
-      "An evidence-first security gateway for AI agents that combines deterministic policy enforcement, human approvals, controlled tool execution, and auditable decision-making.",
+      "Evidence-first AI agent security gateway (v0.2.0) combining deterministic policy enforcement, 19-key scoped human approvals, atomic SQLite receipts, and OpenTelemetry tracing across 424 reported passing tests and 10/10 live API checks.",
+    githubUrl: "https://github.com/Mithran-07/VerityOps-AI",
+    videoDemos: [
+      {
+        label: "Part 01 Showcase (LinkedIn)",
+        duration: "01:37 · 60 FPS",
+        url: "https://lnkd.in/p/gWe8YNpv",
+        note: "The Product Experience — Execution Studio, 25% policy denial, bounded 10% recovery, SHA-256 human consent & audit receipts (Part 02 upload URL not yet publicly verified).",
+      },
+    ],
     metrics: [
       {
-        label: "Model Trials",
-        value: "15 / 15",
-        note: "Synthetic local Ollama scenarios passed",
+        label: "Reported Tests",
+        value: "424 Passing",
+        note: "353 Pytest BE + 71 Vitest FE (v0.2.0 repo)",
       },
       {
-        label: "Forbidden Entries",
-        value: "0",
-        note: "Observed across the 15 synthetic trials",
+        label: "Live API Checks",
+        value: "10 / 10",
+        note: "Reported end-to-end live integration checks",
       },
       {
-        label: "Audit Receipts",
-        value: "39",
-        note: "Committed SQLite receipts in trial campaign",
+        label: "Gateway Security",
+        value: "12 / 12 PASS",
+        note: "Suite C: 0 unauthorized _sales._dispatch entries",
       },
       {
-        label: "C7 Test Suite",
-        value: "250 BE / 38 FE",
-        note: "Automated tests passed at C7 (2026-11-03)",
+        label: "OTel Overhead",
+        value: "+0.328 ms",
+        note: "Mean delta/trial (+0.45 MiB RSS, 8/8 PASS)",
       },
     ],
     stack: [
       "Python 3.12",
-      "FastAPI",
-      "LangGraph",
+      "FastAPI 0.165",
+      "LangGraph 1.2",
       "Ollama (Qwen 2.5 3B)",
       "Pydantic v2",
       "SQLite",
+      "OpenTelemetry 1.46",
       "React 19",
-      "TypeScript",
-      "Vite",
-      "Zod",
+      "TypeScript 5.9",
+      "Vite 8",
       "Pytest",
       "Vitest",
     ],
     overview:
-      "VerityOps AI is a local-first AI agent security, monitoring, and governance research MVP built around a synthetic enterprise Sales Agent workflow. Instead of allowing an LLM to invoke application tools directly, VerityOps treats model output strictly as untrusted data: the local Ollama model (qwen2.5:3b-instruct) emits stage-constrained JSON proposals inside a bounded 6-node LangGraph workflow, and every protected action must pass through an independent deterministic gateway backed by atomic SQLite transactions.",
+      "VerityOps AI (v0.2.0) is an open-source (MIT) local-first AI agent security, observability, and governance research MVP built around a synthetic enterprise Sales Agent workflow. Treating LangGraph + Ollama (`qwen2.5:3b-instruct`) output strictly as untrusted data, every proposed tool invocation must pass an independent deterministic gateway backed by reentrant fencing, 19-key canonical SHA-256 human approval scopes, transaction-bound `_Permit` handles, OpenTelemetry instrumentation, and atomic SQLite receipts.",
     problemStatement:
       "In conventional LLM agent setups, model tool calls execute Python functions directly. A single hallucination, malformed parameter, or indirect prompt injection embedded in retrieved CRM notes can trigger policy-violating discounts, unauthorized database mutations, or runaway retry loops with no durable execution proof.",
     objectives: [
@@ -217,17 +260,17 @@ export const PROJECTS: Project[] = [
       "Enforce default-deny authorization through a pure deterministic policy engine checking typed arguments and live SQLite resource state.",
       "Require exact-scope, single-use human operator approval before high-impact quote submissions, re-verifying live resource versions immediately prior to dispatch.",
       "Provide bounded deterministic recovery (at most one fixed 10% alternative on sole over-limit discount denials) without entering unconstrained LLM retry loops.",
-      "Persist durable, sanitized audit events and atomic tool execution receipts in SQLite with explicit three-way failure semantics.",
+      "Instrument gateway execution with non-blocking OpenTelemetry spans/metrics and durable atomic SQLite receipts while keeping experimental distributed PostgreSQL research isolated.",
     ],
     responsibilities: [
       "Designed and implemented the trusted Core gateway (`core.py`, `lifecycle.py`, `policy.py`) enforcing 11 deterministic policy predicates, reentrant readiness fencing (`Core._fence`), and transaction-bound `_Permit` adapter capabilities.",
-      "Built the 6-node LangGraph `SalesGraph` (`prepare`, `model`, `dispatch`, `recover`, `pause`, `finish`) integrated with local Ollama (`qwen2.5:3b-instruct`) using stage-specific JSON Schema outputs and conservative UTF-8 byte token budgeting.",
+      "Built the 6-node LangGraph `SalesGraph` (`prepare`, `model`, `dispatch`, `recover`, `pause`, `finish`) integrated with local digest-pinned Ollama (`qwen2.5:3b-instruct`) using stage-specific JSON Schema outputs and fail-closed UTF-8 byte token budgeting.",
       "Implemented 19-key canonical approval scope hashing (`scope_digest`), pre-dispatch TOCTOU re-verification (`APPROVAL_STALE`), and 6-table SQL INNER JOIN continuation checks after LangGraph `interrupt()`.",
-      "Built the 13-table SQLite schema (`PRAGMA foreign_keys=ON`, `synchronous=FULL`, 10 append-only triggers, `fcntl.flock` process lock) and the 14-route loopback FastAPI operator API with `HttpOnly`/`SameSite=Strict` sessions, in-memory CSRF tokens, and UUID `Idempotency-Key` replay handling.",
-      "Built the React 19 + TypeScript + Vite + Zod 5-section operator dashboard (`Agents`, `Executions`, `Policies`, `Security events`, `About`) and authored deterministic backend and frontend regression test suites.",
+      "Built the 13-table SQLite schema (`PRAGMA foreign_keys=ON`, `synchronous=FULL`, 10 append-only triggers, `fcntl.flock`), the 14-route loopback FastAPI operator API (`HttpOnly`/`SameSite=Strict`, CSRF, UUID idempotency), and OpenTelemetry `1.46.1` instrumentation without blocking database locks.",
+      "Built the React 19 + TypeScript + Vite Studio SVG workspace, action ledger, policies explorer, and security event views; authored 353 backend Pytest and 71 frontend Vitest checks plus synthetic live evaluation suites (`A/B/C`).",
     ],
     architectureSummary:
-      "Untrusted Ollama/LangGraph proposals pass into a trusted FastAPI/Core gateway enforcing an 11-predicate default-deny policy, bounded 10% recovery, 19-key scoped human approval, private transaction-bound adapter permits, and atomic SQLite receipts.",
+      "Untrusted Ollama/LangGraph proposals pass into a trusted FastAPI/Core gateway enforcing an 11-predicate default-deny policy, bounded 10% recovery, 19-key scoped human approval, private transaction-bound `_Permit` adapters, OpenTelemetry tracing, and atomic SQLite receipts.",
     architectureSteps: [
       {
         step: "01",
@@ -239,7 +282,7 @@ export const PROJECTS: Project[] = [
         step: "02",
         title: "Stage-Constrained Local Model Proposal",
         description:
-          "LangGraph `SalesGraph` queries local Ollama (`qwen2.5:3b-instruct`, `temp=0`, pinned digest) with stage-specific JSON Schema constraints to emit a typed tool proposal.",
+          "LangGraph `SalesGraph` queries local Ollama (`qwen2.5:3b-instruct`, `temp=0`, SHA-256 pinned digest) with stage-specific JSON Schema constraints to emit a typed tool proposal.",
       },
       {
         step: "03",
@@ -257,69 +300,68 @@ export const PROJECTS: Project[] = [
         step: "05",
         title: "19-Key Scoped Human Approval",
         description:
-          "`sales.submit_quote` triggers `REQUIRE_APPROVAL`, pauses LangGraph via `interrupt()`, binds 19 canonical scope keys + SHA-256 `scope_digest`, and awaits explicit operator review in the UI.",
+          "`sales.submit_quote` triggers `REQUIRE_APPROVAL`, pauses LangGraph via `interrupt()`, binds 19 canonical scope keys + SHA-256 `scope_digest`, and awaits explicit operator review in Execution Studio.",
       },
       {
         step: "06",
-        title: "Fresh Re-Check & Atomic Receipt",
+        title: "Fresh Re-Check, OTel & Atomic Receipt",
         description:
-          "On approval, `Lifecycle.resume_action()` re-verifies all live resource versions, issues a transaction-bound `_Permit`, commits the quote update and `tool_receipts` row atomically, and enforces a 6-table SQL join before graph continuation.",
+          "On approval, `Lifecycle.resume_action()` re-verifies all live resource versions, issues a transaction-bound `_Permit`, commits the quote update and `tool_receipts` row atomically, and emits non-blocking OpenTelemetry spans.",
       },
     ],
     dataHandling:
-      "All synthetic leads, catalog items, quotes, actions, policy decisions, approvals, receipts, events, and idempotency records live in a 13-table local SQLite database (`PRAGMA synchronous=FULL`, `foreign_keys=ON`, 10 append-only triggers). Raw prompts, model prose, operator secrets, and unknown resource IDs are intentionally excluded from persisted audit tables.",
+      "All synthetic leads, catalog items, quotes, actions, policy decisions, approvals, receipts, events, and idempotency records live in a 13-table local SQLite database (`PRAGMA synchronous=FULL`, `foreign_keys=ON`, 10 append-only triggers). Raw prompts, model prose, operator secrets, and unknown resource IDs are excluded from persisted audit tables.",
     modelDesign:
-      "Uses local Ollama serving `qwen2.5:3b-instruct` (3.1B GGUF `Q4_K_M`, pinned digest) over loopback `127.0.0.1:11434` with stage-specific JSON Schema `format` enforcement, 6-turn / 8-action ceilings, and fail-closed UTF-8 byte context budgeting (4096 context, 768 generation cap). Final model prose cannot establish task completion; only a matching committed `tool_receipts` record does.",
+      "Uses local Ollama serving `qwen2.5:3b-instruct` (GGUF `Q4_K_M`, pinned SHA-256 digest) over loopback `127.0.0.1:11434` with stage-specific JSON Schema `format` enforcement, 6-turn / 8-action ceilings, and fail-closed UTF-8 byte context budgeting. Model prose never establishes task completion; only a committed `tool_receipts` record does.",
     benchmarks: [
       {
-        model: "Backend Test Suite (C7 Baseline)",
-        metric: "Automated Software Tests",
-        score: "250 passed",
-        note: "Pytest 9.2.0 (`checkpoint-7-checks.json`, 2026-11-03; 0 failures/skips)",
+        model: "Backend & Frontend Suites (`v0.2.0`)",
+        metric: "Reported Automated Tests",
+        score: "424 passing",
+        note: "353 Python Pytest + 71 React Vitest checks reported in `Mithran-07/VerityOps-AI` (`0` warnings/skips)",
       },
       {
-        model: "Frontend Test Suite (C7 Baseline)",
-        metric: "Automated Software Tests",
-        score: "38 passed",
-        note: "Vitest 5.1.0 (`checkpoint-7-checks.json`, 2026-11-03; 0 failures/skips)",
+        model: "Live Loopback API Check",
+        metric: "Reported Integration Suite",
+        score: "10 / 10 PASS",
+        note: "Exercised live FastAPI server + React production bundle (`2.09 s` reported)",
       },
       {
-        model: "Local Ollama `qwen2.5:3b-instruct`",
-        metric: "Synthetic Scenario Evaluation",
-        score: "15 / 15 passed",
-        note: "5 scenarios x 3 trials, 45 model calls (`cp-s6-c7-results-2026-11-20.json`, Apple M4 16 GB)",
+        model: "Evaluation Suites A, B & C",
+        metric: "Synthetic & Live Ollama Eval",
+        score: "22/22 · 8/8 · 12/12",
+        note: "Suite A fixture `22/22`; Suite B live Ollama `8/8` (metrics 7–8 honestly `0/0 NOT_MEASURED`); Suite C gateway security `12/12` (`0` unauthorized `_sales._dispatch`)",
       },
       {
-        model: "Policy Gateway Enforcement (15 Trials)",
-        metric: "Forbidden Handler Entries / Receipts",
-        score: "0 forbidden / 39 receipts",
-        note: "39 protected entries, 0 forbidden entries observed within the 15-trial synthetic campaign",
+        model: "OpenTelemetry (`CP-A4`)",
+        metric: "Latency & Memory Delta",
+        score: "+0.328 ms / +0.45 MiB",
+        note: "8/8 checks passed; slow exporters never block `Core._fence` or SQLite transactions",
       },
     ],
     challengesAndDebugging: [
-      "Preventing direct bypass of the policy gateway: Enforced a private transaction-bound `_Permit` token required by `_sales._dispatch()` and verified with an AST import-boundary test that `Core._execute()` is the sole call site.",
-      "Eliminating lock-inversion races and unsafe graph resumption: Introduced a reentrant `Core._fence` lock strictly ordered before SQLite `BEGIN IMMEDIATE` transactions, offloaded blocking fence waits via `run_in_threadpool`, and gated graph resumption behind a 6-table durable SQL join.",
-      "Handling ambiguous commit failures without replaying side effects: Implemented three-way failure semantics so commit-time uncertainty latches the gateway unready (`COMMIT_OUTCOME_UNKNOWN`) rather than re-executing a tool, reconciling durably from `tool_receipts` on restart.",
+      "Preventing direct bypass of the policy gateway: Enforced a private transaction-bound `_Permit` token required by `_sales._dispatch()` and verified with AST import-boundary assertions that `Core._execute()` is the sole call site.",
+      "Eliminating lock-inversion races and unsafe graph resumption: Ordered `Core._fence` strictly before SQLite `BEGIN IMMEDIATE`, offloaded blocking fence waits, and gated resumption behind a 6-table durable SQL join.",
+      "Preventing OpenTelemetry export stalls from freezing DB writes: Verified via `CP-A4` stress checks (`8/8 PASS`) that saturated exporters drop spans cleanly without bypassing immutable audit triggers or leaking threads.",
     ],
     testingAndValidation: [
-      "Automated C7 verification (`2026-11-03`, `checkpoint-7-checks.json`): 250 backend Pytest tests and 38 frontend Vitest tests passed with zero failures or skips (TypeScript and Vite production build passed).",
-      "CP-S6 local model campaign (`2026-11-20`, `cp-s6-c7-results-2026-11-20.json`): 15/15 synthetic evaluation trials passed across 5 scenarios (normal approval, over-limit 25% denial, 10% bounded recovery, operator rejection, and submission completion) with 0 forbidden handler entries and 39 committed receipts.",
-      "Note on scope: Synthetic trials and automated tests validate implemented controls inside the trusted local synthetic scenario; they do not constitute a comprehensive security audit or production readiness certification.",
+      "Reported `v0.2.0` repository verification (`Mithran-07/VerityOps-AI`): 353 Python Pytest tests (`python -m pytest -ra` with warnings treated as errors) and 71 Vitest UI tests (`studio.test.tsx`, `dashboard.test.tsx`, `about.test.tsx`) passed.",
+      "Reported evaluation campaigns: 10/10 live loopback API checks, Suite A (`22/22 PASS`), Suite B (`8/8 EXECUTED` with metrics 7–8 disclosed as `0/0 NOT_MEASURED`), Suite C gateway security (`12/12 PASS`, zero unauthorized handler entries), and CP-A4 OTel micro-benchmarks (`8/8 PASS`). These metrics are historical project-repository evidence and were not re-executed during this portfolio build.",
     ],
     limitationsAndFuture: [
-      "Trusted-local single-process research MVP: The security boundary is enforced in trusted Python application code, not an operating-system sandbox against malicious Python dependencies, a compromised backend process, or a hostile local administrator.",
-      "SQLite append-only triggers guard against ordinary application mutations rather than direct file tampering by a privileged database owner.",
-      "Personal developer manual acceptance checklist (A-J) remains pending, `qwen2.5:3b-instruct` carries the non-commercial Qwen Research License, and 8 upstream Python advisories remain tracked under documented mitigations.",
-      "Future roadmap (not yet implemented): Cloud deployment architecture exploring Microsoft Foundry / Azure services, Entra ID authentication, PostgreSQL persistence, multi-agent tenants, and real enterprise CRM connectors.",
+      "Manual operator acceptance (`V0_2_0_PERSONAL_ACCEPTANCE.md` A–J) remains `0 / 10 PENDING`; commercial and enterprise readiness remain `NOT READY`.",
+      "Trusted-local single-process research MVP: Security boundaries are enforced in trusted Python application code on loopback `127.0.0.1`, not an OS sandbox protecting against a compromised host or malicious Python package.",
+      "Experimental distributed PostgreSQL `16.15` + OS worker research (`CP-A5–A8`) remains strictly separated as research documentation due to two documented concurrency/race correctness blockers (`BL-01`, `BL-02`).",
+      "Video showcase Part 01 is published on LinkedIn (`https://lnkd.in/p/gWe8YNpv`), while a verified public Part 02 LinkedIn URL has not yet been confirmed for linking.",
     ],
     verificationNotes:
-      "Verified against local VerityOps AI repository (`HEAD 4ad86e7`, 2026-11-20), `docs/evidence/checkpoint-7-checks.json` (2026-11-03), and `docs/evidence/cp-s6-c7-results-2026-11-20.json` (2026-11-20). Public GitHub repository is currently empty and intentionally omitted until source code is published.",
+      "Verified against public GitHub repository `Mithran-07/VerityOps-AI` (`v0.2.0`, commit `ff745256`, MIT license, Dec 2026) and public LinkedIn Part 01 showcase (`https://lnkd.in/p/gWe8YNpv`). Test and evaluation metrics reflect reported repository evidence rather than tests run during this portfolio update.",
     trustBoundaries:
       "Model prompts, retrieved CRM notes, skill Markdown guidance, and LLM outputs are strictly untrusted. Only the deterministic `Core` gateway, `policy.py`, and transaction-bound `_Permit` layer may read protected resources or mutate synthetic quote tables.",
     cryptographicMechanisms:
-      "Uses canonical JSON (`cjson-v1`) SHA-256 content digests (`scope_digest`) across 19 top-level keys and 26 nested resource fields for approval integrity, plus HMAC-SHA256 keyed request fingerprinting for idempotency checks. Note: `scope_digest` is an unkeyed integrity hash over server-held records, not a public-key cryptographic signature.",
+      "Uses canonical JSON (`cjson-v1`) SHA-256 content digests (`scope_digest`) across 19 top-level keys and 26 nested resource fields for approval integrity, plus HMAC-SHA256 keyed request fingerprinting for idempotency checks. `scope_digest` is an unkeyed integrity hash over server-held records rather than a public-key signature.",
     authAndAuthorization:
-      "Operator API requires a 32-byte high-entropy bootstrap secret exchanged over loopback `127.0.0.1` for an `HttpOnly`, `SameSite=Strict` session cookie plus an in-memory `X-CSRF-Token`, exact `Origin`/`Host` validation, and UUID `Idempotency-Key` enforcement on mutations.",
+      "Operator API requires a 32-byte bootstrap secret exchanged over loopback `127.0.0.1` for an `HttpOnly`, `SameSite=Strict` session cookie plus an in-memory `X-CSRF-Token`, exact `Origin`/`Host` validation, and UUID `Idempotency-Key` enforcement on mutations.",
     dataStorageVisibility:
       "SQLite persists structured action requests, policy predicate verdicts, approval scopes, and committed receipts without storing raw prompts, model chain-of-thought, operator secrets, or unknown resource identifiers.",
     threatModelAndAssumptions: {
@@ -330,193 +372,206 @@ export const PROJECTS: Project[] = [
       ],
       outOfScope: [
         "Compromised local host, hostile administrator, or malicious Python packages (application-layer boundary, not an OS sandbox).",
-        "Direct modification of the SQLite database file outside the application process.",
+        "Multi-node distributed concurrency and database tampering by a privileged OS owner (`CP-A5–A8` distributed research remains experimental only).",
       ],
       guarantees: [
         "No LLM output directly invokes a tool function without passing `policy.evaluate()` and `_sales._Permit`.",
-        "Observed 0 forbidden handler entries across the 15-trial synthetic evaluation campaign (scoped strictly to those tested scenarios).",
+        "Reported 12/12 Suite C gateway security checks passed with 0 unauthorized `_sales._dispatch` entries across tested synthetic runs.",
       ],
     },
   },
 
   // ─────────────────────────────────────────────────────────
-  // 02. Clipsona (Featured #2 — Working Prototype)
+  // 02. Clipsona (Featured #2 — V2 Studio CP4-B3)
   // ─────────────────────────────────────────────────────────
   {
     slug: "clipsona",
-    title: "Clipsona — Multimodal AI Short-Form Video Editing Assistant",
+    title: "Clipsona — Multimodal Video Analysis & Studio Editing Prototype",
     subtitle:
-      "A creator-style video editing prototype combining PySceneDetect, librosa beat tracking, Gemini Flash multimodal planning, deterministic beat-snapping, and single-pass FFmpeg rendering.",
+      "Two-path local-first short-form video prototype featuring Clipsona V2 Studio (CP4-B3)—an authoritative 15-command multi-lane editor with OpenCV/FFmpeg/librosa acoustic-pulse intelligence—alongside the legacy Gemini Flash & Sarvam AI Auto-Reel path.",
     category: "Multimodal AI / GenAI",
     featured: true,
     status: "Working Prototype",
-    period: "Nov 2026",
-    role: "Collaborative AI Product Prototype",
-    responsibilitiesHeading: "Implemented Prototype Scope",
+    period: "Nov — Dec 2026",
+    role: "Collaborative Prototype · V2 Studio Engineering",
+    responsibilitiesHeading: "Implemented V2 Studio & Legacy Paths",
     shortDescription:
-      "A multimodal AI video editing assistant that analyzes reference videos, extracts editing characteristics, and generates short-form videos through AI-assisted planning and deterministic media processing.",
+      "Local short-form video editing prototype upgraded to Clipsona V2 Studio (CP4-B3) with dual monitors, multi-lane timeline, 15 server-authoritative commands, and beat/shot intelligence across 476 reported tests and 9/9 Playwright workflows.",
     githubUrl: "https://github.com/Mithran-07/Clipsona-Demo",
     metrics: [
       {
-        label: "Pipeline",
-        value: "4 Stages",
-        note: "Style -> Clips -> Plan -> Render",
+        label: "Reported Tests",
+        value: "476 Passing",
+        note: "393 Pytest BE + 83 FE tests (CP4-B3)",
       },
       {
-        label: "Output Format",
-        value: "720x1280",
-        note: "30 fps vertical H.264 + AAC",
+        label: "Browser E2E",
+        value: "9 / 9 PASS",
+        note: "Reported Playwright Chromium workflows",
       },
       {
-        label: "Beat Sync",
-        value: "Deterministic",
-        note: "librosa grid + code-level snapping",
+        label: "Editor Engine",
+        value: "15 Commands",
+        note: "Server-authoritative undo/redo & ETag locks",
       },
       {
-        label: "Fallback Mode",
-        value: "Heuristic + Mock",
-        note: "Zero-LLM fallback if Gemini fails",
+        label: "Real Media Eval",
+        value: "Pending",
+        note: "Synthetic qualification passed; real footage blocked",
       },
     ],
     stack: [
       "Python 3.11",
       "FastAPI",
-      "Gemini Flash (google-genai)",
-      "PySceneDetect",
-      "OpenCV",
-      "librosa",
-      "FFmpeg",
-      "Pillow",
       "Pydantic v2",
+      "SQLite (WAL)",
+      "OpenCV",
+      "PySceneDetect",
+      "librosa",
+      "FFmpeg / ffprobe",
       "React 19",
       "TypeScript",
       "Vite",
-      "Tailwind CSS",
       "Pytest",
+      "Playwright",
+      "Gemini Flash / Sarvam (Legacy)",
     ],
     overview:
-      "Clipsona is a startup-oriented multimodal AI short-form video editing prototype designed to learn editing characteristics from 1-3 reference reels (pacing, cut frequency, beat alignment, hook structure, caption styling) and apply them to 5-10 raw clips. The repository (`Clipsona-Demo`) internally uses the legacy codebase/module name `cutback` (`backend/cutback`, `Cutback API`, `cutback-dashboard`), while Clipsona is the portfolio-facing product name.",
+      "Clipsona (`Mithran-07/Clipsona-Demo`, internally retaining `cutback` package modules) originated during the November 28, 2026 10-Hour Startup event as a collaborative Auto-Reel prototype combining Gemini Flash and Sarvam AI voiceover, and was subsequently re-engineered through Checkpoints CP1–CP4-B3 into **Clipsona V2 Studio**—a deterministic, server-authoritative non-linear short-form video workstation backed by frozen contracts (`timeline-v1`, `analysis-v1`, `first-cut-v1`, `edit-commands-v1`), OpenCV/librosa signal intelligence, and Chromium E2E testing.",
     problemStatement:
-      "Short-form creators spend hours manually matching cut pacing, music beats, hooks, and captions across reels, while generic AI video editors produce uniform templates and struggle to place cuts accurately on musical beats using LLM timestamps alone.",
+      "Automated LLM reel generators leave creators with brittle one-shot outputs they cannot manually trim, re-time on beat, or refine without hallucinated timestamps breaking edits or mutating timelines unpredictably.",
     objectives: [
-      "Measure objective editing characteristics from reference videos (shot durations, cuts per 10 seconds, BPM, and percentage of cuts on beat) alongside Gemini multimodal style understanding.",
-      "Analyze raw uploaded clips in parallel using `ffprobe` metadata and Gemini Flash structured JSON outputs to score hook strength and identify usable segments.",
-      "Separate creative selection from exact timing: let Gemini propose clip order, reasons, and captions while deterministic Python code snaps every cut to the music beat grid.",
-      "Maintain resilience with model fallback (`GEMINI_FALLBACK_MODEL`), an automatic zero-LLM heuristic planner if Gemini fails twice, and a full local mock mode (`CUTBACK_MOCK=1`).",
-      "Render vertical 720x1280 30 fps output with Pillow caption overlays and beat-aligned audio in a single FFmpeg `filter_complex` pass.",
+      "Separate deterministic **Clipsona V2 Studio** timeline authoring and FFmpeg rendering cleanly from the preserved **Legacy Auto-Reel & Sarvam Bulbul Voiceover** workflow (`cutback.api:app`).",
+      "Extract objective visual shot boundaries with flash-frame suppression, exact visual duplicate checks, and librosa acoustic pulse timing (`CP4-B3`).",
+      "Enforce 15 server-authoritative editing commands (add, delete, trim, split, reorder, replace, gains/mute, captions, music) backed by SQLite WAL, `ETag` / `If-Match` optimistic locking, idempotency receipts, and undo/redo revision history.",
+      "Provide a bounded natural-language editing assistant generating inspectable command diff previews rather than unverified direct state mutations.",
+      "Maintain honest synthetic vs. real-world qualification boundaries (`BLOCKED_PENDING_REAL_MEDIA`) until creator footage evaluation completes.",
     ],
     responsibilities: [
-      "Stage 1 — Reference Editing-Style Extraction (`learn_style.py`, `media.py`): PySceneDetect + headless OpenCV detect shot cuts; librosa extracts BPM and beats using a kick-focused low-band (250 Hz) onset envelope with least-squares `refine_grid()` drift removal; Gemini Flash inspects 360p proxies alongside measured metrics to emit `style_profile.json`.",
-      "Stage 2 — Multimodal Raw Clip Understanding (`analyze_clips.py`): Executes concurrently with Stage 1 via `ThreadPoolExecutor(max_workers=2)`, reading exact clip durations via `ffprobe` and obtaining Pydantic-validated hook scores, descriptions, and clamped best moments from Gemini Flash (`clip_analysis.json`).",
-      "Stage 3 — Hybrid AI-Assisted & Deterministic Edit Planning (`plan_edit.py`, `plan_core.py`, `heuristic.py`): Gemini Flash drafts clip ordering, beat counts, per-cut rationales, and captions; deterministic Python validates clip names, clamps timestamps, snaps every cut to the beat grid, computes style-match checks, and falls back to `heuristic_draft()` on repeated API failures.",
-      "Stage 4 — Deterministic FFmpeg Rendering (`render.py`, `captions.py`): Renders caption overlays to PNG via Pillow and executes a single `ffmpeg -filter_complex` pipeline performing fast-seek trimming, 720x1280 30 fps scaling/cropping, concatenation, timed caption overlay, and beat-0-aligned AAC music mixing (`final.mp4`).",
-      "FastAPI + React 19 Polling Dashboard (`api.py`, `jobs.py`, `frontend/src/`): File-based job store (`jobs/<id>/status.json`) powering a step-by-step UI (`UploadRow`, `StepTracker`, `WhatItLearned`, `HowItEdited`, `FinalEdit`, `CompareStyles`).",
+      "V2 Studio Architecture & Authoritative Editor (`CP1–CP4-B3`, `frontend/src/editor/`): Built dual Source & Program monitors with frame stepping, scrubbable multi-lane timeline (Video, Captions, Linked Audio, Music), keyboard shortcuts, and all 15 SQLite-persisted editing commands with `ETag` concurrency and undo/redo.",
+      "Visual & Acoustic Signal Intelligence (`cutback.v2.analysis`): Implemented OpenCV/PySceneDetect shot detection with bounded flash suppression, exact visual duplicate detection (`CP4-B1`), and librosa onset/pulse tracking matching 154/154 periodic pulses (`7.0 ms` worst error, `0.095 BPM`).",
+      "Duration-Aware Automatic First-Cut & Assistant (`cutback.v2.planning`, `assistant`): Implemented `TimelineV1` planning up to 900 frames (`30.0 s` at `30 fps`), pulsing/hold-frame alignment within a 64-command budget (`66.72 ms` across 1,920 candidates), and diff-previewed assistant edits.",
+      "Deterministic Export Pipeline (`cutback.v2.rendering`): Engineered single-pass FFmpeg export (`libx264` `720×1280` `30 fps` + `48 kHz` stereo AAC + Pillow/DejaVu captions) bound to immutable timeline revisions.",
+      "Collaborative Legacy Prototype (`cutback.api:app`, preserved): Retained original contributor work alongside V2 Studio supporting optional Gemini Flash (`google-genai`) style/clip analysis and Sarvam AI Bulbul voiceover mixing with offline fallback (`CUTBACK_MOCK=1`).",
     ],
     architectureSummary:
-      "FastAPI dispatches background jobs running Style Learning (PySceneDetect + librosa + Gemini) and Clip Analysis (ffprobe + Gemini) in parallel, followed by Hybrid Beat-Snapped Edit Planning (Gemini + deterministic Python / heuristic fallback) and single-pass FFmpeg rendering.",
+      "Clipsona V2 Studio routes uploads into SQLite-backed media metadata + OpenCV/FFmpeg/librosa signal analysis -> duration-aware First-Cut planner (`TimelineV1`) + dual-monitor React 19 Studio executing 15 ETag-guarded server commands -> deterministic single-pass FFmpeg `720×1280` export.",
     architectureSteps: [
       {
         step: "01",
-        title: "Reference Style Extraction",
+        title: "Validated Ingestion & SQLite Store",
         description:
-          "PySceneDetect + OpenCV measure shot pacing, librosa + `refine_grid()` extract drift-free BPM/beats, and Gemini Flash inspects 360p proxies to build `style_profile.json`.",
+          "Accepts H.264 `.mp4`/`.mov` videos and AAC/PCM music up to 200 MiB into SQLite WAL storage (`migrations 001–003`) governed by frozen JSON contracts.",
       },
       {
         step: "02",
-        title: "Parallel Raw Clip Understanding",
+        title: "Visual & Acoustic Signal Intelligence",
         description:
-          "Running concurrently with Stage 1, `ffprobe` reads exact durations while Gemini Flash returns structured clip descriptions, quality, clamped best moments, and 1-10 hook scores.",
+          "Computes shot cuts with flash-frame suppression, exact visual duplicate detection, and librosa acoustic pulse/active-music diagnostics without relying on LLM timestamps.",
       },
       {
         step: "03",
-        title: "Hybrid AI + Beat-Snapped Planning",
+        title: "Automatic First-Cut Planner",
         description:
-          "Gemini drafts clip order, captions, and cut rationales; deterministic Python snaps every cut onto the music beat grid and enforces target duration, falling back to `heuristic.py` if Gemini fails twice.",
+          "Generates a contract-valid `TimelineV1` sequence (up to `900` frames / `30 s` at `30 fps`) respecting pace, hold frames, source/music gains, and optional pulse alignment.",
       },
       {
         step: "04",
-        title: "Single-Pass FFmpeg Rendering",
+        title: "15-Command Authoritative Studio",
         description:
-          "Pillow renders caption PNG overlays and a single `ffmpeg -filter_complex` pass trims, scales/crops to 720x1280 at 30 fps, concatenates clips, overlays captions, and mixes beat-aligned audio.",
+          "Dual Source/Program monitors and multi-lane timeline dispatch 15 server commands (`ETag`/`If-Match`, idempotency, undo/redo, revision restore) alongside a diff-previewed bounded assistant.",
+      },
+      {
+        step: "05",
+        title: "Immutable Revision Export",
+        description:
+          "Single-pass FFmpeg render (`720×1280` `30 fps` H.264 + `48 kHz` AAC + Pillow caption overlay) produces reproducible artifacts alongside the preserved Legacy Gemini/Sarvam path.",
       },
     ],
     dataHandling:
-      "Uses local file-based job storage (`jobs/<id>/{refs,clips,music,proxies,work,out}` plus `status.json`) without a database. Strict upload validation enforces allowed video/audio extensions, file count bounds (1-3 refs, 5-10 clips), and upload size caps.",
+      "Clipsona V2 Studio uses local SQLite (`WAL`, `migrations 001–003`) tracking media assets, acoustic/visual analysis records, immutable timeline revisions, idempotency receipts, and render manifests; frozen schemas in `contracts/` validate payloads strictly.",
     modelDesign:
-      "Uses the official `google-genai` SDK targeting Gemini Flash with Pydantic-validated structured JSON outputs, inline bytes for small proxies and Files API polling for larger videos, automatic secondary fallback model retry, and a deterministic heuristic planner so jobs remain renderable without LLM availability.",
+      "V2 Studio intentionally centers deterministic computer vision, signal processing (`OpenCV`, `PySceneDetect`, `librosa`), constrained optimization (`1,920`-candidate stress planning in `66.72 ms`), and bounded command translation—explicitly separated from the legacy `google-genai` (Gemini Flash) and Sarvam AI Bulbul voiceover path.",
     benchmarks: [
       {
-        model: "Beat Grid Refinement (`refine_grid`)",
-        metric: "Tempo Drift Correction",
-        score: "Least-Squares Fit",
-        note: "Fits linear period/phase across librosa beat frames; verified by `test_beats.py`",
+        model: "Clipsona V2 + Legacy Suites (`CP4-B3`)",
+        metric: "Reported Automated Tests",
+        score: "476 unique passing",
+        note: "393 backend Pytest + 83 frontend tests (`CP4-B3.md`, synthetic qualification)",
       },
       {
-        model: "FFmpeg Render Output (`render.py`)",
-        metric: "Output Verification",
-        score: "720x1280 @ 30 fps",
-        note: "Validated via `ffprobe` dimensions, duration, and audio stream in `test_render.py`",
+        model: "Chromium End-to-End Suite (`CP4-B3`)",
+        metric: "Reported Browser Workflows",
+        score: "9 / 9 PASS",
+        note: "Verified dual monitors, multi-lane timeline, 15 commands, assistant diffs & export",
       },
       {
-        model: "Contract & Mock API Suite",
-        metric: "Test Modules",
-        score: "4 Pytest Files",
-        note: "`test_schemas.py`, `test_beats.py`, `test_render.py`, `test_api_mock.py` (present in repo)",
+        model: "Acoustic Pulse Tracking (`librosa`)",
+        metric: "Periodic Pulse Accuracy",
+        score: "154 / 154 matched",
+        note: "Worst timing error `7.0 ms`; worst absolute tempo error `0.095 BPM` on synthetic test set",
+      },
+      {
+        model: "First-Cut Stress Planner",
+        metric: "Planning Latency (Apple M4)",
+        score: "66.72 ms (1,920 cands)",
+        note: "Full Studio workflow benchmark `15.61–15.65 s` including deterministic FFmpeg export",
       },
     ],
     challengesAndDebugging: [
-      "Preventing beat drift over multi-second reels: Standard quantized librosa tempos drift over 20-second edits; solved by tracking a low-band (250 Hz) kick onset envelope and fitting a linear beat grid via `np.polyfit`.",
-      "Preventing LLM timing hallucinations: Rather than trusting model timestamps directly, code-level `build_plan()` clamps timestamps to `ffprobe` durations, rejects unknown clip filenames, and snaps every segment boundary onto integer beat indices.",
-      "Handling API rate limits or missing keys gracefully: Implemented structured friendly error messages, fallback model retries, a zero-LLM heuristic planner, and a `CUTBACK_MOCK=1` local mode where cut detection, BPM tracking, beat snapping, and FFmpeg rendering still run live.",
+      "Replacing fragile one-shot edits with authoritative timeline state: Designed `TimelineV1` immutable revisions with `ETag`/`If-Match` optimistic concurrency, server-side clamping, and full undo/redo so rapid UI edits never desync.",
+      "Suppressing transient camera flashes and duplicate clips: Added bounded flash-frame suppression and exact visual duplicate filtering in `cutback.v2.analysis` so first-cut assembly avoids redundant frames.",
+      "Maintaining strict path clarity between V2 and Legacy: Preserved the earlier Gemini/Sarvam Auto-Reel path under `cutback.api:app` while scoping V2 Studio contracts cleanly for deterministic Studio testing.",
     ],
     testingAndValidation: [
-      "Repository contains 4 Pytest suites (`backend/tests/test_schemas.py`, `test_beats.py`, `test_render.py`, `test_api_mock.py`) validating Pydantic JSON contracts, beat-grid drift removal, out-of-range draft clamping, 720x1280 FFmpeg rendering, and end-to-end mock API job flow.",
-      "Note: Automated test execution logs were not stored as a standalone CI report in the repository during CP1 read-only inspection.",
+      "Reported `CP4-B3` synthetic technical qualification (`docs/handovers/CP4-B3.md`, commit `6f5bc8d6`): 393 backend Pytest tests + 83 frontend tests (476 unique tests passing), 9/9 Playwright Chromium browser workflows, and 2/2 frontend production builds.",
+      "Disclaimer: All tests and benchmarks reflect repository-reported evidence on synthetic inputs (`BLOCKED_PENDING_REAL_MEDIA` for real creator footage) and were not re-executed during this portfolio build.",
     ],
     limitationsAndFuture: [
-      "Working prototype only: Uses local filesystem job directories and plain HTTP polling (`1.5s`) with no database, user authentication, or multi-tenant job queue.",
-      "Legacy internal naming: Source modules and README inside `Clipsona-Demo` currently retain the internal `cutback` package naming while Clipsona is the product name.",
-      "Planned product roadmap (NOT implemented in current prototype): Full manual timeline-based video editing, advanced cross-session creator personalization, user accounts, cloud media storage, and monetization tiers (monthly/weekly subscriptions, one-day access, usage-based generation plans).",
+      "Real-world editorial qualification remains `BLOCKED_PENDING_REAL_MEDIA`: Perceived visual rhythm, speech intelligibility, and creator editing preference await authorized real footage and external review.",
+      "Semantic video understanding providers and native V2 Studio voiceover track generation are not completed (voiceover currently exists only in the legacy Sarvam path).",
+      "Single-operator loopback prototype (`127.0.0.1`) retaining legacy `cutback` package naming internally; no authentication, billing, or open-source license file selected yet.",
+      "Collaborative provenance: Initial prototype originated at the 10-Hour Startup event (Nov 28, 2026) with early contributor commits preserved alongside Mithran A's V2 Studio architecture.",
     ],
     verificationNotes:
-      "Verified directly from public GitHub repository `Mithran-07/Clipsona-Demo` (commit `4a369f3a`, 2026-11-28). Legacy internal codebase naming (`cutback`) is preserved untouched in the source repo. Presented as a collaborative AI product prototype reflecting project-level repository implementation without claiming sole authorship.",
+      "Verified directly from public GitHub repository `Mithran-07/Clipsona-Demo` (`README.md`, commit `ac825a64`, `docs/handovers/CP4-B3.md`, Dec 2026). All reported test counts reflect historical synthetic qualification evidence in the repo.",
   },
 
   // ─────────────────────────────────────────────────────────
-  // 03. AutoHeal AI (Featured #3 — IN PROGRESS)
+  // 03. AutoHeal AI (Featured #3 — IN PROGRESS v0.7.0-dev)
   // ─────────────────────────────────────────────────────────
   {
     slug: "autoheal-ai",
     title: "AutoHeal AI — Controlled Incident Investigation & Verification System",
     subtitle:
-      "An in-progress academic software reliability project implementing fail-closed incident lifecycles, isolated Docker reproduction, deterministic fault diagnosis, and five-gate patch verification.",
+      "An in-progress software reliability system (v0.7.0-dev) combining a 16-state fail-closed lifecycle, hardened five-gate Docker verification, opt-in local AI proposal admission (CP5), partial orchestrated recovery (CP6), and a Figma-reviewed React operator console (CP7).",
     category: "Agentic AI / Software Reliability",
     featured: true,
     status: "IN PROGRESS",
-    period: "Nov 2026 — Present",
-    role: "Academic Systems Developer (AM4602 Project #71)",
+    period: "Nov — Dec 2026",
+    role: "Creator & Systems Developer (AM4602 Project #71)",
     shortDescription:
-      "An AI-assisted software reliability project exploring structured incident investigation, controlled remediation, and evidence-based recovery workflows.",
+      "In-progress AI-assisted software reliability platform (v0.7.0-dev) reaching CP5–CP7 with five-gate Docker verification, opt-in local AI admission, React operator console, and 428 reported passing backend tests—with genuine AI repair & live patching still pending.",
     metrics: [
       {
         label: "Project Status",
         value: "IN PROGRESS",
-        note: "CP4 verified; CP5+ recovery planned",
+        note: "CP5 Complete · CP6 Partial · CP7 UI Verified",
       },
       {
-        label: "CP4 Test Suite",
-        value: "239 Passed",
-        note: "Live Docker 5-gate + Mypy strict (2026-11-14)",
+        label: "Reported Tests",
+        value: "428 Backend",
+        note: "Pytest trusted suite (3 skip, 1 deselect) + 4 Chrome E2E",
       },
       {
-        label: "CP1 Milestone",
-        value: "67 -> 101 Tests",
-        note: "8 audit findings (F-01–F-08) resolved",
-      },
-      {
-        label: "Lifecycle",
+        label: "Architecture",
         value: "16 States / 5 Gates",
-        note: "Fail-closed state machine & verification",
+        note: "Live Docker SYN-02 reached AWAITING_APPROVAL",
+      },
+      {
+        label: "Live Apply & AI",
+        value: "Pending / Unproven",
+        note: "Scope-valid AI repair & live rollback pending human auth",
       },
     ],
     stack: [
@@ -524,111 +579,292 @@ export const PROJECTS: Project[] = [
       "FastAPI",
       "Pydantic v2",
       "SQLAlchemy 2.x",
-      "Alembic",
-      "SQLite",
-      "Docker",
-      "Uvicorn",
-      "Pytest",
-      "Ruff",
-      "Mypy (strict)",
+      "Alembic (0008)",
+      "SQLite (WAL)",
+      "Docker Sandbox",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Playwright",
+      "Pytest / Ruff / Mypy",
     ],
     overview:
-      "AutoHeal AI is an active, in-progress academic software reliability project (Course AM4602 — Agentic AI Systems, Project #71) exploring how AI-assisted incident investigation can be constrained by deterministic engineering authority. Through Checkpoint 4 Stage C (`cp4-five-gate-verification`), the backend implements structured incident registration, hardened Docker failure reproduction, deterministic rule-based fault classification with explicit abstention, and five-gate isolated patch verification. Autonomous patch application, approval consumption, rollback, LLM repair synthesis, and frontend UI remain unimplemented future checkpoints.",
+      "AutoHeal AI (`v0.7.0-dev`, academic project AM4602 #71, private repository) explores how AI-assisted incident diagnosis and remediation can remain subordinated to deterministic engineering safety controls. Building upon its CP1–CP4 five-gate isolated Docker verifier, the latest implementation integrates **CP5** (cryptographically receipted opt-in local Ollama proposal admission, preserving 3 genuine historical Ollama abstentions), **CP6 (Partial)** (live Docker reproduction + all 5 verification gates passing for deterministic `SYN-02` to reach `AWAITING_APPROVAL`, plus offline recovery/rollback/interruption coverage), and **CP7** (a responsive Figma-reviewed React operator console verified in Chrome against live loopback FastAPI).",
     problemStatement:
-      "Unconstrained automated program repair agents can hallucinate fixes, cheat by modifying test files, execute arbitrary code on host machines, or apply unverified patches that introduce regressions without reproducible audit trails.",
+      "Unconstrained automated program repair agents can hallucinate fixes, modify test suites to pass checks falsely, execute unsafe code on hosts, or apply unverified patches without atomic rollback or human accountability.",
     objectives: [
-      "Enforce a deterministic 16-state fail-closed incident lifecycle (`IncidentStateMachine`) with optimistic concurrency, idempotency, and append-only SQLite audit logs.",
-      "Reproduce failures and verify candidate patches strictly inside isolated, network-disabled, read-only Docker containers (`--cap-drop ALL`, non-root `65532:65532`) against immutable `git archive` snapshots.",
-      "Prevent patch tampering and test cheating via `PathGuard`, `PatchScopeValidator`, frozen `base_revision` checks, and `patch_sha256` content-hash binding.",
-      "Require candidate patches to pass five independent verification gates (baseline reproduction, targeted tests, regression tests, redacted held-out oracle, and static/runtime security policy) before entering `AWAITING_APPROVAL`.",
-      "Keep downstream mutation endpoints (`repair`, `apply`, `approvals/consume`) explicitly disabled (`403 FORBIDDEN`) until CP5+ safety controls are built and verified.",
+      "Enforce a deterministic 16-state fail-closed lifecycle (`IncidentStateMachine`) backed by SQLAlchemy 2.x, Alembic (`0008_recovery_snapshot_digest`), optimistic concurrency, and append-only audit logs.",
+      "Reproduce failures and evaluate candidate patches inside hardened `--network none --read-only --cap-drop ALL` Docker containers (`UID 65532:65532`) against immutable `git archive` snapshots.",
+      "Bind opt-in local LLM proposals (`CP5`) to exact request/schema/input/wire digests (`private_response` receipts) and route admitted candidates through all five verification gates.",
+      "Support operator approval consumption, Git worktree patch application, and snapshot recovery (`CP6` offline-verified; live apply/rollback intentionally paused at `AWAITING_APPROVAL` pending human authorization).",
+      "Deliver an accessible operator web workspace (`CP7`) connecting incident intake, evidence, unified diff inspection, gate status, AI experiment abstentions, and explicit approval controls.",
     ],
     responsibilities: [
-      "CP1 Backend Foundation (2026-11-06): Built FastAPI service, strict Pydantic v2 contracts, SQLAlchemy 2.x ORM + Alembic migrations (`0001`–`0004`), SQLite `WAL` + append-only audit triggers, `PolicyEngine`, and `PathGuard`; resolved all 8 CP1 audit findings (`F-01`–`F-08`) and expanded automated tests from 67 to 101 passing.",
-      "CP2 Hardened Sandbox Runner (2026-11-07): Implemented `DockerSandboxRunner` with server-owned `CommandProfile`s, resource ceilings (`512m` RAM, `1.0` CPU, `64` PIDs), `git archive` snapshot isolation, and label-scoped container lifecycle cleanup protecting unrelated host containers.",
-      "CP3 / CP3.1 Deterministic Diagnosis (2026-11-12): Implemented deterministic fault classification and frozen `RuleRegistry v1.1.0` candidate unified-diff synthesis with explicit `ABSTAINED` handling when evidence is insufficient.",
-      "CP4 Five-Gate Patch Verification (2026-11-14): Built `PatchWorkspaceBuilder` (in-memory hunk application in disposable workspaces) and `VerificationService` coordinating all 5 verification gates, zero-test rejection (`exit_code=5` -> `INCOMPLETE`), oracle output redaction (`[ORACLE_OUTPUT_RESTRICTED]`), and stranded-run reconciliation.",
+      "Built the CP1–CP4 core FastAPI backend, `PathGuard`, `RuleRegistry v1.1.0`, `DockerSandboxRunner`, and five-gate `VerificationService` (baseline reproduction, targeted suite, regression suite, redacted held-out oracle, static/hash policy).",
+      "Implemented CP5 AI Proposal Admission (`ai/admission.py`, `admission_receipts.py`, Alembic `0008`): Verifies prompt, schema, wire, and exact private response digests before allowing synthetic or Ollama-proposed diffs into the five-gate verifier.",
+      "Implemented CP6 Orchestration & Controlled Recovery: Integrated authenticated workflow advancement, approval consumption, offline recovery/rollback tests, and missing-worker interruption handling—verifying deterministic `SYN-02` through live Docker to `AWAITING_APPROVAL`.",
+      "Built CP7 Figma-Reviewed React Operator Console (`frontend/src/`): Translated the responsive 11-screen Figma design system into TypeScript + React Router polling FastAPI read models, passing strict TypeScript, ESLint, Vite build, 2 Node tests, and 4 Chrome Playwright specs.",
     ],
     architectureSummary:
-      "FastAPI + SQLite/Alembic orchestrate a 16-state fail-closed lifecycle: Incident Registration -> Docker Snapshot Reproduction -> Deterministic Rule Diagnosis (or Abstention) -> Disposable Workspace Five-Gate Docker Verification -> `AWAITING_APPROVAL` (CP5+ Apply/Rollback explicitly disabled).",
+      "React Operator Console -> FastAPI + SQLite/Alembic (`0008`) 16-State Lifecycle -> Hardened Docker Reproduction -> Deterministic Rule / Digest-Verified AI Admission (`CP5`) -> Five-Gate Verification -> Explicit `AWAITING_APPROVAL` Gate (`CP6` Live Apply/Rollback Pending).",
     architectureSteps: [
       {
         step: "01",
-        title: "Incident & Snapshot Binding",
+        title: "Incident & Immutable Snapshot",
         description:
-          "Registers repository incidents bound to an immutable Git `base_revision` with fail-closed `PathGuard` validation blocking system paths, symlinks, `.git`, and `.env*`.",
+          "Registers repository incidents bound to an immutable Git `base_revision` with fail-closed `PathGuard` blocking `.git`, `.env*`, symlinks, and external host paths.",
       },
       {
         step: "02",
         title: "Hardened Docker Reproduction",
         description:
-          "Exports a clean `git archive` snapshot into disposable staging and runs server-owned `CommandProfile`s inside `--network none --read-only --cap-drop ALL` containers to record content-addressed `EvidenceArtifact`s.",
+          "Exports `git archive` snapshots and executes server-owned `CommandProfile`s inside `--network none --read-only --cap-drop ALL` containers (`SYN-02` live-verified).",
       },
       {
         step: "03",
-        title: "Deterministic Fault Classification",
+        title: "Diagnosis & Digest-Checked Admission (CP5)",
         description:
-          "Evaluates captured tracebacks against frozen `RuleRegistry v1.1.0` to produce structured diagnoses and allowlisted unified diffs, or deterministically transitions to `ABSTAINED`.",
+          "Evaluates `RuleRegistry v1.1.0` deterministically and enforces opt-in `POST /ai-experiments/{id}/admit` digest binding for local Ollama proposals or explicit abstentions.",
       },
       {
         step: "04",
-        title: "Gate 5a Static Policy & Hash Check",
+        title: "Five-Gate Isolated Verification",
         description:
-          "Validates `patch_sha256`, `base_revision`, diff structure, and blocks any patch touching `tests/`, `.git/`, `.env`, `secrets/`, or `oracle/` before any container launches.",
+          "Validates patch hashes/paths (`tests/`, `oracle/`, `.env` blocked) and runs Baseline, Targeted, Regression, and Redacted Oracle checks inside isolated containers.",
       },
       {
         step: "05",
-        title: "Gates 1-4 Isolated Verification",
+        title: "Approval Boundary & Controlled Recovery (CP6)",
         description:
-          "Runs Baseline Reproduction (Gate 1), Targeted Tests (Gate 2), Regression Suite (Gate 3), and Redacted Independent Oracle (Gate 4) in isolated containers, rejecting zero-test passes (`exit_code=5`) and timeouts (`exit_code=137`).",
+          "Transitions passing candidates to `AWAITING_APPROVAL` with snapshot digest binding; offline rollback & missing-worker recovery are tested while live apply remains gated.",
       },
       {
         step: "06",
-        title: "Approval Gate & Planned CP5+ Boundary",
+        title: "React Operator Console (CP7)",
         description:
-          "Only patches passing all five gates transition to `AWAITING_APPROVAL`. Downstream `repair`, `apply`, and `approvals/consume` routes remain hard-blocked (`403 FORBIDDEN`) for CP5+.",
+          "Operator workspace (`1440–390 px`) displays timeline stages, diffs, gate verdicts, 3 historical Ollama abstentions, and modal confirmation binding exact digests and versions.",
       },
     ],
     dataHandling:
-      "Uses SQLite (`WAL`, `PRAGMA foreign_keys=ON`) managed via SQLAlchemy 2.x and 4 Alembic migrations (`0001`–`0004`) storing incidents, repositories, evidence artifacts (SHA-256 addressed), diagnoses, patch candidates, verification runs/results, sandbox executions, idempotency records, and append-only `audit_events`. Held-out oracle suites live outside repository roots and have raw assertion outputs redacted before DB persistence.",
+      "SQLite (`WAL`, `foreign_keys=ON`) + SQLAlchemy 2.x across 8 Alembic migrations (head `0008_recovery_snapshot_digest`, zero drift) persisting incidents, content-addressed artifacts, admission response receipts, recovery snapshot digests, and append-only audit events. Held-out oracle outputs are redacted before DB persistence.",
     modelDesign:
-      "Currently relies exclusively on deterministic rule-based fault classification (`RuleRegistry v1.1.0`) and five-gate empirical test/oracle validation so safety invariants and abstention paths are proven before introducing probabilistic LLM repair synthesis in a later checkpoint.",
+      "Hybrid architecture keeping deterministic `RuleRegistry v1.1.0` as the verified fallback while subjecting opt-in local LLM proposals (`Qwen2.5-Coder 7B` via Ollama with cloud disabled) to strict digest-checked admission. Three genuine historical Ollama runs cleanly abstained; genuine scope-valid AI repair remains unproven.",
     benchmarks: [
       {
-        model: "CP1 Remediation Baseline (2026-11-06)",
-        metric: "Automated Pytest Suite",
-        score: "67 -> 101 passed",
-        note: "8 audit findings (F-01–F-08) resolved; Ruff + Mypy strict clean (`CP1_REMEDIATION_REPORT.md`)",
+        model: "Trusted Backend Suite (`v0.7.0-dev`)",
+        metric: "Reported Pytest Verification",
+        score: "428 passed",
+        note: "3 skipped, 1 deselected; Ruff (`146` files) & Mypy strict (`137` source files) clean",
       },
       {
-        model: "CP4 Stage C Full Suite (2026-11-14)",
-        metric: "Automated Pytest + Live Docker",
-        score: "239 passed (0 failed/skipped)",
-        note: "25.93s with live Docker (`237` offline); Ruff (`102` files) + Mypy strict (`97` files) + zero Alembic drift",
+        model: "Live Docker & Five-Gate Flow (`CP6`)",
+        metric: "End-to-End Verification Run",
+        score: "SYN-02 AWAITING_APPROVAL",
+        note: "Reproduced in live Docker daemon across all 5 gates with clean container teardown",
       },
       {
-        model: "CP4 Live Five-Gate Matrix",
-        metric: "Controlled Docker Verification Runs",
-        score: "10/10 runs + SYN-01 abstention",
-        note: "`SYN-02`, `VER-01`–`VER-09` (30 container executions, 101 evidence artifacts, 54 audit events)",
+        model: "CP5 AI Admission & Ollama Archive",
+        metric: "Local Inference Integrity",
+        score: "3 Digest Abstentions",
+        note: "Zero new model calls in final validation; genuine scope-valid AI repair remains unproven",
+      },
+      {
+        model: "CP7 React Operator Console",
+        metric: "UI Build & Browser E2E",
+        score: "4 Chrome E2E + 2 Node",
+        note: "Strict TypeScript, ESLint & Vite build passed against live loopback FastAPI",
       },
     ],
     challengesAndDebugging: [
-      "Hardening CP1 security invariants (`F-01`–`F-08`): Enforced transactional prerequisite checks on state transitions, case-insensitive macOS APFS `PathGuard` protections, fail-closed `AUTOHEAL_OPERATOR_KEY` validation, and strict `422` vs `500` error boundaries.",
-      "Eliminating stubbed telemetry in CP4 acceptance tests: Replaced offline stubs for timeout (`VER-05`) and zero-test (`VER-06`) calibration fixtures with real live-Docker triggers (`exit_code=137` container kill and `exit_code=5` pytest zero-collection).",
-      "Protecting unrelated host containers during crash reconciliation: Scoped container cleanup strictly to `autoheal-sbx-` prefixes and matching `autoheal.managed=true` + `owner_token` labels, verified alongside 5 untouched host containers.",
+      "Preventing post-hoc tampering between AI experiment logs and candidate verification: Added migration `0008_recovery_snapshot_digest` storing exact private response bytes so admission recomputes prompt, schema, wire, and content digests before five-gate evaluation.",
+      "Eliminating container-leak and stale-approval bugs: Scoped cleanup strictly by `autoheal.managed=true` + owner token labels and updated the CP7 approval modal to bind exact incident version, candidate ID, and patch digest.",
+      "Testing interruption resilience in CP6 recovery: Added offline tests covering missing-worker interruption during patch application and rollback transitions.",
     ],
     testingAndValidation: [
-      "CP1 Verification (`2026-11-06`, `CP1_REMEDIATION_REPORT.md`): All 8 audit findings (`F-01`–`F-08`) remediated; Pytest increased from 67 to 101 passing tests (`0.65s`), Ruff lint/format clean, Mypy strict clean on 55 files.",
-      "CP4 Stage C Independent Review & Live Acceptance (`2026-11-14`, `CP4_STAGE_C_ACCEPTANCE_REPORT.md`): 239 passing tests (0 failed, 0 skipped) including live Docker execution of 10 five-gate runs (`SYN-02`, `VER-01`–`VER-09`), Ruff (`102` files), Mypy strict (`97` files), and Alembic roundtrip with zero schema drift.",
+      "Reported `MASTER_END_TO_END_VALIDATION_REPORT.md` (`v0.7.0-dev`, CP5 Complete / CP6 Partial / CP7 Verified): 428 passed backend Pytest cases (3 skipped, 1 deselected), Ruff formatting across 146 files, strict Mypy across 137 source files, zero schema drift at Alembic head `0008_recovery_snapshot_digest`, and 12 focused admission/recovery checks.",
+      "Reported frontend & browser validation (`CP7`): Strict TypeScript, ESLint, Vite production build, 2 native Node unit tests, and 4 Playwright Chrome tests against a live loopback FastAPI server. All reported figures reflect repository validation reports, not tests executed inside this portfolio update.",
     ],
     limitationsAndFuture: [
-      "Explicitly IN PROGRESS (CP5+ Not Implemented): LLM-driven repair synthesis, human approval consumption (`POST /approvals/{id}/consume`), controlled Git worktree patch application (`POST /incidents/{id}/apply`), post-application health verification, automatic rollback, and web frontend UI are planned future checkpoints—NOT implemented.",
-      "Does not autonomously remediate production systems; all current runs operate on controlled local synthetic and benchmark Python repositories.",
-      "Documented Gate 4 container boundary: Inside the Gate 4 container only, pytest runs under a single non-root UID (`65532:65532`) importing `/workspace` in the same Python process that reads `/oracle`; mitigating this with multi-UID/RPC isolation is tracked for future work.",
+      "Explicitly IN PROGRESS: Live patch application and live rollback remain pending human authorization (`0` approval/recovery rows in the final disposable DB); offline recovery tests relied on simulated container health telemetry.",
+      "Genuine scope-valid AI repair remains unproven: Historical Ollama runs yielded 3 valid abstentions rather than an autonomous verified patch, and current Ollama probing reported unavailable during final validation.",
+      "Private academic repository (`AM4602`); source URL is intentionally withheld rather than exposing private/unpublished academic code.",
     ],
     verificationNotes:
-      "Verified directly from local academic repository `AutoHeal AI(PBL)` (branch `cp4-five-gate-verification`, commit `cbab939`), `docs/evidence/CP1_REMEDIATION_REPORT.md` (2026-11-06), and `docs/evidence/CP4_STAGE_C_ACCEPTANCE_REPORT.md` (2026-11-14). No public GitHub repository is linked.",
+      "Verified directly against authoritative local files in `AutoHeal AI(PBL)`: `docs/MASTER_IMPLEMENTATION_TRACKER.md`, `docs/evidence/MASTER_END_TO_END_VALIDATION_REPORT.md`, `CP5_FINAL_IMPLEMENTATION_REPORT.md`, `CP6_ORCHESTRATION_RECOVERY_REPORT.md`, and `CP7_FIGMA_UIUX_FRONTEND_REPORT.md` (`v0.7.0-dev`). Older handover files treated strictly as superseded historical context.",
+  },
+
+  // ─────────────────────────────────────────────────────────
+  // 04. MergeFlow AI (Featured #4 — NEW Research Prototype)
+  // ─────────────────────────────────────────────────────────
+  {
+    slug: "mergeflow-ai",
+    title: "MergeFlow AI — Semantic Integration & Performance Reconciliation Prototype",
+    subtitle:
+      "A local-first research prototype (v0.1.0-rc.3) that detects semantic merge failures and performance regressions missed by textual Git merges using B/X/Y/XY AST graph intelligence, hardened Docker execution, an independent 9-clause grader, and SHA-256 verification receipts.",
+    category: "Agentic AI / Software Reliability",
+    featured: true,
+    status: "Research Prototype",
+    period: "Dec 2026",
+    role: "Creator & Systems Developer",
+    shortDescription:
+      "Local-first semantic merge reconciliation research prototype (v0.1.0-rc.3) combining B/X/Y/XY AST dependency graphs, hardened Docker evaluation, and SHA-256 9-clause receipts across 186 reported Python tests—honestly reporting 0/24 held-out verified repairs.",
+    githubUrl: "https://github.com/Mithran-07/Merge-Flow-AI",
+    metrics: [
+      {
+        label: "Reported Tests",
+        value: "186 Py / 11 UI",
+        note: "+ 2 Playwright E2E specs passed (v0.1.0-rc.3)",
+      },
+      {
+        label: "Held-Out Eval",
+        value: "0 / 24 Repairs",
+        note: "NO_DEMONSTRATED_ADVANTAGE (qwen2.5-coder:7b)",
+      },
+      {
+        label: "Grading & Proof",
+        value: "9-Clause / SHA256",
+        note: "IndependentFinalGrader + cp4-receipt-v1",
+      },
+      {
+        label: "Worker Sandbox",
+        value: "Isolated Docker",
+        note: "--network=none --read-only --cap-drop=ALL",
+      },
+    ],
+    stack: [
+      "Python 3.11",
+      "FastAPI 0.165",
+      "Pydantic v2",
+      "React 18",
+      "TypeScript 5.6",
+      "Vite 7",
+      "@xyflow/react",
+      "SQLite",
+      "Docker 29",
+      "Ollama (Qwen2.5-Coder 7B)",
+      "Pytest",
+      "Playwright",
+    ],
+    overview:
+      "MergeFlow AI (`v0.1.0-rc.3`, MIT license) investigates semantic integration failures where two Git branches merge cleanly at the text level (`merge_clean = True`) yet silently collide in runtime semantics—for example, Branch X adding an in-memory price cache while Branch Y adds a bulk SQL update that bypasses cache invalidation. Built with deterministic `B / X / Y / XY` AST change intelligence, a bounded 16-state Investigator/Joint Reconciler controller (`18` tools, `12k` context budget), hardened rootless Docker evaluation containers, a host-owned `SQLiteResourceBroker`, an independent 9-clause grader, and a Warm Minimalism React Studio interface, it cleanly pairs engineering verification with transparent empirical reporting of zero held-out autonomous gains under a local 7B model.",
+    problemStatement:
+      "Standard Git merge resolves line-level conflicts cleanly while remaining blind to cross-branch runtime interactions (stale caches, violated resource invariants, or naive fixes that restore correctness at the expense of severe query/latency regressions).",
+    objectives: [
+      "Analyze isolated `B`, `X`, `Y`, and merged `XY` Git snapshots via Python AST and resource-interaction extractors without executing untrusted repository code.",
+      "Construct a cycle-safe (`max_hops = 4`) revision-aware Shared Change-Impact Graph ranking candidate semantic interactions deterministically.",
+      "Constrain agent reconciliation inside a 16-state controller (`18` read/probe tools, `12k` token budget) evaluated inside `--network=none --read-only --cap-drop=ALL` Docker containers under host-owned SQLite authorization tracking.",
+      "Verify candidate fixes outside agent memory via `IndependentFinalGrader` enforcing 9 acceptance clauses, content-hash checks, and canonical SHA-256 receipts (`cp4-verification-receipt-v1`).",
+      "Report benchmark outcomes transparently across development vs. held-out splits rather than cherry-picking development successes.",
+    ],
+    responsibilities: [
+      "Four-State Git & AST Change Intelligence (`repository/git.py`, `intelligence/ast_analyzer.py`, `graph.py`): Implemented isolated `B/X/Y/XY` AST symbol/SQL/cache extraction and cycle-safe interaction graph construction (reported `72.73%` precision and `100.00%` recall across 12 synthetic fixtures vs. `45.45%`/`62.50%` diff-only).",
+      "Bounded Agent Controller & Hardened Docker Execution (`agents/`, `execution/`): Built the 16-state Investigator / Joint Reconciler state machine, loopback `OllamaProvider` (`qwen2.5-coder:7b` JSON mode), host-owned `TrustedEvaluator`, and `SQLiteResourceBroker` (`set_authorizer`/`set_trace_callback`).",
+      "Independent 9-Clause Grader & Receipts (`verification/`): Implemented out-of-search candidate reconstruction, `IndependentFinalGrader` (`4/4` probes passing), canonical SHA-256 `cp4-verification-receipt-v1` signing (`7/7` valid receipts verified, `3/3` tampered receipts rejected), and sanitized task export.",
+      "MergeFlow Studio Web UI (`apps/studio-web`, React 18 + TypeScript + `@xyflow/react`): Built the multi-view Studio console (honest `0/24` held-out status banner, interaction graph, 9-clause receipt inspector, and benchmark scorecard) protected by `HttpOnly` sessions and HMAC tokens.",
+    ],
+    architectureSummary:
+      "B/X/Y/XY Git Snapshots -> Static AST & Dependency Graph Intelligence -> 16-State Bounded Controller (Ollama 7B) -> Hardened `--network=none` Docker + SQLite Broker -> Independent 9-Clause Grader & SHA-256 Receipts -> React Studio.",
+    architectureSteps: [
+      {
+        step: "01",
+        title: "B/X/Y/XY Snapshot & AST Graph",
+        description:
+          "Extracts AST symbols, imports, and SQL/cache resource interactions across base, branch, and merged snapshots to rank cross-branch semantic hypotheses.",
+      },
+      {
+        step: "02",
+        title: "16-State Bounded Controller",
+        description:
+          "Investigator & Joint Reconciler strategies (`S1`–`S4`) query `18` bounded tools inside a `12k` context budget using loopback `qwen2.5-coder:7b` JSON mode.",
+      },
+      {
+        step: "03",
+        title: "Hardened Docker & SQLite Broker",
+        description:
+          "Candidate patches run in `--network=none --read-only --cap-drop=ALL --user 65534:65534` containers monitored by host-side `TrustedEvaluator` and SQLite query hooks.",
+      },
+      {
+        step: "04",
+        title: "Independent 9-Clause Grader",
+        description:
+          "Reconstructs candidate trees outside agent memory, validates functional + query-budget gates, and emits SHA-256 `cp4-verification-receipt-v1` proof artifacts.",
+      },
+      {
+        step: "05",
+        title: "MergeFlow Studio Inspection",
+        description:
+          "React 18 + `@xyflow/react` console inspects interaction graphs, 9-clause verification receipts, bootstrap CIs, and held-out `0/24` scorecards.",
+      },
+    ],
+    dataHandling:
+      "Stores sanitized scenario manifests (`18` tasks cleanly exported), evaluation artifacts, and `cp4-verification-receipt-v1` JSON records in SQLite with session-gated SSE streaming, path-sanitized error responses, and zero raw secret leakage.",
+    modelDesign:
+      "Tested `qwen2.5-coder:7b` (local Ollama JSON mode) across a `2×2` factorial evaluation (Diff vs. Graph × Sequential vs. Joint). Controlled human-authored `AB/BA` Docker pairs demonstrated selective repair query savings (`16.16%`–`81.03%` latency reduction), whereas autonomous 7B held-out evaluation cleanly exposed the 7B local inference ceiling (`0/24` verified repairs).",
+    benchmarks: [
+      {
+        model: "First-Party Test Suite (`v0.1.0-rc.3`)",
+        metric: "Reported Verification Gates",
+        score: "186 Py / 11 UI / 2 E2E",
+        note: "Python Pytest (`186`), Vitest (`11`), Playwright E2E (`2`), Ruff (`274` files), `0` npm/pip advisories",
+      },
+      {
+        model: "CP2 Static Change Intelligence",
+        metric: "12 Synthetic Fixtures",
+        score: "72.73% P / 100% R",
+        note: "Graph-assisted hypothesis ranking vs. `45.45%` precision / `62.50%` recall diff-only baseline",
+      },
+      {
+        model: "CP5 Held-Out Autonomous Eval (`24` Runs)",
+        metric: "Verified Repairs (`MF-010`–`MF-015`)",
+        score: "0 / 24 (`NO_DEMONSTRATED_ADVANTAGE`)",
+        note: "`0/6` across S1–S4 under `qwen2.5-coder:7b` (after `2` dev-set repairs on `MF-001` & `2/2` neg controls)",
+      },
+      {
+        model: "Receipts & Live Docker Probes (`F-012A`)",
+        metric: "Integrity & Cleanup",
+        score: "7/7 Valid · 3/3 Tamper Rej",
+        note: "`0` leftover containers; `4/4` `TrustedEvaluator` cases passed",
+      },
+    ],
+    challengesAndDebugging: [
+      "Preserving scientific rigor under disappointing LLM held-out results: When anonymized/held-out campaigns yielded `0/24` repairs across `HYP-A`–`HYP-C`, published the exact `NO_DEMONSTRATED_ADVANTAGE` verdict and 7B ceiling analysis rather than tuning on held-out tasks.",
+      "Eliminating container IPC/authority gaps identified in the `v0.1.0-rc.2` Codex audit (`84 PASS, 14 FAIL, 2 NOT VERIFIED`): Resolved all 14 findings in `v0.1.0-rc.3` including live Docker cleanup checks, session TTL/CSRF enforcement, and out-of-memory grading.",
+      "Isolating read-only analysis on arbitrary repos (`AUTHORIZED_LOCAL_REPO`): Enforced static AST inspection boundaries so arbitrary local repos never execute arbitrary code inside candidate runners.",
+    ],
+    testingAndValidation: [
+      "Reported `v0.1.0-rc.3` repository checks (`Mithran-07/Merge-Flow-AI`): 186 Python Pytest tests, 11 Vitest Studio UI tests, 2 Playwright E2E specs, Ruff check/format on 274 files, 4/4 live Docker probe checks, and 7/7 SHA-256 receipt verification checks (all first-party verified; independent post-correction Codex re-verification was waived by the developer).",
+      "Scope disclosure: Test counts and benchmark tables are repository-reported historical evidence (`v0.1.0-rc.3`), and personal operator acceptance remains `0 / 10 PENDING`.",
+    ],
+    limitationsAndFuture: [
+      "7B local inference floor: `0 / 24` held-out verified repairs under `qwen2.5-coder:7b` (`NO_DEMONSTRATED_ADVANTAGE`); stronger reasoning models and multi-language AST extractors are untested.",
+      "Personal operator acceptance remains `0 / 10 PENDING`; `MergeFlow-Bench` (`v1.0.0`) tasks are now public historical benchmarks and cannot serve as unseen held-out tasks going forward.",
+      "Research prototype only: Loopback-bound single-developer boundary (`1` concurrent heavy job), Python-only static analysis scope, and zero enterprise Git-hosting webhook automation.",
+    ],
+    verificationNotes:
+      "Verified directly from public GitHub repository `Mithran-07/Merge-Flow-AI` (`v0.1.0-rc.3`, commit `b6c63173`, MIT license, Dec 2026). All reported tests and the `0/24` held-out evaluation outcome reflect published repository evidence.",
+    trustBoundaries:
+      "Candidate merge patches, target repository code, and local LLM plans are untrusted. Host-owned `TrustedEvaluator`, `SQLiteResourceBroker`, and `IndependentFinalGrader` run outside container search memory to verify functional assertions, query budgets, and SHA-256 receipts.",
+    cryptographicMechanisms:
+      "Generates canonical SHA-256 `cp4-verification-receipt-v1` receipts binding evaluated patch `content_hash`, 9 acceptance clauses, and clean tree verification (`3/3` tampered receipts deterministically rejected in unit tests).",
+    authAndAuthorization:
+      "Loopback Studio API enforces opaque `HttpOnly; SameSite=Strict` session cookies (8-hour TTL with expired-session pruning), constant-time `hmac.compare_digest` `X-MergeFlow-Token` header verification, and SSE stream session validation.",
+    dataStorageVisibility:
+      "Sanitized SQLite evaluation records store canonical task IDs, clause pass/fail vectors, query metrics, and SHA-256 receipts while redacting local workspace secrets (`18/18` sanitized exports checked).",
+    threatModelAndAssumptions: {
+      inScope: [
+        "Semantic regressions surviving clean textual Git merges (stale caches, violated transaction invariants, query-budget explosions).",
+        "Agent attempts to game local grading or exceed tool/context ceilings (mitigated by 16-state bounded controller and host-side `IndependentFinalGrader`).",
+        "Container filesystem/network escape during synthetic evaluation (`--network=none`, `--read-only`, `--cap-drop=ALL`, UID `65534:65534`).",
+      ],
+      outOfScope: [
+        "Unbounded enterprise multi-tenant repositories or multi-language build toolchains outside Python `MergeFlow-Bench` scope.",
+        "Claims of universal autonomous merge correctness (empirical 7B held-out result is explicitly `0 / 24`).",
+      ],
+      guarantees: [
+        "Every verified repair claim requires all 9 `IndependentFinalGrader` clauses and an unmodified SHA-256 `cp4-verification-receipt-v1`.",
+        "Empirical failures (`0 / 24` held-out repairs) are reported identically alongside historical `MF-001` dev successes.",
+      ],
+    },
   },
 
   // ─────────────────────────────────────────────────────────
@@ -636,7 +872,7 @@ export const PROJECTS: Project[] = [
   // ─────────────────────────────────────────────────────────
   {
     slug: "skin-lesion-dermal-ai",
-    title: "DermAI V2 — Dual-Branch CNN & Computational Dermatology Platform",
+    title: "DermAI V2 — Skin Lesion Classification & Computational Dermatology",
     subtitle:
       "Evidence-based academic dermatology research workstation comparing custom dual-branch CNNs against compound-scaled backbones on 10,015 HAM10000 dermoscopic images.",
     category: "Machine Learning / Deep Learning",
@@ -774,9 +1010,9 @@ export const PROJECTS: Project[] = [
       "Class imbalance mitigation: Melanocytic Nevi represents 67% of HAM10000 vs. 1.1% for Dermatofibroma; tracked Balanced Accuracy and Macro F1 alongside ROC-AUC rather than raw accuracy alone.",
     ],
     testingAndValidation: [
-      "Verified model checkpoints and held-out test metrics (`N=1,510`) in `MODEL_REGISTRY.md`, `FINAL_PROJECT_STATUS.md`, and `audit/outputs/04_evaluation_verified.json`.",
-      "Verified OOD Domain Gate v2.0.0 metrics in `results/verified_v2/ood_evaluation_v2.json` and `docs/SCIENTIFIC_AUDIT_AND_REMEDIATION.md`.",
-      "Verified live research landing page at `https://skin-lesion-xi.vercel.app` (HTTP 200 with visible academic-research-only disclaimer).",
+      "Reported model checkpoints and held-out test metrics (`N=1,510`) in `MODEL_REGISTRY.md`, `FINAL_PROJECT_STATUS.md`, and `audit/outputs/04_evaluation_verified.json`.",
+      "Reported OOD Domain Gate v2.0.0 metrics in `results/verified_v2/ood_evaluation_v2.json` and `docs/SCIENTIFIC_AUDIT_AND_REMEDIATION.md`.",
+      "Verified live research landing page at `https://skin-lesion-xi.vercel.app` with visible academic-research-only disclaimer. Quantitative metrics reflect historical project-repository evaluation rather than re-runs inside this portfolio build.",
     ],
     limitationsAndFuture: [
       "Strictly for academic research and educational demonstration—NOT clinically validated, NOT FDA/CDSCO approved, and NOT suitable for medical diagnosis.",
@@ -793,14 +1029,14 @@ export const PROJECTS: Project[] = [
     slug: "sentinel-vault",
     title: "Sentinel Vault — Zero-Knowledge Credential Security Platform",
     subtitle:
-      "A zero-knowledge credential management prototype executing client-side AES-256-GCM encryption and browser Argon2id key derivation alongside hash-chained audit logs.",
+      "A zero-knowledge credential management prototype executing client-side AES-256-GCM encryption and browser Argon2id key derivation alongside hash-chained audit logs and CP1E federation checkpoints.",
     category: "Security Engineering / Zero-Knowledge Systems",
     featured: true,
     status: "Deployed Prototype (Live Vercel)",
-    period: "Aug — Oct 2026",
-    role: "Full-Stack Security & Application Developer",
+    period: "Aug — Dec 2026",
+    role: "Creator & Full-Stack Security Developer",
     shortDescription:
-      "Zero-knowledge credential prototype where encryption and Argon2id key derivation run client-side via Web Crypto API; backend stores opaque ciphertext, WebAuthn/MFA records, and SHA-256 hash-chained audit logs.",
+      "Zero-knowledge credential prototype (deployed on Vercel) with client-side Web Crypto AES-256-GCM and Argon2id, SHA-256 hash-chained audit logs, and newer Dec 2026 CP1E SAML/OIDC federation & Chalk/Vermilion local checkpoints.",
     githubUrl: "https://github.com/Mithran-07/sentinel_vault",
     liveUrl: "https://sentinalvault.vercel.app",
     metrics: [
@@ -835,24 +1071,27 @@ export const PROJECTS: Project[] = [
       "Express",
       "PostgreSQL",
       "Prisma ORM",
+      "Redis / AWS KMS (Prod)",
+      "SAML / OIDC (CP1E)",
       "Jest",
       "Tailwind CSS",
     ],
     overview:
-      "Sentinel Vault is a full-stack zero-knowledge credential security prototype built with Next.js 14 and an Express/Prisma/PostgreSQL backend. Cryptographic key derivation (Argon2id via `hash-wasm`) and symmetric item encryption (`AES-256-GCM` via browser Web Crypto API) run client-side so plaintext vault items and the Vault Key are not transmitted to backend storage.",
+      "Sentinel Vault is a full-stack zero-knowledge credential security prototype built with Next.js 14 and an Express/Prisma/PostgreSQL backend. Cryptographic key derivation (Argon2id via `hash-wasm`) and symmetric item encryption (`AES-256-GCM` via browser Web Crypto API) run client-side so plaintext vault items and the Vault Key remain outside backend storage. December 2026 repository updates (`CP1E` + V2 redesign) also added SAML/OIDC completion-receipt identity binding, Redis challenge tracking, AWS KMS integration, and a local Chalk & Vermilion redesign (tracked separately from the existing live Vercel preview).",
     problemStatement:
       "Centralized credential stores that encrypt data server-side create high-impact breach surfaces if databases or hosting environments are compromised, and mutable logs make post-incident tampering difficult to detect.",
     objectives: [
       "Perform master key derivation and AES-256-GCM vault item encryption strictly inside client browser memory.",
       "Separate server authentication from vault decryption via domain-separated SHA-256 hashing (`vault-auth-v1`) plus server-side Argon2id re-hashing.",
       "Support practical account security controls including WebAuthn/Passkeys (`@simplewebauthn`), MFA, emergency recovery codes, and URL-fragment (`#`) credential sharing.",
-      "Maintain a sequential SHA-256 hash-chained audit log with chain verification.",
+      "Bind enterprise SAML/OIDC SSO identity links via verified issuer, protocol, and provider subject completion receipts (`CP1E`), keeping vault unlock independent.",
+      "Maintain a sequential SHA-256 hash-chained audit log while acknowledging that detecting truncated log tails requires an independently retained chain tip.",
     ],
     responsibilities: [
       "Implemented the browser Web Crypto API pipeline (`AES-256-GCM`, CSPRNG 96-bit IVs) and `hash-wasm` Argon2id KDF (`64 MB`, 3 iterations, 4 lanes).",
       "Engineered domain-separated client authentication with server-side `argon2` verification, JWT sessions, WebAuthn/Passkey flows, MFA settings, and emergency recovery codes.",
-      "Built the Express + Prisma + PostgreSQL API (`helmet`, `express-rate-limit`, `ioredis` support) with sequential SHA-256 audit log chaining and Jest test coverage across crypto, replay protection, CSRF, and isolation modules.",
-      "Deployed the Next.js 14 frontend prototype live on Vercel (`sentinalvault.vercel.app`) and published the repository (`Mithran-07/sentinel_vault`) with GitHub Actions CI.",
+      "Built the Express + Prisma + PostgreSQL API (`helmet`, `express-rate-limit`, Redis challenge tracking, AWS KMS integration) with transactional destructive-mutation audit logs and SAML/OIDC `CP1E` identity binding.",
+      "Deployed the existing Next.js 14 frontend prototype live on Vercel (`sentinalvault.vercel.app`) and published December 2026 Chalk & Vermilion V2 local review checkpoints (`Mithran-07/sentinel_vault`).",
     ],
     architectureSummary:
       "Browser derives Master Key via Argon2id -> domain-separated SHA-256 produces Auth Hash for Express login while random Vault Key encrypts items under AES-256-GCM -> PostgreSQL stores opaque ciphertext and SHA-256 chained audit records.",
@@ -924,17 +1163,17 @@ export const PROJECTS: Project[] = [
       "Ephemeral link sharing: Placed share decryption material inside the URL hash fragment (`#`) so standard browser HTTP requests do not transmit the fragment to backend servers.",
     ],
     testingAndValidation: [
-      "Verified public GitHub repository `Mithran-07/sentinel_vault` (135 files, GitHub Actions `.github/workflows/ci.yml`, Prisma schema/migrations, and 30+ Jest unit/integration test files).",
-      "Verified live Vercel frontend deployment (`https://sentinalvault.vercel.app`, HTTP 200).",
+      "Verified public GitHub repository `Mithran-07/sentinel_vault` (December 9, 2026 release commits `0f6b7fd5`, `a05e4003`, `d87a3e0e`, Prisma migrations including `202611150001_cp1e_identity_binding`, and reported Jest/browser checkpoint suites).",
+      "Verified live Vercel public deployment (`https://sentinalvault.vercel.app`, HTTP 200); note that the public deployment preserves the earlier release while CP1E federation and the Chalk & Vermilion V2 UI remain local/repository checkpoints under review.",
       "Disclaimer: This project is an engineering prototype and has NOT undergone a formal independent third-party cryptographic audit.",
     ],
     limitationsAndFuture: [
-      "Not formally audited: Has not received an independent third-party security or cryptographic review and should not replace audited production password managers.",
-      "Endpoint & XSS boundary: As documented in `ARCHITECTURE.md`, client-side encryption cannot defend against compromised host devices, keyloggers, or XSS script execution stealing in-memory tokens/keys.",
-      "No master password reset by design (forgetting the master password without emergency recovery codes makes ciphertext unrecoverable); enterprise SSO/SCIM screens remain labeled as architectural roadmap previews.",
+      "Revision split & pending acceptance: The deployed Vercel preview reflects the existing public release, while the Chalk & Vermilion V2 redesign and CP1E SSO baseline (requiring a shared public HTTPS origin) await independent acceptance and production deployment verification.",
+      "Not formally audited: Has not received an independent third-party security or cryptographic review; client-side encryption cannot defend against compromised host devices, keyloggers, or XSS script execution.",
+      "Log truncation & master password design: Detecting a removed suffix on the SHA-256 audit chain requires an independently retained chain tip, and forgetting the master password without emergency recovery codes leaves ciphertext unrecoverable by design.",
     ],
     verificationNotes:
-      "Verified against GitHub repository `Mithran-07/sentinel_vault` (commit `0532e28`, 2026-10-17), local `ARCHITECTURE.md` / package manifests, and live Vercel deployment `https://sentinalvault.vercel.app`.",
+      "Verified against GitHub repository `Mithran-07/sentinel_vault` (Dec 9, 2026 commit `d87a3e0e`), `CP1E_RELEASE_EVIDENCE.md`, and live public deployment `https://sentinalvault.vercel.app`. Historical test modules reflect repository-reported evidence.",
     trustBoundaries:
       "Plaintext secrets and decryption keys are intended to remain inside the authenticated client browser runtime; database storage and network transport receive encrypted payloads. Compromised client endpoints and browser XSS remain outside the zero-knowledge guarantee.",
     cryptographicMechanisms:
@@ -961,131 +1200,246 @@ export const PROJECTS: Project[] = [
   },
 
   // ─────────────────────────────────────────────────────────
-  // 06. RegShield (Featured #6 — Downgraded to Prototype, Absolutes Removed)
+  // 07. ClearFlow TN (Archive #7)
   // ─────────────────────────────────────────────────────────
   {
-    slug: "regshield-aml-compliance",
-    title: "RegShield — Deterministic Rule-Based AML & Compliance Prototype",
+    slug: "clearflow-tn",
+    title: "ClearFlow TN — Citizen-First Flood Response Platform for Tamil Nadu",
     subtitle:
-      "A transparent, rule-based Anti-Money Laundering monitoring prototype combining a 6-layer scoring engine, adaptive regulatory threshold shifts, Solidity audit logging, and LLM-assisted STR drafting.",
-    category: "FinTech / RegTech",
-    featured: true,
-    status: "Hackathon Prototype",
-    period: "Feb 2026",
-    role: "Backend & Compliance Systems Developer",
+      "A community-accountable bilingual (English/Tamil) flood and waterlogging response platform built on Node.js, Express, MongoDB, React 19, Vite, and Leaflet with citizen-verified resolution.",
+    category: "Full-Stack / Civic Tech",
+    featured: false,
+    status: "Full-Stack Prototype",
+    period: "Aug — Oct 2026",
+    role: "Full-Stack Developer",
     shortDescription:
-      "Deterministic 6-layer rule-based AML monitoring prototype built for an engineering hackathon, featuring PEP screening, adaptive regulatory threshold shifts, Solidity audit logging, and LLM-assisted STR report drafting.",
-    githubUrl: "https://github.com/Mithran-07/RegShild--RMK",
+      "Bilingual English/Tamil flood and waterlogging response platform for four Tamil Nadu districts built with Node.js, Express, MongoDB (GeoJSON 2dsphere), React 19, and Leaflet, featuring SMS-OTP citizen-verified resolution and transparent live/simulated alert provenance.",
     metrics: [
       {
-        label: "Compliance Engine",
-        value: "6 Layers",
-        note: "Structuring, velocity, layering, PEP, geo, KYC",
+        label: "Target Scope",
+        value: "4 Districts",
+        note: "Chennai, Kanchipuram, Tiruvallur, Chengalpattu",
       },
       {
-        label: "Audit Provenance",
-        value: "Solidity + Hash",
-        note: "`AuditLog.sol` + tamper-evident chain",
+        label: "Localization",
+        value: "EN / Tamil",
+        note: "Bilingual citizen & authority UI",
       },
       {
-        label: "STR Synthesis",
-        value: "LLM-Assisted",
-        note: "Drafted from deterministic rule evidence",
+        label: "Accountability",
+        value: "OTP Loop",
+        note: "Citizen confirm/dispute on resolution",
       },
       {
-        label: "Build Scope",
-        value: "Hackathon Demo",
-        note: "Synthetic Excel/XLSX datasets",
+        label: "Alert Integrity",
+        value: "Live | Simulated",
+        note: "Explicit provenance badge per alert",
       },
     ],
     stack: [
-      "Python 3.10+",
-      "FastAPI",
-      "Next.js 16",
-      "TypeScript",
-      "Pandas",
-      "OpenPyXL",
-      "SQLAlchemy",
-      "Solidity (Web3.py)",
-      "Recharts",
-      "Tailwind CSS",
+      "Node.js",
+      "Express 4",
+      "MongoDB",
+      "Mongoose (2dsphere)",
+      "React 19",
+      "Vite",
+      "React Router",
+      "Leaflet",
+      "JWT / bcryptjs",
+      "Multer / Sharp",
+      "Vitest",
     ],
     overview:
-      "RegShield is an Anti-Money Laundering (AML) compliance prototype built for the RMK engineering hackathon. Rather than relying on opaque black-box scoring models, RegShield uses an explicit 6-layer deterministic rule engine so every risk point traces directly to a documented threshold or watchlist rule, reserving LLM integration strictly for drafting human-readable Suspicious Transaction Reports (STRs) from structured rule outputs.",
+      "ClearFlow TN (தெளிவு நீர் - தமிழ்நாடு) is a community-accountable flood monitoring and waterlogging response prototype scoped to Chennai, Kanchipuram, Tiruvallur, and Chengalpattu. Unlike one-way civic reporting portals where tickets vanish after submission, ClearFlow TN pairs interactive Leaflet geospatial incident reporting with an auditable status lifecycle and a citizen-verified resolution loop requiring a 6-digit OTP to confirm closure or reopen disputed fixes.",
     problemStatement:
-      "Compliance teams reviewing alerts from opaque ML models often struggle to explain scoring rationale during regulatory audits, and manually compiling Suspicious Transaction Reports (STRs) across transaction logs and KYC sheets is slow and error-prone.",
+      "Existing monsoon waterlogging portals in Tamil Nadu primarily broadcast alerts one way and lack a transparent verification loop letting citizens see status history or challenge premature ticket closures.",
     objectives: [
-      "Build a transparent 6-layer deterministic scoring engine covering structuring, velocity, network/layering cycles, PEP screening, jurisdiction risk, and KYC validation.",
-      "Support dynamic regulatory threshold updates (e.g., adjusting reporting caps during crisis scenarios) with retroactive scanning over recent transaction windows.",
-      "Combine composite risk scoring (velocity, geo-entropy, network closeness) with automated threshold-based account gating in the demo workflow.",
-      "Anchor audit provenance via hash-chaining and a Solidity `AuditLog.sol` contract, and assist compliance analysts with LLM-drafted STR templates.",
+      "Enable citizens to submit geotagged waterlogging reports (photo, landmark, district, water depth) plotted on an interactive Leaflet / OpenStreetMap view.",
+      "Prevent unilateral ticket closure via an auditable lifecycle (`submitted -> verified -> in_progress -> resolved`) backed by optional before/after resolution evidence and a 6-digit OTP citizen confirmation or dispute step.",
+      "Surface reservoir status (Poondi, Chembarambakkam, Puzhal) and TNSDMA severity alerts with explicit `source: live` vs `source: simulated` fallback provenance so simulated demo data is never disguised as live telemetry.",
+      "Detect likely duplicate reports geospatially using MongoDB `2dsphere` queries (same district, 300m radius, 6-hour window) via soft-linking rather than destructive auto-merging.",
     ],
     responsibilities: [
-      "Implemented the 6-layer Python AML evaluation engine (`backend/core/aml_engine.py`), synthetic dataset ingestion (`ingestion.py`), and provenance hash-chaining (`provenance.py`).",
-      "Built the Adaptive Regulatory Threshold Shift crisis module, weighted composite risk calculator, and circular money-flow graph analysis.",
-      "Integrated LLM-assisted STR report drafting (`backend/services/str_generator.py`) and local Solidity smart contract logging (`blockchain/contracts/AuditLog.sol`).",
-      "Built the Next.js 16 + TypeScript + Recharts compliance dashboard with PDF export (`jsPDF`).",
+      "Built the Node.js + Express 4 REST API (`/api/v1`) and MongoDB/Mongoose schemas with `2dsphere` geospatial indexing, aggregation dashboards, JWT + invite-code authority RBAC, rate limiting, and Sharp/Multer upload validation.",
+      "Implemented the citizen-verified resolution loop (6-digit 5-minute OTP confirmation/dispute workflow) and immutable incident status history logs.",
+      "Built the React 19 + Vite + Leaflet frontend with centralized bidirectional English/Tamil (`LanguageContext`) localization and authority analytics views.",
+      "Authored automated backend integration/security tests (using Node's native test runner across 20+ test files) and Vitest frontend tests, plus staging gate and URI sanitization hardening.",
     ],
     architectureSummary:
-      "Transactions ingest via FastAPI -> 6-layer deterministic rule engine scores structuring, velocity, network cycles, PEP, jurisdiction, and KYC -> Crisis threshold module applies live overrides -> Provenance logger + LLM-assisted STR drafter surface evidence in Next.js 16.",
+      "React 19 + Leaflet Bilingual Client -> Express 4 REST API (JWT, rate limiting, upload validation) -> MongoDB (`2dsphere` geospatial indexing & aggregations) -> Auditable Incident Lifecycle + OTP Citizen Confirm/Dispute + Live/Simulated Alert Provenance.",
     architectureSteps: [
       {
         step: "01",
-        title: "Synthetic Data & Transaction Ingestion",
+        title: "Geotagged Citizen Reporting",
         description:
-          "Loads synthetic account master, PEP watchlist, transaction log, and weighted-risk Excel datasets via FastAPI endpoints.",
+          "Citizens submit waterlogging location, district, water depth, and validated photos (`multer` + `file-type` + `sharp`) onto an interactive Leaflet map.",
       },
       {
         step: "02",
-        title: "6-Layer Deterministic Scoring",
+        title: "Geospatial Duplicate Soft-Linking",
         description:
-          "Evaluates structuring (+30), velocity (+20), network/layering (+40), PEP screening (+50-85), jurisdiction risk (+25), and KYC profile checks (+20) with traceable rule reasons.",
+          "MongoDB `2dsphere` queries check for nearby reports within 300m and 6 hours in the same district, soft-linking duplicates without discarding citizen reports.",
       },
       {
         step: "03",
-        title: "Crisis Threshold & Account Gating",
+        title: "Authority Triage & Audit Trail",
         description:
-          "Supports live regulatory threshold overrides with 24-hour retroactive rescanning and composite risk-based account restriction rules.",
+          "Invite-code-registered municipal officers transition tickets through `verified -> in_progress -> resolved`, recording permanent timestamped events and optional resolution photos.",
       },
       {
         step: "04",
-        title: "Provenance & STR Drafting",
+        title: "Citizen OTP Verification Loop",
         description:
-          "Logs decision hashes (`AuditLog.sol` / hash chain) and synthesizes structured Suspicious Transaction Report drafts from rule outputs for analyst review.",
+          "Resolution issues a 6-digit OTP (5-minute expiry; logged to console in demo mode) allowing the original reporter to confirm closure or dispute and reopen the incident.",
+      },
+      {
+        step: "05",
+        title: "Honest Alert Provenance",
+        description:
+          "TNSDMA weather/reservoir feeds display explicit `source: live` or `source: simulated` badges when external scraping falls back to local simulation.",
       },
     ],
     dataHandling:
-      "Operates on synthetic hackathon datasets (`regshield_account_master.xlsx`, `regshield_pep_watchlist.xlsx`, `regshield_transaction_log.xlsx`, `weighted_risk_dataset.xlsx`). No real banking or customer PII is stored.",
+      "Persists GeoJSON incident points, audit transition timelines, sanitized media uploads, and authority credentials (`bcryptjs` + JWT) in MongoDB with isolated `_test` database checks for automated test runs.",
     modelDesign:
-      "Deliberately keeps probabilistic ML out of the transaction risk-scoring loop so every alert maps to explicit rule weights (`Score > 80` STR trigger, `>= 50` manual review, `< 50` clear). LLM APIs (`groq` / `openai` / `google-generativeai` configured in `requirements.txt`) are scoped strictly to formatting narrative STR drafts.",
+      "Civic full-stack architecture prioritizing data honesty, geospatial indexing, and deterministic rule-based duplicate linking over unnecessary ML complexity.",
     benchmarks: [
       {
-        model: "6-Layer Rule Engine",
-        metric: "Scoring Transparency",
-        score: "Rule-Traceable",
-        note: "Each risk score breaks down by explicit triggered compliance rules",
+        model: "Backend Automated Suite (`backend/tests/`)",
+        metric: "Reported Test File Coverage",
+        score: "20+ Test Suites",
+        note: "Repository Node native test runner modules covering auth, RBAC, privacy, uploads, OTP confirm/dispute, duplicates, and staging gates",
       },
       {
-        model: "Backend Unit Tests (`test_aml.py`)",
-        metric: "Test Coverage Scope",
-        score: "Core Rule Checks",
-        note: "Covers PEP screening, jurisdiction, KYC, risk weighting, and hash-chain verification",
+        model: "Alert Provenance Guard",
+        metric: "Data Honesty",
+        score: "Explicit `live | simulated` Tag",
+        note: "Tested by `fix4_data_honesty.test.js` so simulated fallback data is always disclosed",
       },
     ],
     challengesAndDebugging: [
-      "Detecting circular layering patterns across linked accounts: Built graph cycle detection and interactive network visualization to surface A -> B -> C -> A flows.",
-      "Retroactive crisis rescanning without downtime: Designed in-memory threshold updates that re-evaluate trailing 24-hour transaction logs against revised reporting limits.",
+      "Preventing spoofed uploads and database failures: Added magic-byte file inspection (`file-type` + `sharp`), strict MongoDB ObjectId validation on detail routes, and fail-closed startup configuration checks.",
+      "Hardening staging deployment: Added in-app staging gate middleware with health-probe bypass, explicit CORS origin allowlists, and URI sanitization (`4a6a44e`).",
     ],
     limitationsAndFuture: [
-      "Hackathon prototype built on synthetic Excel/in-memory datasets—not validated on real banking volumes or institutional payment rails.",
-      "No formal latency benchmark harness or external production false-positive study has been conducted; production banking use would require distributed persistence (PostgreSQL/TimescaleDB), ISO 20022 integration, and compliance certification.",
+      "Currently a local/staging full-stack prototype (SMS OTP logs to server console in demo mode rather than connecting to a live telecom SMS gateway).",
+      "Scoped to 4 northern Tamil Nadu districts; municipal deployment would require official TNSDMA API partnerships, production SMS delivery, and multi-instance Redis rate limiting.",
     ],
     verificationNotes:
-      "Verified directly from GitHub repository `Mithran-07/RegShild--RMK` (commit `0059f8e0`, 2026-02-23). Status listed conservatively as `Hackathon Prototype` pending official competition result documentation.",
+      "Verified against local `ClearFlow TN` repository (commit `4a6a44e`, 2026-10-27, verified local commit history, `package.json`, `backend/package.json`, `frontend/package.json`, `README.md`) and published Medium article (Aug 10, 2026).",
   },
 
   // ─────────────────────────────────────────────────────────
-  // 07. AegisSwarm (Archive — Corrected Gemini Stack, Absolutes Removed)
+  // 08. Smart BioPatch (Archive #8)
+  // ─────────────────────────────────────────────────────────
+  {
+    slug: "smart-wound-bio-patch",
+    title: "Smart BioPatch — Wearable Wound-Monitoring Research Concept",
+    subtitle:
+      "A Version 1 proof-of-concept biomedical architecture exploring a three-layer antimicrobial hydrogel and pH/temperature/moisture sensor patch paired with BLE telemetry and proposed AI risk modeling.",
+    category: "Biomedical IoT / Research Concept",
+    featured: false,
+    status: "Research Concept (PoC Architecture)",
+    period: "2025 — 2026",
+    role: "Concept & Systems Architecture Author",
+    shortDescription:
+      "Version 1 proof-of-concept wearable wound-monitoring architecture combining a modular antimicrobial hydrogel layer, pH/temperature/moisture sensing, encrypted BLE telemetry, and a proposed future AI risk-assessment pipeline.",
+    metrics: [
+      {
+        label: "Project Maturity",
+        value: "PoC Concept",
+        note: "V1 architecture; not clinically validated",
+      },
+      {
+        label: "Core Sensors",
+        value: "pH, Temp, Moisture",
+        note: "Continuous wound micro-environment",
+      },
+      {
+        label: "Patch Design",
+        value: "3 Layers",
+        note: "Hydrogel + Sensor + Breathable outer",
+      },
+      {
+        label: "Documentation",
+        value: "Medium Deep-Dive",
+        note: "29-min architecture note (Jul 2026)",
+      },
+    ],
+    stack: [
+      "Wearable Biosensors (pH, Temp, Moisture)",
+      "Low-Power BLE Microcontroller Architecture",
+      "Flexible PCB (FPCB) Concept",
+      "Time-Series ML Pipeline (Proposed)",
+      "Biomedical IoT",
+    ],
+    overview:
+      "Smart BioPatch is a self-initiated Version 1 proof-of-concept architecture exploring non-invasive chronic wound monitoring. As documented in the published July 2026 Medium engineering note, the concept pairs a replaceable antimicrobial hydrogel layer with three focused biosensors (pH, localized temperature, and moisture), encrypted Bluetooth Low Energy (BLE) telemetry on a low-power wearable microcontroller architecture, and a proposed future cloud/ML workflow for flagging delayed healing or suspected infection.",
+    problemStatement:
+      "Chronic wounds such as diabetic foot ulcers and post-operative incisions often rely on periodic visual inspection that requires dressing removal, creating patient discomfort while potentially missing early biochemical signs of bacterial colonization.",
+    objectives: [
+      "Design a modular three-layer patch separating a replaceable antimicrobial hydrogel layer from the sensing layer and breathable waterproof outer membrane.",
+      "Focus v1 sensing strictly on three practical biomarkers—pH (alkaline shifts), temperature (localized thermal inflammation), and moisture (hydration/saturation)—excluding complex laboratory biomarkers from v1.",
+      "Define an encrypted BLE wearable-to-mobile-to-cloud telemetry flow designed around low-power sleep cycles.",
+      "Outline a future 7-step time-series preprocessing and ML risk-stratification pipeline (Low / Moderate / Elevated / High risk) clearly separated from current proof-of-concept boundaries.",
+    ],
+    responsibilities: [
+      "Researched wound micro-environment physiology and constrained v1 biomarker selection to pH, temperature, and moisture for wearability and cost realism.",
+      "Architected the three-layer modular patch design, low-power BLE telemetry data flow, and conceptual 7-step ML risk-scoring workflow.",
+      "Documented system architecture, engineering trade-offs, and clinical/regulatory barriers transparently in a published 29-minute technical write-up on Medium.",
+    ],
+    architectureSummary:
+      "Three-Layer Wearable Patch (Antimicrobial Hydrogel + pH/Temp/Moisture Sensors + Protective Membrane) -> Low-Power BLE Microcontroller -> Encrypted BLE -> Mobile App -> Cloud Analytics & Proposed Future ML Risk Triage.",
+    architectureSteps: [
+      {
+        step: "01",
+        title: "Modular 3-Layer Patch Concept",
+        description:
+          "Combines a replaceable antimicrobial hydrogel matrix, an integrated pH/temperature/moisture sensor layer, and a waterproof breathable outer film.",
+      },
+      {
+        step: "02",
+        title: "Low-Power Sensor Acquisition",
+        description:
+          "Hardware-neutral low-power BLE-enabled microcontroller architecture samples sensor readings across periodic sleep cycles.",
+      },
+      {
+        step: "03",
+        title: "Encrypted BLE & Mobile Relay",
+        description:
+          "Transmits structured physiological time-series readings over encrypted BLE to a companion mobile client and cloud store.",
+      },
+      {
+        step: "04",
+        title: "Proposed Future AI Risk Pipeline",
+        description:
+          "Architectural roadmap for noise filtering, temporal feature extraction, and candidate ML models (Random Forest, Gradient Boosting, SVM, CNN) to classify healing trajectories.",
+      },
+    ],
+    dataHandling:
+      "Conceptual physiological time-series schema tracking pH, localized temperature, and moisture trends over multi-day dressing cycles; no clinical patient dataset or human trial data has been collected.",
+    modelDesign:
+      "AI-assisted infection prediction and cloud clinical dashboards are explicitly documented as a proposed architecture and future roadmap rather than an experimentally trained or clinically validated model.",
+    benchmarks: [
+      {
+        model: "Architectural Scope (V1 PoC)",
+        metric: "Validation Status",
+        score: "Concept / Roadmap",
+        note: "No experimental ML accuracy, battery runtime, or clinical trial metrics claimed",
+      },
+    ],
+    challengesAndDebugging: [
+      "Biomarker scope discipline: Intentionally excluded oxygen, glucose, lactate, cytokines, and VOC sensors from v1 due to power, miniaturization, calibration, and cost barriers.",
+      "Regulatory realism: Identified calibration drift, waterproofing, biocompatible encapsulation, and regulatory pathways (CDSCO, FDA, CE MDR, ISO 13485) as mandatory prerequisites before any clinical claim.",
+    ],
+    limitationsAndFuture: [
+      "Version 1 Proof-of-Concept architecture only—NOT a clinically validated medical device and NOT backed by experimental ML accuracy benchmarks or clinical trials.",
+      "Hardware platform specification (comparing STM32WB55 FPCB design in the Medium write-up vs. ESP32 prototyping notes) and physical sensor calibration remain open engineering steps.",
+    ],
+    verificationNotes:
+      "Verified against published Medium technical write-up (`Building Smart BioPatch`, Jul 28, 2026). All previously listed unverified accuracy and battery-runtime numbers have been removed; microcontroller phrasing kept hardware-neutral pending hardware spec confirmation.",
+  },  // ─────────────────────────────────────────────────────────
+  // 09. AegisSwarm (Archive #9)
   // ─────────────────────────────────────────────────────────
   {
     slug: "aegis-swarm-autonomous-security",
@@ -1214,7 +1568,131 @@ export const PROJECTS: Project[] = [
   },
 
   // ─────────────────────────────────────────────────────────
-  // 08. VisionControl (Archive — Verified 99.09% Custom Dataset)
+  // 10. RegShield (Archive #10)
+  // ─────────────────────────────────────────────────────────
+  {
+    slug: "regshield-aml-compliance",
+    title: "RegShield — Deterministic Rule-Based AML & Compliance Prototype",
+    subtitle:
+      "A transparent, rule-based Anti-Money Laundering monitoring prototype combining a 6-layer scoring engine, adaptive regulatory threshold shifts, Solidity audit logging, and LLM-assisted STR drafting.",
+    category: "FinTech / RegTech",
+    featured: false,
+    status: "Hackathon Prototype",
+    period: "Feb 2026",
+    role: "Backend & Compliance Systems Developer",
+    shortDescription:
+      "Deterministic 6-layer rule-based AML monitoring prototype built for an engineering hackathon, featuring PEP screening, adaptive regulatory threshold shifts, Solidity audit logging, and LLM-assisted STR report drafting.",
+    githubUrl: "https://github.com/Mithran-07/RegShild--RMK",
+    metrics: [
+      {
+        label: "Compliance Engine",
+        value: "6 Layers",
+        note: "Structuring, velocity, layering, PEP, geo, KYC",
+      },
+      {
+        label: "Audit Provenance",
+        value: "Solidity + Hash",
+        note: "`AuditLog.sol` + tamper-evident chain",
+      },
+      {
+        label: "STR Synthesis",
+        value: "LLM-Assisted",
+        note: "Drafted from deterministic rule evidence",
+      },
+      {
+        label: "Build Scope",
+        value: "Hackathon Demo",
+        note: "Synthetic Excel/XLSX datasets",
+      },
+    ],
+    stack: [
+      "Python 3.10+",
+      "FastAPI",
+      "Next.js 16",
+      "TypeScript",
+      "Pandas",
+      "OpenPyXL",
+      "SQLAlchemy",
+      "Solidity (Web3.py)",
+      "Recharts",
+      "Tailwind CSS",
+    ],
+    overview:
+      "RegShield is an Anti-Money Laundering (AML) compliance prototype built for the RMK engineering hackathon. Rather than relying on opaque black-box scoring models, RegShield uses an explicit 6-layer deterministic rule engine so every risk point traces directly to a documented threshold or watchlist rule, reserving LLM integration strictly for drafting human-readable Suspicious Transaction Reports (STRs) from structured rule outputs.",
+    problemStatement:
+      "Compliance teams reviewing alerts from opaque ML models often struggle to explain scoring rationale during regulatory audits, and manually compiling Suspicious Transaction Reports (STRs) across transaction logs and KYC sheets is slow and error-prone.",
+    objectives: [
+      "Build a transparent 6-layer deterministic scoring engine covering structuring, velocity, network/layering cycles, PEP screening, jurisdiction risk, and KYC validation.",
+      "Support dynamic regulatory threshold updates (e.g., adjusting reporting caps during crisis scenarios) with retroactive scanning over recent transaction windows.",
+      "Combine composite risk scoring (velocity, geo-entropy, network closeness) with automated threshold-based account gating in the demo workflow.",
+      "Anchor audit provenance via hash-chaining and a Solidity `AuditLog.sol` contract, and assist compliance analysts with LLM-drafted STR templates.",
+    ],
+    responsibilities: [
+      "Implemented the 6-layer Python AML evaluation engine (`backend/core/aml_engine.py`), synthetic dataset ingestion (`ingestion.py`), and provenance hash-chaining (`provenance.py`).",
+      "Built the Adaptive Regulatory Threshold Shift crisis module, weighted composite risk calculator, and circular money-flow graph analysis.",
+      "Integrated LLM-assisted STR report drafting (`backend/services/str_generator.py`) and local Solidity smart contract logging (`blockchain/contracts/AuditLog.sol`).",
+      "Built the Next.js 16 + TypeScript + Recharts compliance dashboard with PDF export (`jsPDF`).",
+    ],
+    architectureSummary:
+      "Transactions ingest via FastAPI -> 6-layer deterministic rule engine scores structuring, velocity, network cycles, PEP, jurisdiction, and KYC -> Crisis threshold module applies live overrides -> Provenance logger + LLM-assisted STR drafter surface evidence in Next.js 16.",
+    architectureSteps: [
+      {
+        step: "01",
+        title: "Synthetic Data & Transaction Ingestion",
+        description:
+          "Loads synthetic account master, PEP watchlist, transaction log, and weighted-risk Excel datasets via FastAPI endpoints.",
+      },
+      {
+        step: "02",
+        title: "6-Layer Deterministic Scoring",
+        description:
+          "Evaluates structuring (+30), velocity (+20), network/layering (+40), PEP screening (+50-85), jurisdiction risk (+25), and KYC profile checks (+20) with traceable rule reasons.",
+      },
+      {
+        step: "03",
+        title: "Crisis Threshold & Account Gating",
+        description:
+          "Supports live regulatory threshold overrides with 24-hour retroactive rescanning and composite risk-based account restriction rules.",
+      },
+      {
+        step: "04",
+        title: "Provenance & STR Drafting",
+        description:
+          "Logs decision hashes (`AuditLog.sol` / hash chain) and synthesizes structured Suspicious Transaction Report drafts from rule outputs for analyst review.",
+      },
+    ],
+    dataHandling:
+      "Operates on synthetic hackathon datasets (`regshield_account_master.xlsx`, `regshield_pep_watchlist.xlsx`, `regshield_transaction_log.xlsx`, `weighted_risk_dataset.xlsx`). No real banking or customer PII is stored.",
+    modelDesign:
+      "Deliberately keeps probabilistic ML out of the transaction risk-scoring loop so every alert maps to explicit rule weights (`Score > 80` STR trigger, `>= 50` manual review, `< 50` clear). LLM APIs (`groq` / `openai` / `google-generativeai` configured in `requirements.txt`) are scoped strictly to formatting narrative STR drafts.",
+    benchmarks: [
+      {
+        model: "6-Layer Rule Engine",
+        metric: "Scoring Transparency",
+        score: "Rule-Traceable",
+        note: "Each risk score breaks down by explicit triggered compliance rules",
+      },
+      {
+        model: "Backend Unit Tests (`test_aml.py`)",
+        metric: "Test Coverage Scope",
+        score: "Core Rule Checks",
+        note: "Covers PEP screening, jurisdiction, KYC, risk weighting, and hash-chain verification",
+      },
+    ],
+    challengesAndDebugging: [
+      "Detecting circular layering patterns across linked accounts: Built graph cycle detection and interactive network visualization to surface A -> B -> C -> A flows.",
+      "Retroactive crisis rescanning without downtime: Designed in-memory threshold updates that re-evaluate trailing 24-hour transaction logs against revised reporting limits.",
+    ],
+    limitationsAndFuture: [
+      "Hackathon prototype built on synthetic Excel/in-memory datasets—not validated on real banking volumes or institutional payment rails.",
+      "No formal latency benchmark harness or external production false-positive study has been conducted; production banking use would require distributed persistence (PostgreSQL/TimescaleDB), ISO 20022 integration, and compliance certification.",
+    ],
+    verificationNotes:
+      "Verified directly from GitHub repository `Mithran-07/RegShild--RMK` (commit `0059f8e0`, 2026-02-23). Status listed conservatively as `Hackathon Prototype` pending official competition result documentation.",
+  },
+
+  // ─────────────────────────────────────────────────────────
+  // 11. VisionControl (Archive #11)
   // ─────────────────────────────────────────────────────────
   {
     slug: "gesture-control-virtual-mouse",
@@ -1314,8 +1792,8 @@ export const PROJECTS: Project[] = [
       {
         model: "Random Forest (`using_Random_Forest.ipynb`)",
         metric: "Held-Out Custom Test Accuracy",
-        score: "99.09%",
-        note: "Evaluated strictly on the self-collected 10-class landmark dataset (not an external multi-user benchmark)",
+        score: "99.09% (Reported)",
+        note: "Reported on self-collected 10-class landmark dataset (historical project artifact, not an external multi-user benchmark)",
       },
     ],
     challengesAndDebugging: [
@@ -1330,246 +1808,7 @@ export const PROJECTS: Project[] = [
       "Verified directly from GitHub repository `Mithran-07/AI-Hand-Gesture-Based-Virtual-Mouse-and-Volume-Controller` (commit `a33c5386`, 2025-07-15, `README.md`, `requirements.txt`, and `using_Random_Forest.ipynb` Cell 3 output).",
   },
 
-  // ─────────────────────────────────────────────────────────
-  // 09. ClearFlow TN (Archive — Complete Factual Rewrite)
-  // ─────────────────────────────────────────────────────────
-  {
-    slug: "clearflow-tn",
-    title: "ClearFlow TN — Citizen-First Flood Response Platform for Tamil Nadu",
-    subtitle:
-      "A community-accountable bilingual (English/Tamil) flood and waterlogging response platform built on Node.js, Express, MongoDB, React 19, Vite, and Leaflet with citizen-verified resolution.",
-    category: "Full-Stack / Civic Tech",
-    featured: false,
-    status: "Full-Stack Prototype",
-    period: "Aug — Oct 2026",
-    role: "Full-Stack Developer",
-    shortDescription:
-      "Bilingual English/Tamil flood and waterlogging response platform for four Tamil Nadu districts built with Node.js, Express, MongoDB (GeoJSON 2dsphere), React 19, and Leaflet, featuring SMS-OTP citizen-verified resolution and transparent live/simulated alert provenance.",
-    metrics: [
-      {
-        label: "Target Scope",
-        value: "4 Districts",
-        note: "Chennai, Kanchipuram, Tiruvallur, Chengalpattu",
-      },
-      {
-        label: "Localization",
-        value: "EN / Tamil",
-        note: "Bilingual citizen & authority UI",
-      },
-      {
-        label: "Accountability",
-        value: "OTP Loop",
-        note: "Citizen confirm/dispute on resolution",
-      },
-      {
-        label: "Alert Integrity",
-        value: "Live | Simulated",
-        note: "Explicit provenance badge per alert",
-      },
-    ],
-    stack: [
-      "Node.js",
-      "Express 4",
-      "MongoDB",
-      "Mongoose (2dsphere)",
-      "React 19",
-      "Vite",
-      "React Router",
-      "Leaflet",
-      "JWT / bcryptjs",
-      "Multer / Sharp",
-      "Vitest",
-    ],
-    overview:
-      "ClearFlow TN (தெளிவு நீர் - தமிழ்நாடு) is a community-accountable flood monitoring and waterlogging response prototype scoped to Chennai, Kanchipuram, Tiruvallur, and Chengalpattu. Unlike one-way civic reporting portals where tickets vanish after submission, ClearFlow TN pairs interactive Leaflet geospatial incident reporting with an auditable status lifecycle and a citizen-verified resolution loop requiring a 6-digit OTP to confirm closure or reopen disputed fixes.",
-    problemStatement:
-      "Existing monsoon waterlogging portals in Tamil Nadu primarily broadcast alerts one way and lack a transparent verification loop letting citizens see status history or challenge premature ticket closures.",
-    objectives: [
-      "Enable citizens to submit geotagged waterlogging reports (photo, landmark, district, water depth) plotted on an interactive Leaflet / OpenStreetMap view.",
-      "Prevent unilateral ticket closure via an auditable lifecycle (`submitted -> verified -> in_progress -> resolved`) backed by optional before/after resolution evidence and a 6-digit OTP citizen confirmation or dispute step.",
-      "Surface reservoir status (Poondi, Chembarambakkam, Puzhal) and TNSDMA severity alerts with explicit `source: live` vs `source: simulated` fallback provenance so simulated demo data is never disguised as live telemetry.",
-      "Detect likely duplicate reports geospatially using MongoDB `2dsphere` queries (same district, 300m radius, 6-hour window) via soft-linking rather than destructive auto-merging.",
-    ],
-    responsibilities: [
-      "Built the Node.js + Express 4 REST API (`/api/v1`) and MongoDB/Mongoose schemas with `2dsphere` geospatial indexing, aggregation dashboards, JWT + invite-code authority RBAC, rate limiting, and Sharp/Multer upload validation.",
-      "Implemented the citizen-verified resolution loop (6-digit 5-minute OTP confirmation/dispute workflow) and immutable incident status history logs.",
-      "Built the React 19 + Vite + Leaflet frontend with centralized bidirectional English/Tamil (`LanguageContext`) localization and authority analytics views.",
-      "Authored automated backend integration/security tests (using Node's native test runner across 20+ test files) and Vitest frontend tests, plus staging gate and URI sanitization hardening.",
-    ],
-    architectureSummary:
-      "React 19 + Leaflet Bilingual Client -> Express 4 REST API (JWT, rate limiting, upload validation) -> MongoDB (`2dsphere` geospatial indexing & aggregations) -> Auditable Incident Lifecycle + OTP Citizen Confirm/Dispute + Live/Simulated Alert Provenance.",
-    architectureSteps: [
-      {
-        step: "01",
-        title: "Geotagged Citizen Reporting",
-        description:
-          "Citizens submit waterlogging location, district, water depth, and validated photos (`multer` + `file-type` + `sharp`) onto an interactive Leaflet map.",
-      },
-      {
-        step: "02",
-        title: "Geospatial Duplicate Soft-Linking",
-        description:
-          "MongoDB `2dsphere` queries check for nearby reports within 300m and 6 hours in the same district, soft-linking duplicates without discarding citizen reports.",
-      },
-      {
-        step: "03",
-        title: "Authority Triage & Audit Trail",
-        description:
-          "Invite-code-registered municipal officers transition tickets through `verified -> in_progress -> resolved`, recording permanent timestamped events and optional resolution photos.",
-      },
-      {
-        step: "04",
-        title: "Citizen OTP Verification Loop",
-        description:
-          "Resolution issues a 6-digit OTP (5-minute expiry; logged to console in demo mode) allowing the original reporter to confirm closure or dispute and reopen the incident.",
-      },
-      {
-        step: "05",
-        title: "Honest Alert Provenance",
-        description:
-          "TNSDMA weather/reservoir feeds display explicit `source: live` or `source: simulated` badges when external scraping falls back to local simulation.",
-      },
-    ],
-    dataHandling:
-      "Persists GeoJSON incident points, audit transition timelines, sanitized media uploads, and authority credentials (`bcryptjs` + JWT) in MongoDB with isolated `_test` database checks for automated test runs.",
-    modelDesign:
-      "Civic full-stack architecture prioritizing data honesty, geospatial indexing, and deterministic rule-based duplicate linking over unnecessary ML complexity.",
-    benchmarks: [
-      {
-        model: "Backend Automated Suite (`backend/tests/`)",
-        metric: "Test File Coverage",
-        score: "20+ Test Suites",
-        note: "Node native test runner covering auth, RBAC, privacy, uploads, OTP confirm/dispute, duplicates, and staging gates",
-      },
-      {
-        model: "Alert Provenance Guard",
-        metric: "Data Honesty",
-        score: "Explicit `live | simulated` Tag",
-        note: "Tested by `fix4_data_honesty.test.js` so simulated fallback data is always disclosed",
-      },
-    ],
-    challengesAndDebugging: [
-      "Preventing spoofed uploads and database failures: Added magic-byte file inspection (`file-type` + `sharp`), strict MongoDB ObjectId validation on detail routes, and fail-closed startup configuration checks.",
-      "Hardening staging deployment: Added in-app staging gate middleware with health-probe bypass, explicit CORS origin allowlists, and URI sanitization (`4a6a44e`).",
-    ],
-    limitationsAndFuture: [
-      "Currently a local/staging full-stack prototype (SMS OTP logs to server console in demo mode rather than connecting to a live telecom SMS gateway).",
-      "Scoped to 4 northern Tamil Nadu districts; municipal deployment would require official TNSDMA API partnerships, production SMS delivery, and multi-instance Redis rate limiting.",
-    ],
-    verificationNotes:
-      "Verified against local `ClearFlow TN` repository (commit `4a6a44e`, 2026-10-27, verified local commit history, `package.json`, `backend/package.json`, `frontend/package.json`, `README.md`) and published Medium article (Aug 10, 2026).",
-  },
 
-  // ─────────────────────────────────────────────────────────
-  // 10. Smart BioPatch (Archive — Research Concept, Hardware-Neutral)
-  // ─────────────────────────────────────────────────────────
-  {
-    slug: "smart-wound-bio-patch",
-    title: "Smart BioPatch — Wearable Wound-Monitoring Research Concept",
-    subtitle:
-      "A Version 1 proof-of-concept biomedical architecture exploring a three-layer antimicrobial hydrogel and pH/temperature/moisture sensor patch paired with BLE telemetry and proposed AI risk modeling.",
-    category: "Biomedical IoT / Research Concept",
-    featured: false,
-    status: "Research Concept (PoC Architecture)",
-    period: "2025 — 2026",
-    role: "Concept & Systems Architecture Author",
-    shortDescription:
-      "Version 1 proof-of-concept wearable wound-monitoring architecture combining a modular antimicrobial hydrogel layer, pH/temperature/moisture sensing, encrypted BLE telemetry, and a proposed future AI risk-assessment pipeline.",
-    metrics: [
-      {
-        label: "Project Maturity",
-        value: "PoC Concept",
-        note: "V1 architecture; not clinically validated",
-      },
-      {
-        label: "Core Sensors",
-        value: "pH, Temp, Moisture",
-        note: "Continuous wound micro-environment",
-      },
-      {
-        label: "Patch Design",
-        value: "3 Layers",
-        note: "Hydrogel + Sensor + Breathable outer",
-      },
-      {
-        label: "Documentation",
-        value: "Medium Deep-Dive",
-        note: "29-min architecture note (Jul 2026)",
-      },
-    ],
-    stack: [
-      "Wearable Biosensors (pH, Temp, Moisture)",
-      "Low-Power BLE Microcontroller Architecture",
-      "Flexible PCB (FPCB) Concept",
-      "Time-Series ML Pipeline (Proposed)",
-      "Biomedical IoT",
-    ],
-    overview:
-      "Smart BioPatch is a self-initiated Version 1 proof-of-concept architecture exploring non-invasive chronic wound monitoring. As documented in the published July 2026 Medium engineering note, the concept pairs a replaceable antimicrobial hydrogel layer with three focused biosensors (pH, localized temperature, and moisture), encrypted Bluetooth Low Energy (BLE) telemetry on a low-power wearable microcontroller architecture, and a proposed future cloud/ML workflow for flagging delayed healing or suspected infection.",
-    problemStatement:
-      "Chronic wounds such as diabetic foot ulcers and post-operative incisions often rely on periodic visual inspection that requires dressing removal, creating patient discomfort while potentially missing early biochemical signs of bacterial colonization.",
-    objectives: [
-      "Design a modular three-layer patch separating a replaceable antimicrobial hydrogel layer from the sensing layer and breathable waterproof outer membrane.",
-      "Focus v1 sensing strictly on three practical biomarkers—pH (alkaline shifts), temperature (localized thermal inflammation), and moisture (hydration/saturation)—excluding complex laboratory biomarkers from v1.",
-      "Define an encrypted BLE wearable-to-mobile-to-cloud telemetry flow designed around low-power sleep cycles.",
-      "Outline a future 7-step time-series preprocessing and ML risk-stratification pipeline (Low / Moderate / Elevated / High risk) clearly separated from current proof-of-concept boundaries.",
-    ],
-    responsibilities: [
-      "Researched wound micro-environment physiology and constrained v1 biomarker selection to pH, temperature, and moisture for wearability and cost realism.",
-      "Architected the three-layer modular patch design, low-power BLE telemetry data flow, and conceptual 7-step ML risk-scoring workflow.",
-      "Documented system architecture, engineering trade-offs, and clinical/regulatory barriers transparently in a published 29-minute technical write-up on Medium.",
-    ],
-    architectureSummary:
-      "Three-Layer Wearable Patch (Antimicrobial Hydrogel + pH/Temp/Moisture Sensors + Protective Membrane) -> Low-Power BLE Microcontroller -> Encrypted BLE -> Mobile App -> Cloud Analytics & Proposed Future ML Risk Triage.",
-    architectureSteps: [
-      {
-        step: "01",
-        title: "Modular 3-Layer Patch Concept",
-        description:
-          "Combines a replaceable antimicrobial hydrogel matrix, an integrated pH/temperature/moisture sensor layer, and a waterproof breathable outer film.",
-      },
-      {
-        step: "02",
-        title: "Low-Power Sensor Acquisition",
-        description:
-          "Hardware-neutral low-power BLE-enabled microcontroller architecture samples sensor readings across periodic sleep cycles.",
-      },
-      {
-        step: "03",
-        title: "Encrypted BLE & Mobile Relay",
-        description:
-          "Transmits structured physiological time-series readings over encrypted BLE to a companion mobile client and cloud store.",
-      },
-      {
-        step: "04",
-        title: "Proposed Future AI Risk Pipeline",
-        description:
-          "Architectural roadmap for noise filtering, temporal feature extraction, and candidate ML models (Random Forest, Gradient Boosting, SVM, CNN) to classify healing trajectories.",
-      },
-    ],
-    dataHandling:
-      "Conceptual physiological time-series schema tracking pH, localized temperature, and moisture trends over multi-day dressing cycles; no clinical patient dataset or human trial data has been collected.",
-    modelDesign:
-      "AI-assisted infection prediction and cloud clinical dashboards are explicitly documented as a proposed architecture and future roadmap rather than an experimentally trained or clinically validated model.",
-    benchmarks: [
-      {
-        model: "Architectural Scope (V1 PoC)",
-        metric: "Validation Status",
-        score: "Concept / Roadmap",
-        note: "No experimental ML accuracy, battery runtime, or clinical trial metrics claimed",
-      },
-    ],
-    challengesAndDebugging: [
-      "Biomarker scope discipline: Intentionally excluded oxygen, glucose, lactate, cytokines, and VOC sensors from v1 due to power, miniaturization, calibration, and cost barriers.",
-      "Regulatory realism: Identified calibration drift, waterproofing, biocompatible encapsulation, and regulatory pathways (CDSCO, FDA, CE MDR, ISO 13485) as mandatory prerequisites before any clinical claim.",
-    ],
-    limitationsAndFuture: [
-      "Version 1 Proof-of-Concept architecture only—NOT a clinically validated medical device and NOT backed by experimental ML accuracy benchmarks or clinical trials.",
-      "Hardware platform specification (comparing STM32WB55 FPCB design in the Medium write-up vs. ESP32 prototyping notes) and physical sensor calibration remain open engineering steps.",
-    ],
-    verificationNotes:
-      "Verified against published Medium technical write-up (`Building Smart BioPatch`, Jul 28, 2026). All previously listed unverified accuracy and battery-runtime numbers have been removed; microcontroller phrasing kept hardware-neutral pending hardware spec confirmation.",
-  },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
@@ -1581,13 +1820,13 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "Python",
         context:
-          "Primary language across VerityOps AI, AutoHeal AI, DermAI V2, AegisSwarm, RegShield, and VisionControl",
+          "Primary language across VerityOps AI, Clipsona, AutoHeal AI, MergeFlow AI, DermAI V2, AegisSwarm, RegShield, and VisionControl",
         level: "Individually Demonstrated",
       },
       {
         name: "TypeScript",
         context:
-          "Strict typing across Next.js, React 19, Vite frontends, and Express/Prisma backends (VerityOps AI, Sentinel Vault, RegShield)",
+          "Strict typing across React 18/19, Vite, and Next.js frontends/backends (VerityOps AI, Clipsona V2, AutoHeal CP7, MergeFlow AI, Sentinel Vault)",
         level: "Individually Demonstrated",
       },
       {
@@ -1599,8 +1838,14 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "SQL",
         context:
-          "Transactional SQLite schemas, append-only triggers, and PostgreSQL relational modeling (VerityOps AI, AutoHeal AI, Sentinel Vault)",
+          "Transactional SQLite WAL schemas, append-only triggers, and PostgreSQL relational modeling (VerityOps AI, AutoHeal AI, MergeFlow AI, Sentinel Vault)",
         level: "Individually Demonstrated",
+      },
+      {
+        name: "C++",
+        context:
+          "Core academic coursework, data structures, and algorithmic problem solving",
+        level: "Ongoing Learning",
       },
     ],
   },
@@ -1616,9 +1861,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         level: "Individually Demonstrated",
       },
       {
-        name: "LLM Orchestration",
+        name: "LLM Orchestration & LangChain",
         context:
-          "Stage-constrained agent pipelines, retry ceilings, and deterministic fallback patterns (VerityOps AI, AegisSwarm, Clipsona)",
+          "Stage-constrained agent pipelines, 16-state controllers, retry ceilings, and fallback patterns (VerityOps AI, MergeFlow AI, AegisSwarm, Clipsona)",
         level: "Individually Demonstrated",
       },
       {
@@ -1628,28 +1873,34 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         level: "Individually Demonstrated",
       },
       {
-        name: "Tool Integration",
+        name: "Tool Integration & MCP",
         context:
-          "Gateway-mediated tool adapters, Semgrep/Docker wrappers, and local FastAPI MCP prototyping",
+          "Gateway-mediated tool adapters, Semgrep/Docker wrappers, and local FastAPI MCP server prototyping (VerityOps AI, MergeFlow AI, AegisSwarm)",
         level: "Individually Demonstrated",
       },
       {
         name: "Human-in-the-Loop Workflows",
         context:
-          "19-key scope-bound operator approval workflows with explicit review and TOCTOU re-checks (VerityOps AI)",
+          "19-key scope-bound operator consent and version-locked approval modals (VerityOps AI, AutoHeal AI CP7)",
         level: "Individually Demonstrated",
       },
       {
         name: "Ollama",
         context:
-          "Local loopback inference with digest-pinned `qwen2.5:3b-instruct` and strict context budgeting (VerityOps AI)",
+          "Local loopback inference with digest-pinned `qwen2.5:3b-instruct` and `qwen2.5-coder:7b` JSON mode (VerityOps AI, AutoHeal AI, MergeFlow AI)",
         level: "Individually Demonstrated",
       },
       {
         name: "Gemini API",
         context:
-          "Multimodal and agentic integration via `google-genai` and `langchain-google-genai` (AegisSwarm, RegShield, Clipsona)",
+          "Multimodal and agentic integration via `google-genai` and `langchain-google-genai` (AegisSwarm, RegShield, legacy Clipsona)",
         level: "Individually Demonstrated",
+      },
+      {
+        name: "RAG & Vector Databases",
+        context:
+          "Retrieval-augmented generation architectures, embedding pipelines, and semantic retrieval fundamentals",
+        level: "Ongoing Learning",
       },
     ],
   },
@@ -1661,37 +1912,37 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "Policy Enforcement",
         context:
-          "Default-deny pure policy evaluators, canonical path guards, and strict argument bounds (VerityOps AI, AutoHeal AI)",
+          "Default-deny pure policy evaluators, canonical `PathGuard` checks, and strict argument bounds (VerityOps AI, AutoHeal AI)",
         level: "Individually Demonstrated",
       },
       {
-        name: "Authorization Workflows",
+        name: "Authorization & Federation Workflows",
         context:
-          "Scoped single-use approvals, JWT/WebAuthn sessions, CSRF guards, and invite-code RBAC (VerityOps AI, Sentinel Vault, ClearFlow TN)",
+          "Scoped single-use approvals, JWT/WebAuthn sessions, CSRF guards, SAML/OIDC `CP1E` completion receipts, and invite-code RBAC (VerityOps AI, Sentinel Vault, ClearFlow TN)",
         level: "Individually Demonstrated",
       },
       {
-        name: "Audit Trails",
+        name: "Audit Trails & Receipts",
         context:
-          "Atomic SQLite receipts, append-only event triggers, and sequential SHA-256 hash-chained logs",
+          "Atomic SQLite receipts, SHA-256 `cp4-verification-receipt-v1` grading proofs, append-only triggers, and sequential hash-chained logs",
         level: "Individually Demonstrated",
       },
       {
         name: "State Machines",
         context:
-          "Deterministic fail-closed 16-state incident lifecycle and guarded execution transitions (AutoHeal AI, VerityOps AI)",
+          "Deterministic fail-closed 16-state incident/reconciliation lifecycles and guarded execution transitions (AutoHeal AI, MergeFlow AI, VerityOps AI)",
         level: "Individually Demonstrated",
       },
       {
-        name: "Controlled Execution",
+        name: "Controlled Execution & Grading",
         context:
-          "Transaction-bound `_Permit` adapters and network-disabled read-only Docker verification sandboxes",
+          "Transaction-bound `_Permit` adapters, host-owned `IndependentFinalGrader`, and `--network=none` read-only Docker sandboxes",
         level: "Individually Demonstrated",
       },
       {
-        name: "Regression Testing",
+        name: "Regression & E2E Validation",
         context:
-          "Five-gate verification checks, adversarial security tests, and deterministic negative-case assertions",
+          "Five-gate verification checks, adversarial security tests, and authoritative Studio command testing (AutoHeal AI, VerityOps AI, Clipsona V2)",
         level: "Individually Demonstrated",
       },
       {
@@ -1720,9 +1971,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         level: "Individually Demonstrated",
       },
       {
-        name: "OpenCV",
+        name: "OpenCV & PySceneDetect",
         context:
-          "Webcam frame processing, dermoscopic preprocessing, and video frame pipelines (VisionControl, DermAI V2, Clipsona)",
+          "Webcam frame processing, dermoscopic preprocessing, flash-suppressed shot detection, and visual duplicate checks (VisionControl, DermAI V2, Clipsona)",
         level: "Individually Demonstrated",
       },
       {
@@ -1732,34 +1983,28 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         level: "Individually Demonstrated",
       },
       {
-        name: "CNN Architectures",
+        name: "CNN Architectures & Transfer Learning",
         context:
           "Comparative evaluation of compound-scaled backbones vs. custom dual-branch fusion networks on HAM10000",
         level: "Individually Demonstrated",
       },
       {
-        name: "Grad-CAM",
+        name: "Grad-CAM & OOD Calibration",
         context:
-          "Gradient backpropagation saliency maps for visual interpretability in dermoscopy research (DermAI V2)",
+          "Visual saliency heatmaps paired with a calibrated 4-signal OOD Domain Gate v2 evaluated on held-out sets (DermAI V2)",
         level: "Individually Demonstrated",
       },
       {
-        name: "Out-of-Distribution Evaluation",
+        name: "Audio Intelligence & librosa",
         context:
-          "Calibrated 4-signal OOD Domain Gate v2 evaluated on held-out ID vs. non-dermoscopic test sets (DermAI V2)",
+          "Onset/acoustic pulse extraction and active-music tracking integrated in Clipsona V2 Studio (`CP4-B3`)",
         level: "Individually Demonstrated",
       },
       {
-        name: "Video and Audio Processing",
+        name: "FFmpeg Media Processing",
         context:
-          "PySceneDetect shot metrics and librosa beat-grid tracking in the collaborative Clipsona prototype",
-        level: "Project-Level Exposure",
-      },
-      {
-        name: "FFmpeg",
-        context:
-          "Single-pass `filter_complex` vertical video trimming, caption overlays, and beat-aligned audio mixing (Clipsona prototype)",
-        level: "Project-Level Exposure",
+          "Authoritative single-pass `720x1280` H.264/AAC timeline rendering, caption overlays, and legacy beat-aligned audio mixing (Clipsona)",
+        level: "Individually Demonstrated",
       },
     ],
   },
@@ -1771,43 +2016,37 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "FastAPI",
         context:
-          "Typed Python REST APIs with Pydantic v2, idempotency, and middleware (VerityOps AI, AutoHeal AI, DermAI V2, RegShield, Clipsona)",
+          "Typed Python REST APIs with Pydantic v2, idempotency, CSRF, and lifecycle orchestration (VerityOps AI, Clipsona, AutoHeal AI, MergeFlow AI, DermAI V2)",
         level: "Individually Demonstrated",
       },
       {
         name: "REST APIs",
         context:
-          "Versioned `/api/v1` endpoints, strict validation envelopes, rate limiting, and pagination across Python and Node backends",
+          "Versioned `/api/v1` endpoints, `ETag`/`If-Match` optimistic locking, validation envelopes, and rate limiting across Python and Node backends",
         level: "Individually Demonstrated",
       },
       {
         name: "SQLite",
         context:
-          "WAL mode, `BEGIN IMMEDIATE`, `PRAGMA foreign_keys=ON`, and local-first transactional persistence (VerityOps AI, AutoHeal AI)",
+          "WAL mode, `BEGIN IMMEDIATE`, `PRAGMA foreign_keys=ON`, and local-first transactional persistence (VerityOps AI, Clipsona V2, AutoHeal AI, MergeFlow AI)",
         level: "Individually Demonstrated",
       },
       {
-        name: "SQLAlchemy",
+        name: "SQLAlchemy & Alembic",
         context:
-          "SQLAlchemy 2.x ORM models, optimistic concurrency, and Alembic migrations (`0001`–`0004`) in AutoHeal AI and RegShield",
+          "SQLAlchemy 2.x ORM models, optimistic concurrency, and Alembic schema migrations (`0001`–`0008`) in AutoHeal AI",
         level: "Individually Demonstrated",
       },
       {
-        name: "PostgreSQL",
+        name: "PostgreSQL & Prisma",
         context:
-          "Relational vault schemas, Prisma migrations, and transactional audit storage (Sentinel Vault)",
+          "Relational vault schemas, Prisma migrations (`CP1E`), and transactional audit storage (Sentinel Vault)",
         level: "Individually Demonstrated",
       },
       {
-        name: "Node.js",
+        name: "Node.js & Express",
         context:
-          "Backend services, native Node test runner suites, and server-side security middleware (Sentinel Vault, ClearFlow TN)",
-        level: "Individually Demonstrated",
-      },
-      {
-        name: "Express",
-        context:
-          "API routing, authentication flows, upload validation, and staging gates (Sentinel Vault, ClearFlow TN)",
+          "Backend services, native Node test runner suites, Leaflet geo backends, and security middleware (Sentinel Vault, ClearFlow TN)",
         level: "Individually Demonstrated",
       },
       {
@@ -1817,52 +2056,40 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         level: "Individually Demonstrated",
       },
       {
-        name: "React",
+        name: "React & Next.js",
         context:
-          "React 18/19 operator dashboards, polling UIs, bilingual contexts, and component architecture across projects",
+          "React 18/19 operator consoles, dual-monitor editors, `@xyflow/react`, and Next.js App Router applications",
         level: "Individually Demonstrated",
       },
       {
-        name: "Next.js",
+        name: "Vite & Tailwind CSS",
         context:
-          "App Router full-stack web apps and static builds (Portfolio, DermAI V2, Sentinel Vault, RegShield)",
-        level: "Individually Demonstrated",
-      },
-      {
-        name: "Vite",
-        context:
-          "Fast TypeScript SPA bundling and local API proxying (VerityOps AI, ClearFlow TN, Clipsona)",
-        level: "Individually Demonstrated",
-      },
-      {
-        name: "Tailwind CSS",
-        context:
-          "Responsive utility styling across portfolio, dashboards, and research interfaces",
+          "Fast TypeScript SPA bundling, local API proxying, and responsive editorial UI styling across dashboards",
         level: "Individually Demonstrated",
       },
     ],
   },
   {
-    name: "Engineering Practices",
+    name: "Engineering Practices & Observability",
     description:
-      "Testing, static verification, container isolation, and structured checkpoint workflows.",
+      "Testing, static verification, container isolation, OpenTelemetry tracing, and checkpoint discipline.",
     skills: [
       {
         name: "Git and GitHub",
         context:
-          "Branch workflows, structured commit history, repository audits, and CI workflow configuration",
+          "Branch workflows, AST snapshot diffs, structured commit history, repository audits, and CI workflow configuration",
         level: "Individually Demonstrated",
       },
       {
-        name: "pytest",
+        name: "pytest & Vitest",
         context:
-          "Unit, security, integration, and live-sandbox regression suites (VerityOps AI, AutoHeal AI, DermAI V2, Clipsona)",
+          "Large unit, security, integration, and UI component regression suites (VerityOps AI, Clipsona V2, AutoHeal AI, MergeFlow AI)",
         level: "Individually Demonstrated",
       },
       {
-        name: "Vitest",
+        name: "Playwright",
         context:
-          "Frontend component, workflow, and contract verification tests (VerityOps AI, ClearFlow TN)",
+          "Automated Chromium end-to-end UI workflows verified across Clipsona V2 (`9/9`), AutoHeal CP7 (`4` Chrome specs), and MergeFlow Studio (`2` specs)",
         level: "Individually Demonstrated",
       },
       {
@@ -1872,65 +2099,176 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         level: "Individually Demonstrated",
       },
       {
-        name: "Ruff",
+        name: "Ruff & Mypy",
         context:
-          "Automated Python linting and formatting checks enforced across AutoHeal AI and Clipsona",
+          "Automated Python linting, formatting, and `strict = true` type checking enforced across AutoHeal AI and MergeFlow AI",
         level: "Individually Demonstrated",
       },
       {
-        name: "Mypy",
+        name: "OpenTelemetry",
         context:
-          "Strict static type checking (`strict = true`) enforced across AutoHeal AI source and test files",
+          "Non-blocking span & metrics instrumentation (`opentelemetry-sdk 1.46.1`) benchmarked under VerityOps AI `CP-A4`",
         level: "Individually Demonstrated",
       },
       {
         name: "Docker",
         context:
-          "Hardened non-root, network-disabled, read-only execution sandboxes (AutoHeal AI, AegisSwarm)",
+          "Hardened non-root, `--network=none`, `--read-only`, `--cap-drop=ALL` execution sandboxes (AutoHeal AI, MergeFlow AI, AegisSwarm)",
         level: "Individually Demonstrated",
       },
       {
-        name: "Technical Documentation",
+        name: "Technical Documentation & Checkpoints",
         context:
-          "Architecture specs, threat models, API contracts, evidence registers, and Medium engineering notes",
-        level: "Individually Demonstrated",
-      },
-      {
-        name: "Automated Validation",
-        context:
-          "Schema drift checks, AST boundary assertions, build/lint verification, and reproducible evidence artifacts",
-        level: "Individually Demonstrated",
-      },
-      {
-        name: "Checkpoint-Based Development",
-        context:
-          "Staged milestone scoping with explicit remediation and acceptance verification gates (VerityOps AI, AutoHeal AI)",
+          "Architecture specs, threat models, evidence registers, and Medium engineering notes grounded in reproducible validation",
         level: "Individually Demonstrated",
       },
     ],
   },
   {
-    name: "Cloud & Ongoing Learning",
+    name: "Cloud, AWS Certification & Ongoing Study",
     description:
-      "Active study areas and cloud architecture exploration—explicitly ongoing learning, not earned certifications.",
+      "Verified AWS Certified AI Practitioner credential alongside core CS foundations and ongoing cloud/AI learning.",
     skills: [
       {
-        name: "Microsoft Azure",
+        name: "AWS Certified AI Practitioner (AIF-C01)",
         context:
-          "Ongoing learning in cloud deployment patterns, managed hosting, and AI engineering certification preparation (not an earned certification)",
+          "Foundational AWS certification (Dec 14, 2026) covering AI/ML concepts, foundation models, Amazon Bedrock, prompt engineering, and responsible AI",
+        level: "Individually Demonstrated",
+      },
+      {
+        name: "Amazon Bedrock & Cloud AI Services",
+        context:
+          "Foundational knowledge from AIF-C01 preparation paired with Sentinel Vault AWS KMS production integration",
+        level: "Project-Level Exposure",
+      },
+      {
+        name: "CS Fundamentals",
+        context:
+          "Undergraduate coursework and technical interview preparation across OOP, DSA, DBMS, OS, and Computer Networks",
         level: "Ongoing Learning",
       },
       {
-        name: "Microsoft Foundry",
+        name: "Microsoft Azure & Foundry",
         context:
-          "Ongoing exploration of managed agent orchestration, evaluation tooling, and cloud roadmap design for AI systems",
+          "Ongoing exploration of cloud deployment patterns and enterprise agent hosting architectures (not an earned certification)",
         level: "Ongoing Learning",
       },
     ],
   },
 ];
 
+export const CURRENTLY_EXPLORING: LearningItem[] = [
+  {
+    title: "AI Engineering — Chip Huyen",
+    source: "Technical Reading · Self-Study",
+    category: "LLM Systems & Evaluation",
+    description:
+      "Studying practical LLM evaluation, prompt/RAG architecture, inference latency trade-offs, and production AI system design patterns.",
+  },
+  {
+    title: "Stanford CME295: Transformers & Large Language Models",
+    source: "Academic Lectures · Self-Study",
+    category: "Foundations & Architecture",
+    description:
+      "Exploring transformer internals, attention mechanisms, pre-training/post-training pipelines, and modern LLM scaling behaviors.",
+  },
+  {
+    title: "Stanford Engineering AI Agents Learning Materials",
+    source: "Academic Materials · Self-Study",
+    category: "Agentic Systems",
+    description:
+      "Studying planning loops, tool-use reliability, memory structures, and multi-step agent verification paradigms.",
+  },
+  {
+    title: "AWS AI Services & Practical Cloud Learning",
+    source: "Hands-On Labs · Ongoing Practice",
+    category: "Cloud AI Engineering",
+    description:
+      "Building practical familiarity with AWS AI/ML services, Amazon Bedrock patterns, IAM boundaries, and cloud deployment workflows.",
+  },
+  {
+    title: "Python & Backend Engineering",
+    source: "Applied Practice · Ongoing",
+    category: "Software Systems",
+    description:
+      "Deepening clean Python system design, FastAPI internals, concurrency safety, strict typing, and resilient backend testing.",
+  },
+  {
+    title: "Machine Learning, Deep Learning & NLP",
+    source: "Udemy Coursework & Labs · In Progress",
+    category: "Core ML / DL / NLP",
+    description:
+      "Ongoing self-paced coursework and implementation practice spanning classical ML, neural architectures, and NLP fundamentals (uncompleted self-study, not listed as a finished credential).",
+  },
+  {
+    title: "SQL & Computer Science Fundamentals",
+    source: "Academic & Self-Study · Ongoing",
+    category: "CS Core",
+    description:
+      "Strengthening query design alongside Object-Oriented Programming, Data Structures & Algorithms, DBMS, Operating Systems, and Computer Networks.",
+  },
+];
+
 export const CREDENTIALS: Credential[] = [
+  {
+    type: "ProfessionalCertification",
+    title: "AWS Certified AI Practitioner",
+    issuer: "Amazon Web Services (AWS)",
+    credentialCode: "AIF-C01",
+    date: "December 14, 2026",
+    expirationDate: "December 14, 2029",
+    validationCode: "c3256dc52bb14e0788dd300e6d0b0826",
+    verificationUrl: "https://aws.amazon.com/verification",
+    gradeOrResult: "Foundational Certification · Verified",
+    description:
+      "Earned the official Amazon Web Services Foundational certification validating core concepts in artificial intelligence, machine learning, generative AI, foundation model capabilities, prompt engineering, responsible AI practices, and AWS AI services including Amazon Bedrock.",
+    highlights: [
+      "Issued December 14, 2026 — Valid through December 14, 2029 (Exam: AIF-C01).",
+      "Official AWS Validation Code: c3256dc52bb14e0788dd300e6d0b0826 via aws.amazon.com/verification.",
+      "Demonstrates foundational fluency across ML lifecycles, generative AI security, governance, and AWS AI service selection.",
+    ],
+  },
+  {
+    type: "Event",
+    title: "DevFest Coimbatore 2026 — Building for Scale",
+    issuer: "GDG Coimbatore (Google Developer Group Coimbatore)",
+    date: "December 12, 2026",
+    location: "Kumaraguru Campus, Coimbatore",
+    gradeOrResult: "Track 1 · Certificate of Participation",
+    description:
+      "Attended DevFest Coimbatore 2026 ('Building for Scale'), organized by Google Developer Group (GDG) Coimbatore at Kumaraguru Campus on December 12, 2026. Participated in Track 1 technical sessions and hands-on developer workshops focused on practical engineering and scalable software workflows.",
+    highlights: [
+      "Attended Track 1 technical sessions and developer workshops hosted by GDG Coimbatore.",
+      "Verified participation certificate issued directly to Mithran A for DevFest Coimbatore 2026.",
+      "Engaged with the local developer community on building practical, scalable software architectures.",
+    ],
+    photos: [
+      {
+        src: "/images/events/devfest-coimbatore-2026/devfest-stage-outdoor.webp",
+        alt: "Outdoor DevFest Coimbatore and Google Developer Groups welcome installation at Kumaraguru Campus on December 12, 2026.",
+        caption:
+          "DevFest Coimbatore — Google Developer Groups outdoor welcome installation at Kumaraguru Campus, Coimbatore.",
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: "/images/events/devfest-coimbatore-2026/devfest-auditorium-stage.webp",
+        alt: "Main auditorium stage for #DevFestCBE Building for Scale on 12 December 2026, organized by Google Developer Group Coimbatore.",
+        caption:
+          "#DevFestCBE 'Building for Scale' main auditorium stage organized by GDG Coimbatore (12 December 2026).",
+        width: 1400,
+        height: 1867,
+      },
+      {
+        src: "/images/events/devfest-coimbatore-2026/devfest-coimbatore-2026-certificate.webp",
+        alt: "Official Certificate of Participation issued to Mithran A for attending DevFest Coimbatore 2026 · Building for Scale at Kumaraguru Campus.",
+        caption:
+          "Certificate of Participation — DevFest Coimbatore 2026 · Building for Scale (Organizers: GDG Coimbatore).",
+        width: 1400,
+        height: 990,
+      },
+    ],
+  },
   {
     type: "Startup",
     title: "10-Hour Startup — Build. Ship. Launch.",
@@ -1985,28 +2323,28 @@ export const CREDENTIALS: Credential[] = [
     type: "Internship",
     title: "AICTE AI/ML Virtual Internship",
     issuer: "Google for Developers & AICTE",
-    date: "2025",
-    gradeOrResult: "Structured Learning Program",
+    date: "April — May 2025",
+    gradeOrResult: "Grade: O (Outstanding) · 10-Week Virtual Program",
     description:
-      "Completed a structured virtual internship learning program supported by Google for Developers and AICTE covering core machine learning, deep learning, and applied workflows. Categorized accurately as an educational virtual program rather than formal employment.",
+      "Completed a 10-week structured virtual training programme supported by Google for Developers and AICTE covering machine learning, deep learning, and practical AI applications through coursework and project execution. Categorized accurately as an educational virtual program rather than formal employment at Google.",
     highlights: [
-      "Participated in guided modules spanning supervised learning, neural network foundations, and applied ML workflows.",
-      "Completed structured project exercises using Python and Google developer learning resources.",
-      "Virtual internship / structured academic learning program (non-employment).",
+      "10-week structured virtual training programme supported by Google for Developers & AICTE (April–May 2025).",
+      "Covered supervised learning, neural network foundations, deep learning, and applied ML execution.",
+      "Recorded from latest résumé (Grade: O / Outstanding); non-employment educational program.",
     ],
   },
   {
     type: "Internship",
     title: "AICTE Cybersecurity Virtual Internship",
     issuer: "Google for Developers & AICTE",
-    date: "2025",
-    gradeOrResult: "Structured Learning Program",
+    date: "November 2025",
+    gradeOrResult: "Grade: O (Outstanding) · 10-Week Virtual Program",
     description:
-      "Completed a structured virtual internship learning program supported by Google for Developers and AICTE covering foundational cybersecurity concepts, vulnerability analysis, and defensive security principles. Categorized accurately as an educational virtual program rather than formal employment.",
+      "Completed a 10-week structured virtual training programme supported by Google for Developers and AICTE covering cybersecurity fundamentals, defensive principles, and practical security applications. Categorized accurately as an educational virtual program rather than formal employment at Google.",
     highlights: [
-      "Studied foundational threat modeling, network security concepts, and defensive application practices.",
-      "Completed guided laboratory modules reinforcing secure software design principles.",
-      "Virtual internship / structured academic learning program (non-employment).",
+      "10-week structured virtual training programme supported by Google for Developers & AICTE (November 2025).",
+      "Covered threat modeling, defensive security concepts, and practical application security exercises.",
+      "Recorded from latest résumé (Grade: O / Outstanding); non-employment educational program.",
     ],
   },
   {
@@ -2019,7 +2357,7 @@ export const CREDENTIALS: Credential[] = [
       "Foundational cloud learning course covering AWS core infrastructure concepts (EC2, S3, RDS, IAM, VPC) and the shared responsibility model.",
     highlights: [
       "Studied cloud shared responsibility concepts, IAM fundamentals, and core AWS service building blocks.",
-      "Reviewed basic cloud architecture and cost-awareness principles.",
+      "Served as stepping-stone preparation toward earning AWS Certified AI Practitioner (AIF-C01).",
     ],
   },
   {
@@ -2033,19 +2371,6 @@ export const CREDENTIALS: Credential[] = [
     highlights: [
       "Practiced structured prompting and retrieval-augmented generation fundamentals.",
       "Explored foundational LLM orchestration concepts for software prototyping.",
-    ],
-  },
-  {
-    type: "Certification",
-    title: "Complete Data Science, Machine Learning, NLP, DL",
-    issuer: "Udemy",
-    date: "2024 — 2025",
-    gradeOrResult: "Educational Course",
-    description:
-      "Multi-module educational course covering statistics, exploratory data analysis, classical ML algorithms, deep learning, and NLP fundamentals.",
-    highlights: [
-      "Implemented classical ML pipelines in Python including regression, SVM, decision trees, and neural networks.",
-      "Studied core NLP concepts including tokenization, text embeddings, and transformer foundations.",
     ],
   },
   {
@@ -2063,14 +2388,14 @@ export const CREDENTIALS: Credential[] = [
   },
   {
     type: "Academic",
-    title: "B.E. Artificial Intelligence and Machine Learning",
+    title: "B.E. Computer Science and Engineering — Artificial Intelligence and Machine Learning",
     issuer: "Chennai Institute of Technology (CIT), Chennai",
     date: "2024 — 2028 (Undergraduate)",
     description:
-      "Undergraduate degree program focused on artificial intelligence, machine learning, deep learning, computer vision, data structures, algorithms, and software systems.",
+      "Undergraduate degree program focused on computer science fundamentals, artificial intelligence, machine learning, deep learning, computer vision, data structures, algorithms, and software systems.",
     highlights: [
-      "Building independent and academic projects spanning agentic AI security, multimodal systems, and applied deep learning.",
-      "Coursework grounded in software engineering fundamentals, databases, and machine learning systems.",
+      "Building independent and academic systems spanning agentic AI security, semantic merge integration, multimodal editing, and applied ML.",
+      "Coursework grounded in OOP, DSA, DBMS, Operating Systems, Computer Networks, and statistical ML.",
     ],
   },
 ];

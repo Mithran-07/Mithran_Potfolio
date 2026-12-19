@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink as ExternalIcon } from "lucide-react";
+import { ArrowUpRight, ExternalLink as ExternalIcon, PlayCircle } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import { Project } from "@/data/portfolio";
 import { TechnologyTag } from "./TechnologyTag";
@@ -17,6 +17,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
     project.status.includes("Deployed") ||
     project.status.includes("Implemented") ||
     project.status.includes("Research Benchmark") ||
+    project.status.includes("Research Prototype") ||
     project.status.includes("Completed");
 
   return (
@@ -102,6 +103,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         </Link>
 
         <div className="flex items-center gap-3">
+          {project.videoDemos && project.videoDemos.length > 0 && (
+            <a
+              href={project.videoDemos[0].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-mono text-[#57534E] hover:text-[#D9381E] transition-colors font-medium"
+              title={project.videoDemos[0].label}
+            >
+              <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Demo Video</span>
+            </a>
+          )}
+
           {project.liveUrl && (
             <a
               href={project.liveUrl}
