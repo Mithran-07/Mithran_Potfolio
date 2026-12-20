@@ -170,6 +170,17 @@ export default async function ProjectCaseStudyPage({ params }: CaseStudyProps) {
                 <span>Live Workstation</span>
               </a>
             )}
+            {project.articleUrl && (
+              <a
+                href={project.articleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#D9381E] text-[#D9381E] uppercase tracking-wider hover:bg-[#D9381E] hover:text-[#FAF8F5] transition-colors"
+              >
+                <ExternalIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Read Medium Case Study</span>
+              </a>
+            )}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
