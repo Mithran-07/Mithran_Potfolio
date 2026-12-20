@@ -30,6 +30,7 @@ export interface Project {
   responsibilitiesHeading?: string;
   shortDescription: string;
   githubUrl?: string;
+  articleUrl?: string;
   liveUrl?: string;
   videoDemos?: {
     label: string;
@@ -207,6 +208,7 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "Evidence-first AI agent security gateway (v0.2.0) combining deterministic policy enforcement, 19-key scoped human approvals, atomic SQLite receipts, and OpenTelemetry tracing across 424 reported passing tests and 10/10 live API checks.",
     githubUrl: "https://github.com/Mithran-07/VerityOps-AI",
+    articleUrl: "https://medium.com/@mithrantheking2007/intelligence-is-not-authority-the-complete-story-of-building-verityops-ai-9a862d098def",
     videoDemos: [
       {
         label: "Part 01 Showcase (LinkedIn)",
@@ -2401,6 +2403,23 @@ export const CREDENTIALS: Credential[] = [
 ];
 
 export const WRITING: WritingItem[] = [
+  {
+    slug: "intelligence-is-not-authority-verityops-ai",
+    title: "Intelligence Is Not Authority: The Complete Story of Building VerityOps AI",
+    publication: "Medium · Engineering Case Study",
+    date: "December 2026",
+    readTime: "Long-form case study",
+    summary:
+      "An AI-assisted engineering case study documenting VerityOps AI's trusted-local governance architecture, deterministic authorization, exact-action human consent, atomic receipts, evaluation, observability, and isolated PostgreSQL research. It distinguishes implemented capabilities from unresolved concurrency blockers and future plans.",
+    tags: [
+      "Agentic AI",
+      "AI Governance",
+      "Cybersecurity",
+      "Software Engineering",
+      "Distributed Systems",
+    ],
+    url: "https://medium.com/@mithrantheking2007/intelligence-is-not-authority-the-complete-story-of-building-verityops-ai-9a862d098def",
+  },
   {
     slug: "building-smart-biopatch-ai-wearable-wound-monitoring",
     title:
